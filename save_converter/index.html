@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Of The World (.sav) Converter (1.5+)</title>
+<link rel="icon" href="icons/yoki_tired.png" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../icons/yoki_tired.png" sizes="any">
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Of the World Save Converter</h1><p id="sub">1.5+ to Latest (1.6)</p></header>
+  <main class="px">
+    <p id="summary">For saves from v1.5 onwards. Back up your original .sav file first. All processing runs locally in your browser.</p>
+    <details class="strat xp" open>
+      <summary>Convert save file</summary>
+      <div class="xbody">
+        <label for="saveFile">Select Save File (.sav) <input type="file" id="saveFile" accept=".sav"></label>
+        <div class="btns">
+          <button class="btn" id="convertBtn" type="button">Convert to Latest &amp; Download</button>
+        </div>
+        <p class="hint" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+  </main>
+</div>
+<script>
+  // Update this 4-byte header (offsets 0x00..0x03) when a newer release becomes latest
+  const LATEST_VERSION = "1.6";
+  const LATEST_HEADER = [0x0e, 0x42, 0x2b, 0x97];
+
+  function downloadBytes(bytes, filename) {
+    const blob = new Blob([bytes], { type: "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.getElementById("convertBtn").addEventListener("click", async () => {
+    const statusEl = document.getElementById("status");
+    const fileInput = document.getElementById("saveFile");
+
+    if (!fileInput.files.length) {
+      statusEl.textContent = "Select a .sav file first.";
+      return;
+    }
+
+    const out = new Uint8Array(await fileInput.files[0].arrayBuffer());
+    if (out.length < 4) {
+      statusEl.textContent = "Save file is too small to contain a 4-byte header.";
+      return;
+    }
+
+    for (let i = 0; i < 4; i++) {
+      out[i] = LATEST_HEADER[i];
+    }
+
+    const baseName = fileInput.files[0].name.replace(/\.sav$/i, "");
+    const outName = `${baseName}-v${LATEST_VERSION}.sav`;
+    downloadBytes(out, outName);
+
+    const hexStr = LATEST_HEADER.map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+    statusEl.textContent =
+      `Downloaded ${outName} (updated header 0x00..0x03 to ${hexStr} for v${LATEST_VERSION}). ` +
+      `Note: Rename this .sav file to match your .gbc file name (without .gbc) before loading it in your emulator.`;
+  });
+</script>
+</body>
+</html>

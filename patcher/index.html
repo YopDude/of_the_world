@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROM Debug Patcher</title>
+  <link rel="icon" href="icons/yoki_tired.png" sizes="any">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lilita+One&display=swap" rel="stylesheet" />
+  
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Of the World Patcher</h1>
+      <p id="sub">Load your ROM, apply the patch, download</p>
+    </header>
+
+    <main class="px">
+      <p id="summary">
+        Load your ROM file and apply the patch to download a patched copy. Your original file stays untouched.
+      </p>
+
+      <div class="bar">
+        <div id="romStatus">
+          <span class="tag">NO ROM</span>
+          <span>Choose a ROM file below to start.</span>
+        </div>
+        <div>
+          <span class="tag" id="patchReadyTag">WAITING FOR ROM</span>
+        </div>
+      </div>
+
+      <div id="msgBox" class="status" role="status" aria-live="polite" hidden></div>
+
+      <section id="panel-patcher" role="tabpanel" aria-labelledby="tab-patcher">
+        <div class="milestone first">
+          <span class="n">1</span>
+          <span class="t">Load ROM File</span>
+          <button type="button" class="info" aria-expanded="false" aria-controls="note-1" title="More info">?</button>
+          <p class="note" id="note-1" hidden>
+            Everything runs right in your browser. Your ROM never leaves your device.
+          </p>
+        </div>
+
+        <div class="xbody">
+          <input type="file" id="romFile" hidden />
+          <div class="btns">
+            <button type="button" class="btn" id="btnChooseRom">Choose ROM File</button>
+            <button type="button" class="btn" id="btnResetRom" disabled>Remove ROM</button>
+          </div>
+          <p class="hint" id="romDetails">No file selected yet.</p>
+        </div>
+
+        <div class="milestone">
+          <span class="n">2</span>
+          <span class="t">Debug Room Patch</span>
+          <button type="button" class="info" aria-expanded="false" aria-controls="note-2" title="More info">?</button>
+          <p class="note" id="note-2" hidden>
+            Enables Debug Room access when you download your patched ROM.
+          </p>
+        </div>
+
+        <div class="xbody">
+          <div class="patch-row">
+            <div class="body">
+              <div><strong>Debug Room Access</strong></div>
+              <p class="hint" id="patchStatusText" style="margin-top:4px;">
+                Load a ROM file to check compatibility and apply the Debug Room patch.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <details class="strat strategy">
+          <summary>Before you download</summary>
+          <ul class="tips">
+            <li class="step">
+              <span class="sq"></span>
+              <div class="body">Keep an untouched backup copy of your original ROM.</div>
+            </li>
+            <li class="step">
+              <span class="sq"></span>
+              <div class="body">Your downloaded file will be saved as a separate patched copy.</div>
+            </li>
+          </ul>
+        </details>
+
+        <div class="end">
+          <button type="button" class="btn btn-save" id="btnDownload" disabled>Download Patched ROM</button>
+          <p class="hint" id="dlHint" style="margin-top: 8px; color: var(--cream);">
+            Load a ROM file first.
+          </p>
+        </div>
+      </section>
+
+      <section id="panel-steps" role="tabpanel" aria-labelledby="tab-steps" hidden>
+        <h2 class="heading h1">Quick Steps</h2>
+
+        <ul id="route">
+          <li class="step">
+            <span class="sq"></span>
+            <div class="body"><span class="tag">STEP 1</span> Click <strong>Choose ROM File</strong> and select your ROM.</div>
+          </li>
+          <li class="step">
+            <span class="sq"></span>
+            <div class="body"><span class="tag">STEP 2</span> Click <strong>Download Patched ROM</strong> to save your patched copy.</div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+        <h2 class="heading h1">Notes</h2>
+
+        <h3 class="heading h2">Debug Room Patch</h3>
+        <p>This tool focuses solely on enabling the Debug Room patch and saving a new file without modifying your original ROM.</p>
+
+        <h3 class="heading h2">Header &amp; Checksums</h3>
+        <p>Header and ROM checksums are automatically refreshed on the patched copy so emulators accept the file cleanly.</p>
+      </section>
+
+      <footer>
+        <p class="xp">
+          <label for="romFile">Pick a different ROM file</label> at any time.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ANCHORS = [
+        Uint8Array.from([0xc3, 0x89, 0x70, 0x00]),
+        Uint8Array.from([0xc3, 0x93, 0x5b, 0x00])
+      ];
+      const START_X = 9;
+      const START_Y = 10;
+      const DEBUG_ROOM_SIG = Uint8Array.from([0x14, 0x32, 0x03, 0x0c, 0x00, 0x00, 0x05, 0x00]);
+      const BANK_SIZE = 0x4000;
+
+      let romName = '';
+      let romBuffer = null;
+      let romBytes = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      const dom = {
+        tabs: Array.from(document.querySelectorAll('[role="tab"]')),
+        panels: Array.from(document.querySelectorAll('[role="tabpanel"]')),
+        romFile: $('romFile'),
+        btnChooseRom: $('btnChooseRom'),
+        btnResetRom: $('btnResetRom'),
+        romStatus: $('romStatus'),
+        romDetails: $('romDetails'),
+        patchReadyTag: $('patchReadyTag'),
+        patchStatusText: $('patchStatusText'),
+        btnDownload: $('btnDownload'),
+        dlHint: $('dlHint'),
+        msgBox: $('msgBox')
+      };
+
+      function showMsg(text) {
+        dom.msgBox.textContent = text;
+        dom.msgBox.hidden = false;
+      }
+
+      function fmtBytes(size) {
+        if (size < 1024) return size + ' B';
+        if (size < 1048576) return (size / 1024).toFixed(1) + ' KB';
+        return (size / 1048576).toFixed(2) + ' MB';
+      }
+
+      function findBytes(haystack, needle, startIndex, endIndex) {
+        const start = Math.max(0, startIndex || 0);
+        const end = Math.min(haystack.length, endIndex == null ? haystack.length : endIndex);
+        if (needle.length === 0 || end - start < needle.length) return -1;
+
+        const limit = end - needle.length;
+        for (let i = start; i <= limit; i++) {
+          let match = true;
+          for (let j = 0; j < needle.length; j++) {
+            if (haystack[i + j] !== needle[j]) {
+              match = false;
+              break;
+            }
+          }
+          if (match) return i;
+        }
+        return -1;
+      }
+
+      function findUniqueSig(rom, sig) {
+        const first = findBytes(rom, sig, 0, rom.length);
+        if (first === -1) {
+          throw new Error('Debug room signature not found in this ROM.');
+        }
+        if (findBytes(rom, sig, first + 1, rom.length) !== -1) {
+          throw new Error('Debug room signature matched more than once.');
+        }
+        return first;
+      }
+
+      function fixGbcChecksums(rom) {
+        if (rom.length < 0x0150) {
+          throw new Error('ROM is too small to contain a valid header.');
+        }
+
+        let chk = 0;
+        for (let addr = 0x0134; addr < 0x014d; addr++) {
+          chk = (chk - rom[addr] - 1) & 0xff;
+        }
+        rom[0x014d] = chk;
+
+        let total = 0;
+        for (let i = 0; i < rom.length; i++) {
+          if (i !== 0x014e && i !== 0x014f) {
+            total = (total + rom[i]) & 0xffff;
+          }
+        }
+        rom[0x014e] = (total >> 8) & 0xff;
+        rom[0x014f] = total & 0xff;
+      }
+
+      function writeUint16LE(bytes, offset, value) {
+        bytes[offset] = value & 0xff;
+        bytes[offset + 1] = (value >> 8) & 0xff;
+      }
+
+      function computePatchPlan(srcBytes) {
+        if (!srcBytes || srcBytes.length < BANK_SIZE) {
+          throw new Error('ROM file is too small.');
+        }
+
+        const roomOff = findUniqueSig(srcBytes, DEBUG_ROOM_SIG);
+        const bank = Math.floor(roomOff / BANK_SIZE);
+        const addr = 0x4000 + (roomOff % BANK_SIZE);
+
+        let anchorIdx = -1;
+        let matchedAnchor = null;
+        for (const anchor of ANCHORS) {
+          const idx = findBytes(srcBytes, anchor, 0, BANK_SIZE);
+          if (idx !== -1) {
+            anchorIdx = idx;
+            matchedAnchor = anchor;
+            break;
+          }
+        }
+
+        if (anchorIdx === -1 || !matchedAnchor) {
+          throw new Error('No known boot anchor found in Bank 0.');
+        }
+
+        const dataOff = anchorIdx + matchedAnchor.length;
+        if (dataOff + 7 > srcBytes.length || dataOff + 7 > BANK_SIZE) {
+          throw new Error('Patch write range exceeds expected bounds.');
+        }
+
+        return { roomOff, bank, addr, anchorIdx, matchedAnchor, dataOff };
+      }
+
+      function applyDebugPatchToBuffer(srcBuffer) {
+        const srcBytes = new Uint8Array(srcBuffer);
+        const plan = computePatchPlan(srcBytes);
+
+        const outBuffer = srcBuffer.slice(0);
+        const outBytes = new Uint8Array(outBuffer);
+
+        writeUint16LE(outBytes, plan.dataOff, START_X);
+        writeUint16LE(outBytes, plan.dataOff + 2, START_Y);
+        outBytes[plan.dataOff + 4] = plan.bank & 0xff;
+        writeUint16LE(outBytes, plan.dataOff + 5, plan.addr);
+
+        fixGbcChecksums(outBytes);
+        return outBuffer;
+      }
+
+      function updateUI() {
+        if (!romBytes) {
+          dom.romStatus.innerHTML =
+            '<span class="tag">NO ROM</span><span>Choose a ROM file below to start.</span>';
+          dom.romDetails.textContent = 'No file selected yet.';
+          dom.btnResetRom.disabled = true;
+          dom.patchReadyTag.textContent = 'WAITING FOR ROM';
+          dom.patchStatusText.textContent =
+            'Load a ROM file to check compatibility and apply the Debug Room patch.';
+          dom.btnDownload.disabled = true;
+          dom.dlHint.textContent = 'Load a ROM file first.';
+          return;
+        }
+
+        dom.romStatus.innerHTML =
+          '<span class="tag">LOADED</span><strong>' + romName.replace(/</g, '&lt;') + '</strong>';
+        dom.romDetails.textContent =
+          'Loaded "' + romName + '" (' + fmtBytes(romBytes.length) + ').';
+        dom.btnResetRom.disabled = false;
+
+        try {
+          computePatchPlan(romBytes);
+          dom.patchReadyTag.textContent = 'READY';
+          dom.patchStatusText.textContent =
+            'Debug Room patch is ready to apply to this ROM.';
+          dom.btnDownload.disabled = false;
+          dom.dlHint.textContent = 'Ready to download your patched Debug Room ROM.';
+        } catch (err) {
+          dom.patchReadyTag.textContent = 'INCOMPATIBLE';
+          dom.patchStatusText.textContent =
+            err && err.message ? err.message : 'This ROM could not be matched for the Debug Room patch.';
+          dom.btnDownload.disabled = true;
+          dom.dlHint.textContent = 'Select a compatible ROM file to download.';
+        }
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          romName = file.name;
+          romBuffer = reader.result;
+          romBytes = new Uint8Array(romBuffer);
+          updateUI();
+          showMsg('Loaded "' + romName + '".');
+        };
+        reader.onerror = () => {
+          showMsg('Could not read "' + file.name + '".');
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function downloadPatched() {
+        if (!romBuffer) {
+          showMsg('Load a ROM file first.');
+          return;
+        }
+
+        try {
+          const outBuffer = applyDebugPatchToBuffer(romBuffer);
+          const dot = romName.lastIndexOf('.');
+          const base = dot > 0 ? romName.slice(0, dot) : romName;
+          const ext = dot > 0 ? romName.slice(dot) : '.rom';
+          const downloadName = base + '.debug.patched' + ext;
+
+          const blob = new Blob([outBuffer], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = downloadName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          showMsg('Downloaded "' + downloadName + '".');
+        } catch (err) {
+          showMsg(err && err.message ? err.message : 'Failed to apply Debug Room patch.');
+        }
+      }
+
+      dom.tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const panelId = tab.getAttribute('aria-controls');
+          dom.tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          dom.panels.forEach((panel) => {
+            panel.hidden = panel.id !== panelId;
+          });
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const infoBtn = e.target.closest('button.info');
+        if (!infoBtn) return;
+        const note = $(infoBtn.getAttribute('aria-controls'));
+        if (!note) return;
+        const open = infoBtn.getAttribute('aria-expanded') === 'true';
+        infoBtn.setAttribute('aria-expanded', String(!open));
+        note.hidden = open;
+      });
+
+      dom.btnChooseRom.addEventListener('click', () => dom.romFile.click());
+      dom.romFile.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      dom.btnResetRom.addEventListener('click', () => {
+        romName = '';
+        romBuffer = null;
+        romBytes = null;
+        dom.romFile.value = '';
+        updateUI();
+        showMsg('Removed loaded ROM.');
+      });
+
+      dom.btnDownload.addEventListener('click', downloadPatched);
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
