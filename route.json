@@ -30,7 +30,7 @@
   },
   "route": [
     { "type": "step", "text": "Tutorial fight" },
-    { "type": "milestone", "text": "Zera", "icon": "icons/zera_tired.png" },
+    { "type": "milestone", "text": "Zera", "icon": "icons/zera_smile.png" },
 
     { "type": "step", "text": "Village: Este's mail delivery", "notes": ["Top-left house."] },
     { "type": "step", "text": "Deliver the mail to the 3 houses with mailboxes" },
@@ -48,7 +48,7 @@
     { "type": "step", "text": "Fight Dragon", "notes": ["You can't hit the eye during the laser, but before it is fine."] },
     { "type": "step", "routes": "accept", "text": "Accept the Dragon's power", "notes": ["Accepting the power means No Yoki Return. Rejecting it means Yoki Return."] },
     { "type": "step", "routes": "reject", "text": "Reject the Dragon's power", "notes": ["Rejecting the power means Yoki Return. Accepting it means No Yoki Return."] },
-    { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_tired.png" },
+    { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_normal.png" },
 
     { "type": "step", "text": "Mountain - Warp out", "notes": ["Or heal in the cave if required."] },
     { "type": "step", "routes": "temTrue", "text": "Go right and shoot the cat beast" },
@@ -136,7 +136,7 @@
         { "type": "step", "text": "Dodge the tentacle in the middle." },
         { "type": "step", "text": "Dodge the teeth in the corners by moving to the center." }
       ] },
-      { "type": "milestone", "text": "Sei", "icon": "icons/sei_tired.png" },
+      { "type": "milestone", "text": "Sei", "icon": "icons/sei_normal.png" },
       { "type": "end", "routes": "endsAfterSei", "text": "End of run" },
 
       { "type": "block", "routes": "tem", "items": [
