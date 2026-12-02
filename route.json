@@ -12,11 +12,11 @@
   "game": "Of the World",
   "title": "Speedrun Route",
   "categories": [
-    { "id": "tem", "name": "Tem%", "short": "Tem%", "summary": "100%: True Ending, plus the hat trade quest, and beat the Dream Battle." },
+    { "id": "tem", "name": "Tem Battle", "short": "Tem%", "summary": "True Ending, Temmie's hat trade quest and win the Dream Battle." },
     { "id": "true", "name": "True Ending", "short": "TE", "summary": "Accept power, play minigames, defeat optional bosses, beat the game." },
     { "id": "yoki", "name": "Yoki Return", "short": "YR", "summary": "Reject power, beat the game." },
     { "id": "noyoki", "name": "No Yoki Return", "short": "NYR", "summary": "Accept power, beat the game." },
-    { "id": "bad", "name": "Bad Ending", "short": "BE", "summary": "Accept power, shoot the eye monster before entering the house." }
+    { "id": "bad", "name": "Bad Ending", "short": "BE", "summary": "Accept power, attack the eye monster before entering the house." }
   ],
   "routeSets": {
     "all": ["tem", "true", "yoki", "noyoki", "bad"],
@@ -102,12 +102,12 @@
     { "type": "milestone", "text": "High Knight", "icon": "icons/high_knight.png" },
 
     { "type": "step", "text": "The world goes pink, go home" },
-    { "type": "step", "routes": "bad", "text": "Shoot the eye monster" },
+    { "type": "step", "routes": "bad", "text": "attack the eye monster" },
     { "type": "milestone", "routes": "bad", "text": "Eye monster", "icon": "icons/blight.png" },
     { "type": "end", "routes": "bad", "text": "End of run" },
 
     { "type": "block", "routes": "notBad", "items": [
-      { "type": "step", "text": "Don't shoot the eye monster, go into the house" },
+      { "type": "step", "text": "Don't attack the eye monster, go into the house" },
       { "type": "step", "text": "Fight Blight", "notes": ["First cycle is possible, if lucky.", "Can get to the log portal earlier."] },
       { "type": "milestone", "text": "Blight", "icon": "icons/blight.png" },
 
