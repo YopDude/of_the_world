@@ -32,18 +32,20 @@
     { "type": "step", "text": "Tutorial fight" },
     { "type": "milestone", "text": "Zera", "icon": "icons/zera_smile.png" },
 
+      { "type": "block", "routes": "tem", "items": [
+      { "type": "step", "tag": "Trade 1/6", "text": "Catch a fish by the lake to the right of the Red Hut" },
+      { "type": "step", "tag": "Trade 2/6", "text": "Trade the fish at the Red Hut for a bunny", "notes": ["Won't talk to you if you have power."] }
+    ] },
     { "type": "step", "text": "Village: Este's mail delivery", "notes": ["Top-left house."] },
-    { "type": "step", "text": "Deliver the mail to the 3 houses with mailboxes" },
+    { "type": "block", "routes": "tem", "items": [
+      { "type": "step", "tag": "Trade 3/6", "text": "Deliver to the dark-haired kid in the village for a hammer", "notes": ["3 kids by the well.", "Won't talk to you if you have power."] }
+    ] },
+    { "type": "step", "text": "Deliver mail to the 3 mailboxes" },
     { "type": "step", "text": "Revisit Este" },
     { "type": "step", "text": "Go to the cave via the upper-left forest path" },
     { "type": "step", "text": "Fight Wolf" },
     { "type": "milestone", "text": "Wolf", "icon": "icons/wolf_grin.png" },
 
-    { "type": "block", "routes": "tem", "items": [
-      { "type": "step", "tag": "Trade 1/6", "text": "Catch a fish by the lake to the right of the Red Hut" },
-      { "type": "step", "tag": "Trade 2/6", "text": "Trade the fish at the Red Hut for a bunny", "notes": ["Won't talk to you if you have power."] },
-      { "type": "step", "tag": "Trade 3/6", "text": "Deliver to the dark-haired kid in the village for a hammer", "notes": ["3 kids by the well.", "Won't talk to you if you have power."] }
-    ] },
     { "type": "step", "text": "Mountain", "notes": ["Take the apple in the cave if needed."] },
     { "type": "step", "text": "Fight Dragon", "notes": ["You can't hit the eye during the laser, but before it is fine."] },
     { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_normal.png" },
@@ -54,17 +56,17 @@
     { "type": "step", "routes": "temTrue", "text": "Go right and shoot the cat beast" },
     { "type": "step", "text": "In the central forest, kill the Blight", "notes": ["It will spawn above the girl's head. Shoot there."] },
     { "type": "step", "text": "Go home" },
-    { "type": "step", "routes": "temTrue", "text": "Re-enter the house and talk to Claire for the clinic pickup" },
+    { "type": "step", "routes": "temTrue", "text": "Re-enter the house to get Claire's order" },
     { "type": "step", "routes": "temTrue", "text": "Visit the clinic for Claire's order" },
     { "type": "block", "routes": "tem", "items": [
-      { "type": "step", "tag": "Trade 4/6", "text": "Deliver to the boy next to the castle entrance for a shiny object" },
+      { "type": "step", "tag": "Trade 4/6", "text": "Trade with the boy next to the castle entrance for a shiny object" },
       { "type": "step", "tag": "Trade 5/6", "text": "Deliver to the sailor next to the ship for a sandwich" },
       { "type": "step", "tag": "Trade 6/6", "text": "Give to the cat on the boardwalk for a hat" }
     ] },
     { "type": "step", "text": "Talk to the Prince" },
     { "type": "block", "routes": "temTrue", "items": [
-      { "type": "step", "text": "Go into the mansion", "notes": ["Inspecting the crystal and dragon statue is not required."] },
-      { "type": "step", "text": "Play the Zera minigame" },
+      { "type": "step", "text": "Go to the mansion", "notes": ["Inspecting the crystal and dragon statue is not required."] },
+      { "type": "step", "text": "Win the Zera minigame" },
       { "type": "strategy", "title": "Zera minigame strategy", "items": [
         { "type": "step", "text": "Stay left." },
         { "type": "step", "text": "Go under the windowsill for attacks from above." },
@@ -77,7 +79,7 @@
     { "type": "step", "routes": "temTrue", "text": "Go back to the upper-left forest, shoot the beast, and do the Aimottle minigame" },
     { "type": "block", "routes": "temTrue", "items": [
       { "type": "step", "text": "Go home, give Claire the order" },
-      { "type": "step", "text": "Potion minigame" },
+      { "type": "step", "text": "Win the Potion minigame" },
       { "type": "step", "text": "Fight Claire", "notes": ["Surprisingly long, but she only takes one hit per movement, so you can just dodge."] },
       { "type": "milestone", "text": "Claire", "icon": "icons/claire_smile.png" }
     ] },
