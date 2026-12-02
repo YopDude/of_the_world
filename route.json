@@ -1,0 +1,158 @@
+{
+  "_help": [
+    "categories: the route tabs, in order.",
+    "routeSets: named groups of categories. Use a set name or an array of category ids in any 'routes' field.",
+    "route: the shared route, in order. Items with no 'routes' show on every tab.",
+    "milestone: a split (optional 'icon': a 16x16 PNG path, used on the page and in the LiveSplit/LibreSplit exports). It marks the END of a segment, so list it after the steps that lead to it. The page shows its name as the heading above those steps.",
+    "step: one thing to do. Use 'notes' for hideable info behind the info icon and 'tag' for a small label.",
+    "strategy: a collapsible section (closed by default) with 'title' and 'items' (steps and level-2 headings).",
+    "heading: a sub-heading inside a segment (level 1 or 2). end: the run finishes here.",
+    "block: a group of items that all share its 'routes'. Nested blocks are intersected, so a 'temTrue' block inside a 'notBad' block only shows on Tem% and True Ending."
+  ],
+  "game": "Of the World",
+  "title": "Speedrun Route",
+  "categories": [
+    { "id": "tem", "name": "Tem%", "summary": "100%: True Ending, plus the hat trade quest, and beat the Dream Battle." },
+    { "id": "true", "name": "True Ending", "summary": "Accept power, play minigames, defeat optional bosses, beat the game." },
+    { "id": "yoki", "name": "Yoki Return", "summary": "Reject power, beat the game." },
+    { "id": "noyoki", "name": "No Yoki Return", "summary": "Accept power, beat the game." },
+    { "id": "bad", "name": "Bad Ending", "summary": "Accept power, shoot the eye monster before entering the house." }
+  ],
+  "routeSets": {
+    "all": ["tem", "true", "yoki", "noyoki", "bad"],
+    "notBad": ["tem", "true", "yoki", "noyoki"],
+    "temTrue": ["tem", "true"],
+    "tem": ["tem"],
+    "bad": ["bad"],
+    "accept": ["tem", "true", "noyoki", "bad"],
+    "reject": ["yoki"],
+    "endsAfterSei": ["true", "yoki", "noyoki"]
+  },
+  "route": [
+    { "type": "step", "text": "Tutorial fight" },
+    { "type": "milestone", "text": "Zera", "icon": "icons/zera_tired.png" },
+
+    { "type": "step", "text": "Village: Este's mail delivery", "notes": ["Top-left house."] },
+    { "type": "step", "text": "Deliver the mail to the 3 houses with mailboxes" },
+    { "type": "step", "text": "Revisit Este" },
+    { "type": "step", "text": "Go to the cave via the upper-left forest path" },
+    { "type": "step", "text": "Fight Wolf" },
+    { "type": "milestone", "text": "Wolf", "icon": "icons/wolf_grin.png" },
+
+    { "type": "block", "routes": "tem", "items": [
+      { "type": "step", "tag": "Trade 1/6", "text": "Catch a fish by the lake to the right of the Red Hut" },
+      { "type": "step", "tag": "Trade 2/6", "text": "Trade the fish at the Red Hut for a bunny", "notes": ["Won't talk to you if you have power."] },
+      { "type": "step", "tag": "Trade 3/6", "text": "Deliver to the dark-haired kid in the village for a hammer", "notes": ["3 kids by the well.", "Won't talk to you if you have power."] }
+    ] },
+    { "type": "step", "text": "Mountain", "notes": ["Take the apple in the cave if needed."] },
+    { "type": "step", "text": "Fight Dragon", "notes": ["You can't hit the eye during the laser, but before it is fine."] },
+    { "type": "step", "routes": "accept", "text": "Accept the Dragon's power", "notes": ["Accepting the power means No Yoki Return. Rejecting it means Yoki Return."] },
+    { "type": "step", "routes": "reject", "text": "Reject the Dragon's power", "notes": ["Rejecting the power means Yoki Return. Accepting it means No Yoki Return."] },
+    { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_tired.png" },
+
+    { "type": "step", "text": "Mountain - Warp out", "notes": ["Or heal in the cave if required."] },
+    { "type": "step", "routes": "temTrue", "text": "Go right and shoot the cat beast" },
+    { "type": "step", "text": "In the central forest, kill the Blight", "notes": ["It will spawn above the girl's head. Shoot there."] },
+    { "type": "step", "text": "Go home" },
+    { "type": "step", "routes": "temTrue", "text": "Re-enter the house and talk to Claire for the clinic pickup" },
+    { "type": "step", "routes": "temTrue", "text": "Visit the clinic for Claire's order" },
+    { "type": "block", "routes": "tem", "items": [
+      { "type": "step", "tag": "Trade 4/6", "text": "Deliver to the boy next to the castle entrance for a shiny object" },
+      { "type": "step", "tag": "Trade 5/6", "text": "Deliver to the sailor next to the ship for a sandwich" },
+      { "type": "step", "tag": "Trade 6/6", "text": "Give to the cat on the boardwalk for a hat" }
+    ] },
+    { "type": "step", "text": "Talk to the Prince" },
+    { "type": "block", "routes": "temTrue", "items": [
+      { "type": "step", "text": "Go into the mansion", "notes": ["Inspecting the crystal and dragon statue is not required."] },
+      { "type": "step", "text": "Play the Zera minigame" },
+      { "type": "strategy", "title": "Zera minigame strategy", "items": [
+        { "type": "step", "text": "Stay left." },
+        { "type": "step", "text": "Go under the windowsill for attacks from above." },
+        { "type": "step", "text": "The delayed attack comes back." },
+        { "type": "step", "text": "For the rings from above, go to one side and pace it out. Don't go too quickly." }
+      ] },
+      { "type": "milestone", "text": "Zera minigame", "icon": "icons/yoki_tired.png" }
+    ] },
+
+    { "type": "step", "routes": "temTrue", "text": "Go back to the upper-left forest, shoot the beast, and do the Aimottle minigame" },
+    { "type": "block", "routes": "temTrue", "items": [
+      { "type": "step", "text": "Go home, give Claire the order" },
+      { "type": "step", "text": "Potion minigame" },
+      { "type": "step", "text": "Fight Claire", "notes": ["Surprisingly long, but she only takes one hit per movement, so you can just dodge."] },
+      { "type": "milestone", "text": "Claire", "icon": "icons/claire_smile.png" }
+    ] },
+
+    { "type": "step", "text": "Go down to the bridge by the fishing spot" },
+    { "type": "step", "text": "Fight Morningstar", "notes": ["You are fully healed after the fight."] },
+    { "type": "milestone", "text": "Morningstar", "icon": "icons/prince.png" },
+
+    { "type": "step", "text": "Go to Caina's house" },
+    { "type": "heading", "level": 1, "text": "Sewer" },
+    { "type": "step", "text": "Go inside the Red Hut in the east and break the crate" },
+    { "type": "step", "text": "Push the top lever" },
+    { "type": "step", "text": "Then the right-side one" },
+    { "type": "step", "text": "Then down" },
+    { "type": "step", "text": "Then back up and left, and begin pulling levers" },
+    { "type": "step", "text": "Go back to the top lever" },
+    { "type": "step", "text": "Right lever" },
+    { "type": "step", "text": "Bottom lever" },
+    { "type": "step", "text": "Fight High Knight", "notes": ["Get damage in when she spawns in the middle.", "Don't worry about using the manhole cover."] },
+    { "type": "milestone", "text": "High Knight", "icon": "icons/high_knight.png" },
+
+    { "type": "step", "text": "The world goes pink, go home" },
+    { "type": "step", "routes": "bad", "text": "Shoot the eye monster" },
+    { "type": "milestone", "routes": "bad", "text": "Eye monster", "icon": "icons/blight.png" },
+    { "type": "end", "routes": "bad", "text": "End of run" },
+
+    { "type": "block", "routes": "notBad", "items": [
+      { "type": "step", "text": "Don't shoot the eye monster, go into the house" },
+      { "type": "step", "text": "Fight Blight", "notes": ["First cycle is possible, if lucky.", "Can get to the log portal earlier."] },
+      { "type": "milestone", "text": "Blight", "icon": "icons/blight.png" },
+
+      { "type": "step", "text": "Go to the village well to find Wolf" },
+      { "type": "step", "text": "Go toward the red shack for a cutscene" },
+      { "type": "step", "text": "Go to the graveyard" },
+      { "type": "heading", "level": 1, "text": "Void" },
+      { "type": "step", "routes": "temTrue", "text": "Key 1: second room to the right" },
+      { "type": "block", "routes": "temTrue", "items": [
+      { "type": "step", "text": "Key 2: by the journal", "notes": ["Damage boost through the rolling spike"] },
+        { "type": "step", "text": "Go up instead of left, key 3", "notes": ["To avoid the holes, you can just hold up and go right.", "There is also secret dialogue if you go back."] },
+        { "type": "step", "text": "Skip key 4, go up-right, then right" },
+        { "type": "step", "text": "Key 5: go right and skip the loop, then go back" },
+        { "type": "step", "text": "Key 4" },
+        { "type": "step", "text": "Unlock the door on the left" },
+        { "type": "step", "text": "Talk to the bottom apparition in the carpet room" },
+        { "type": "step", "text": "Go bottom-left and pick up the doll" },
+        { "type": "step", "text": "Return" }
+      ] },
+      { "type": "step", "text": "Fight Sei" },
+      { "type": "strategy", "title": "Sei strategy", "items": [
+        { "type": "step", "text": "You can stand straight across from her with an offset to dodge her projectile." },
+        { "type": "step", "text": "Cutscene fake-out: just spam attack." },
+        { "type": "step", "text": "Eye 1: go top, then left side." },
+        { "type": "step", "text": "Eye 2: go right, then up." },
+        { "type": "step", "text": "Eye 3 go bottom, then left side." },
+        { "type": "step", "text": "Eye 4: go bottom, then right side." },
+        { "type": "step", "text": "Dodge the tentacle in the middle." },
+        { "type": "step", "text": "Dodge the teeth in the corners by moving to the center." }
+      ] },
+      { "type": "milestone", "text": "Sei", "icon": "icons/sei_tired.png" },
+      { "type": "end", "routes": "endsAfterSei", "text": "End of run" },
+
+      { "type": "block", "routes": "tem", "items": [
+        { "type": "step", "text": "Go to bed for the Dream Battle" },
+        { "type": "strategy", "title": "Tem strategy", "items": [
+          { "type": "step", "text": "Watch the cat shooting donuts. The first time, go up a little from the bottom to dodge the donut." },
+          { "type": "step", "text": "When the cat is going back down, you can stay at the bottom and not get hit." },
+          { "type": "heading", "level": 2, "text": "Serious Tem" },
+          { "type": "step", "text": "Flurry attack: go to the E of the word: TEM, then rush left.", "notes": ["Make a 2 shape from the bottom going up.", "You will probably still get hit at least once."] },
+          { "type": "step", "text": "Donut meteors, stars, fireballs, etc. will fall: move side to side under the boss.", "notes": ["This makes the donuts, etc. fly off to the sides of the screen."] },
+          { "type": "step", "text": "Then some little donuts." },
+          { "type": "step", "text": "One big donut from the center." }
+        ] },
+        { "type": "milestone", "text": "Tem", "icon": "icons/tem.png" },
+        { "type": "end", "text": "End of run" }
+      ] }
+    ] }
+  ]
+}

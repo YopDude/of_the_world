@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speedrun Route</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icons/yoki_tired.png" sizes="any">
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="game">Route</h1><p id="sub"></p></header>
+  <nav id="tabs" role="tablist" aria-label="Route category"></nav>
+  <main class="px" role="tabpanel">
+    <p id="summary" hidden></p>
+    <div class="bar"><span id="meta"></span>
+      <div><label><input type="checkbox" id="allnotes"> Show all notes</label>
+      <label><input type="checkbox" id="allstrat"> Show all strategies</label></div></div>
+    <details class="strat xp"><summary id="xsum">Export splits</summary>
+      <div class="xbody">
+        <div class="btns">
+          <button class="btn" id="x-ls" type="button">LiveSplit (.lss)</button>
+          <button class="btn" id="x-lb" type="button">LibreSplit (.json)</button>
+          <button class="btn" id="x-all" type="button">All categories (.zip)</button>
+          <button class="btn" id="x-ico" type="button">Download icons (.zip)</button>
+        </div>
+        <label>LibreSplit icon folder <input type="text" id="libdir" placeholder="icons" autocomplete="off"></label>
+        <p class="hint">The first two buttons export the splits shown on this tab. LiveSplit files carry the icons inside. LibreSplit reads icons from files, so unzip the icons into the folder above (a full path is safest).</p>
+      </div>
+    </details>
+    <ol id="route"></ol>
+  </main>
+</div>
+<script src="route-guide.js" defer></script>
+</body>
+</html>
