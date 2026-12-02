@@ -188,11 +188,17 @@
     const nav = $("#tabs");
     nav.textContent = "";
     data.categories.forEach((cat) => {
-      const btn = el("button", "tab px", cat.name);
+      const btn = el("button", "tab px");
       btn.type = "button";
       btn.id = "t-" + cat.id;
       btn.dataset.id = cat.id;
       btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-label", cat.name);
+      btn.title = cat.name;
+      btn.append(
+        el("span", "tab-full", cat.name),
+        el("span", "tab-short", cat.short || cat.name)
+      );
       btn.onclick = () => selectCategory(cat.id);
       nav.append(btn);
     });

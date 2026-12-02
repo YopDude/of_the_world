@@ -83,6 +83,11 @@ nav {
   color: var(--ink);
   font: 400 19px var(--ui);
   cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-short {
+  display: none;
 }
 
 .tab[aria-selected="true"] {
@@ -427,6 +432,41 @@ footer label {
 }
 
 @media (max-width: 520px) {
+  nav {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 8px 3px 10px;
+  }
+
+  .tab {
+    margin: 2px;
+    padding: 6px 6px;
+    font-size: 14px;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .tab[aria-selected="true"] {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+  }
+
+  .tab:not([aria-selected="true"]) .tab-full {
+    display: none;
+  }
+
+  .tab:not([aria-selected="true"]) .tab-short {
+    display: inline;
+  }
+
+  .tab[aria-selected="true"] .tab-full {
+    display: inline;
+  }
+
+  .tab[aria-selected="true"] .tab-short {
+    display: none;
+  }
+
   main {
     padding: 14px 14px 18px;
   }

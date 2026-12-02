@@ -1,6 +1,6 @@
 {
   "_help": [
-    "categories: the route tabs, in order.",
+    "categories: the route tabs, in order. Optional 'short' sets the mobile abbreviation (defaults to 'name').",
     "routeSets: named groups of categories. Use a set name or an array of category ids in any 'routes' field.",
     "route: the shared route, in order. Items with no 'routes' show on every tab.",
     "milestone: a split (optional 'icon': a 16x16 PNG path, used on the page and in the LiveSplit/LibreSplit exports). It marks the END of a segment, so list it after the steps that lead to it. The page shows its name as the heading above those steps.",
@@ -12,11 +12,11 @@
   "game": "Of the World",
   "title": "Speedrun Route",
   "categories": [
-    { "id": "tem", "name": "Tem%", "summary": "100%: True Ending, plus the hat trade quest, and beat the Dream Battle." },
-    { "id": "true", "name": "True Ending", "summary": "Accept power, play minigames, defeat optional bosses, beat the game." },
-    { "id": "yoki", "name": "Yoki Return", "summary": "Reject power, beat the game." },
-    { "id": "noyoki", "name": "No Yoki Return", "summary": "Accept power, beat the game." },
-    { "id": "bad", "name": "Bad Ending", "summary": "Accept power, shoot the eye monster before entering the house." }
+    { "id": "tem", "name": "Tem%", "short": "Tem%", "summary": "100%: True Ending, plus the hat trade quest, and beat the Dream Battle." },
+    { "id": "true", "name": "True Ending", "short": "TE", "summary": "Accept power, play minigames, defeat optional bosses, beat the game." },
+    { "id": "yoki", "name": "Yoki Return", "short": "YR", "summary": "Reject power, beat the game." },
+    { "id": "noyoki", "name": "No Yoki Return", "short": "NYR", "summary": "Accept power, beat the game." },
+    { "id": "bad", "name": "Bad Ending", "short": "BE", "summary": "Accept power, shoot the eye monster before entering the house." }
   ],
   "routeSets": {
     "all": ["tem", "true", "yoki", "noyoki", "bad"],
