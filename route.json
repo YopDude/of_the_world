@@ -46,10 +46,10 @@
     ] },
     { "type": "step", "text": "Mountain", "notes": ["Take the apple in the cave if needed."] },
     { "type": "step", "text": "Fight Dragon", "notes": ["You can't hit the eye during the laser, but before it is fine."] },
-    { "type": "step", "routes": "accept", "text": "Accept the Dragon's power", "notes": ["Accepting the power means No Yoki Return. Rejecting it means Yoki Return."] },
-    { "type": "step", "routes": "reject", "text": "Reject the Dragon's power", "notes": ["Rejecting the power means Yoki Return. Accepting it means No Yoki Return."] },
     { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_normal.png" },
 
+    { "type": "step", "routes": "accept", "text": "Accept the Dragon's power", "notes": ["Accepting the power means No Yoki Return. Rejecting it means Yoki Return."] },
+    { "type": "step", "routes": "reject", "text": "Reject the Dragon's power", "notes": ["Rejecting the power means Yoki Return. Accepting it means No Yoki Return."] },
     { "type": "step", "text": "Mountain - Warp out", "notes": ["Or heal in the cave if required."] },
     { "type": "step", "routes": "temTrue", "text": "Go right and shoot the cat beast" },
     { "type": "step", "text": "In the central forest, kill the Blight", "notes": ["It will spawn above the girl's head. Shoot there."] },
