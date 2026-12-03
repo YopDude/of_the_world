@@ -121,13 +121,13 @@
       { "type": "strategy", "title": "Get Keys", "items": [
         { "type": "step", "text": "Key 1: second room to the right" },
         { "type": "step", "text": "Key 2: by the journal", "notes": ["Damage boost through the rolling spike"] },
-        { "type": "step", "text": "Go up instead of left, key 3", "notes": ["To avoid the holes, you can just hold up and go right.", "There is also secret dialogue if you go back."] },
-        { "type": "step", "text": "Skip key 4, go up-right, then right" },
+        { "type": "step", "text": "Key 3: Go up past the journal", "notes": ["To avoid the holes, you can just hold up and go right.", "There is also secret dialogue if you go back."] },
+        { "type": "step", "text": "Skip Key 4, go up-right, then right" },
         { "type": "step", "text": "Key 5: go right and skip the loop, then go back" },
-        { "type": "step", "text": "Key 4" },
+        { "type": "step", "text": "Key 4: Go down past the fire shooter" },
         { "type": "step", "text": "Unlock the door on the left" },
-        { "type": "step", "text": "Talk to the bottom apparition in the carpet room" },
-        { "type": "step", "text": "Go bottom-left and pick up the doll" },
+        { "type": "step", "text": "Talk to the bottom apparition downstairs by the kitchen" },
+        { "type": "step", "text": "Go left into the kitchen and pick up the doll" },
         { "type": "step", "text": "Return" }
       ]}
       ]
