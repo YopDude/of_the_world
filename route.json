@@ -80,7 +80,7 @@
     { "type": "block", "routes": "temTrue", "items": [
       { "type": "step", "text": "Go home, give Claire the order" },
       { "type": "step", "text": "Win the Potion minigame" },
-      { "type": "step", "text": "Fight Claire", "notes": ["Surprisingly long, but she only takes one hit per movement, so you can just dodge."] },
+      { "type": "step", "text": "Fight Claire", "notes": ["Shooting the clones first is faster because otherwise you have to wait for them to explode.", "First time: top is real. Second: left is real."] },
       { "type": "milestone", "text": "Claire", "icon": "icons/claire_smile.png" }
     ] },
 
