@@ -89,15 +89,17 @@
     { "type": "milestone", "text": "Morningstar", "icon": "icons/prince.png" },
 
     { "type": "step", "text": "Go to Caina's house" },
-    { "type": "heading", "level": 1, "text": "Sewer" },
     { "type": "step", "text": "Go inside the Red Hut in the east and break the crate" },
-    { "type": "step", "text": "Push the top lever" },
-    { "type": "step", "text": "Then the right-side one" },
-    { "type": "step", "text": "Then down" },
-    { "type": "step", "text": "Then back up and left, and begin pulling levers" },
-    { "type": "step", "text": "Go back to the top lever" },
-    { "type": "step", "text": "Right lever" },
-    { "type": "step", "text": "Bottom lever" },
+    
+          { "type": "strategy", "title": "Tunnels", "items": [
+        { "type": "step", "text": "Push the top lever" },
+        { "type": "step", "text": "Then the right-side one" },
+        { "type": "step", "text": "Then down" },
+        { "type": "step", "text": "Then back up and left, and begin pulling levers" },
+        { "type": "step", "text": "Go back to the top lever" },
+        { "type": "step", "text": "Right lever" },
+        { "type": "step", "text": "Bottom lever" }
+      ] },
     { "type": "step", "text": "Fight High Knight", "notes": ["Get damage in when she spawns in the middle.", "Don't worry about using the manhole cover."] },
     { "type": "milestone", "text": "High Knight", "icon": "icons/high_knight.png" },
 
@@ -114,10 +116,11 @@
       { "type": "step", "text": "Go to the village well to find Wolf" },
       { "type": "step", "text": "Go toward the red shack for a cutscene" },
       { "type": "step", "text": "Go to the graveyard" },
-      { "type": "heading", "level": 1, "text": "Void" },
-      { "type": "step", "routes": "temTrue", "text": "Key 1: second room to the right" },
+
       { "type": "block", "routes": "temTrue", "items": [
-      { "type": "step", "text": "Key 2: by the journal", "notes": ["Damage boost through the rolling spike"] },
+      { "type": "strategy", "title": "Get Keys", "items": [
+        { "type": "step", "text": "Key 1: second room to the right" },
+        { "type": "step", "text": "Key 2: by the journal", "notes": ["Damage boost through the rolling spike"] },
         { "type": "step", "text": "Go up instead of left, key 3", "notes": ["To avoid the holes, you can just hold up and go right.", "There is also secret dialogue if you go back."] },
         { "type": "step", "text": "Skip key 4, go up-right, then right" },
         { "type": "step", "text": "Key 5: go right and skip the loop, then go back" },
@@ -126,7 +129,9 @@
         { "type": "step", "text": "Talk to the bottom apparition in the carpet room" },
         { "type": "step", "text": "Go bottom-left and pick up the doll" },
         { "type": "step", "text": "Return" }
-      ] },
+      ]}
+      ]
+     },
       { "type": "step", "text": "Fight Sei" },
       { "type": "strategy", "title": "Sei strategy", "items": [
         { "type": "step", "text": "You can stand straight across from her with an offset to dodge her projectile." },
