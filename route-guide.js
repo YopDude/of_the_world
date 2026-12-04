@@ -63,16 +63,30 @@
     return [btn, panel];
   }
 
-  function createStepLi(item) {
-    const li = el("li", "step");
-    const body = el("div", "body");
-    li.append(el("span", "sq"));
-    if (item.tag) body.append(el("span", "tag", item.tag));
-    body.append(el("span", "txt", item.text));
-    if (item.notes && item.notes.length) body.append(...createNoteUI(item));
-    li.append(body);
-    return li;
+function createStepLi(item) {
+  const li = el("li", "step");
+  const body = el("div", "body");
+
+  li.append(el("span", "sq"));
+
+  if (item.tag) body.append(el("span", "tag", item.tag));
+
+  if (item.icon) {
+    const img = el("img", "step-ico");
+    img.src = item.icon;
+    img.alt = "";
+    body.append(img);
   }
+
+  body.append(el("span", "txt", item.text));
+
+  if (item.notes && item.notes.length) {
+    body.append(...createNoteUI(item));
+  }
+
+  li.append(body);
+  return li;
+}
 
   function createStrategyLi(item) {
     const li = el("li", "strategy");

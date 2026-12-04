@@ -46,7 +46,7 @@
     { "type": "step", "text": "Fight Wolf" },
     { "type": "milestone", "text": "Wolf", "icon": "icons/wolf_grin.png" },
 
-    { "type": "step", "text": "Mountain", "notes": ["Take the apple in the cave if needed."] },
+    { "type": "step", "text": "Mountain", "notes": ["To avoid tornadoes, hug the wall and/or mash the attack button.", "Take the apple in the cave if needed."] },
     { "type": "step", "text": "Fight Dragon", "notes": ["You can't hit the eye during the laser, but before it is fine."] },
     { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_normal.png" },
 
@@ -83,21 +83,21 @@
       { "type": "step", "text": "Go home, give Claire the order" },
       { "type": "step", "text": "Win the Potion minigame" },
 
-        { "type": "strategy", "title": "Potion minigame strategy", "items": [
-        { "type": "step", "text": "Answers are always the same object and question order, but not the same position." },
-        { "type": "step", "text": "1. Something solid: BANANA" },
-        { "type": "step", "text": "2. Not aquatic: BIRD" },
-        { "type": "step", "text": "3. Not avian: SHRIMP" },
-        { "type": "step", "text": "4. Not fruit: SHRIMP" },
-        { "type": "step", "text": "5. A liquid: POTION" },
-        { "type": "step", "text": "6. No legs: FISH" },
-        { "type": "step", "text": "7. Not invertebrate: FISH" },
-        { "type": "step", "text": "8. Not alive: POTION" },
-        { "type": "step", "text": "9. Has fins: FISH" },
-        { "type": "step", "text": "10. No eyes: BANANA" }
-      ] },
+    { "type": "strategy", "title": "Potion minigame strategy", "items": [
+      { "type": "step", "text": "Answers are always the same object and question order, but not the same position." },
+      { "type": "step", "icon": "icons/ingredients/banana.png", "text": "1. Something solid: BANANA" },
+      { "type": "step", "icon": "icons/ingredients/bird.png",   "text": "2. Not aquatic: BIRD" },
+      { "type": "step", "icon": "icons/ingredients/shrimp.png", "text": "3. Not avian: SHRIMP" },
+      { "type": "step", "icon": "icons/ingredients/shrimp.png", "text": "4. Not fruit: SHRIMP" },
+      { "type": "step", "icon": "icons/ingredients/potion.png", "text": "5. A liquid: POTION" },
+      { "type": "step", "icon": "icons/ingredients/fish.png",   "text": "6. No legs: FISH" },
+      { "type": "step", "icon": "icons/ingredients/fish.png",   "text": "7. Not invertebrate: FISH" },
+      { "type": "step", "icon": "icons/ingredients/potion.png", "text": "8. Not alive: POTION" },
+      { "type": "step", "icon": "icons/ingredients/fish.png",   "text": "9. Has fins: FISH" },
+      { "type": "step", "icon": "icons/ingredients/banana.png", "text": "10. No eyes: BANANA" }
+    ] },
 
-      { "type": "step", "text": "Fight Claire", "notes": ["Shooting the clones first is faster because otherwise you have to wait for them to explode."] },
+      { "type": "step", "text": "Fight Claire", "notes": ["When Claire creates clones. The real one is the sprite that is facing right (her hat is on the left side of her head).","Shooting the clones first is faster because otherwise you have to wait for them to explode."] },
       { "type": "milestone", "text": "Claire", "icon": "icons/claire_smile.png" }
     ] },
 
