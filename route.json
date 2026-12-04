@@ -33,14 +33,14 @@
     { "type": "milestone", "text": "Zera", "icon": "icons/zera_smile.png" },
 
       { "type": "block", "routes": "tem", "items": [
-      { "type": "step", "tag": "Trade 1/6", "text": "Catch a fish by the lake to the right of the Red Hut" },
-      { "type": "step", "tag": "Trade 2/6", "text": "Trade the fish at the Red Hut for a bunny", "notes": ["Won't talk to you if you have power."] }
+      { "type": "step", "tag": "Trade 1/6", "text": "Catch a FISH by the lake to the right of the Red Hut" },
+      { "type": "step", "tag": "Trade 2/6", "text": "Trade the FISH at the Red Hut for a BUNNY", "notes": ["Won't talk to you if you have power."] }
     ] },
     { "type": "step", "text": "Village: Este's mail delivery", "notes": ["Top-left house."] },
-    { "type": "block", "routes": "tem", "items": [
-      { "type": "step", "tag": "Trade 3/6", "text": "Deliver to the dark-haired kid in the village for a hammer", "notes": ["3 kids by the well.", "Won't talk to you if you have power."] }
-    ] },
     { "type": "step", "text": "Deliver mail to the 3 mailboxes" },
+    { "type": "block", "routes": "tem", "items": [
+      { "type": "step", "tag": "Trade 3/6", "text": "Deliver to the dark-haired kid in the village for a HAMMER", "notes": ["3 kids by the well.", "Won't talk to you if you have power."] }
+    ] },
     { "type": "step", "text": "Revisit Este" },
     { "type": "step", "text": "Go to the cave via the upper-left forest path" },
     { "type": "step", "text": "Fight Wolf" },
@@ -59,11 +59,13 @@
     { "type": "step", "routes": "temTrue", "text": "Re-enter the house to get Claire's order" },
     { "type": "step", "routes": "temTrue", "text": "Visit the clinic for Claire's order" },
     { "type": "block", "routes": "tem", "items": [
-      { "type": "step", "tag": "Trade 4/6", "text": "Trade with the boy next to the castle entrance for a shiny object" },
-      { "type": "step", "tag": "Trade 5/6", "text": "Deliver to the sailor next to the ship for a sandwich" },
-      { "type": "step", "tag": "Trade 6/6", "text": "Give to the cat on the boardwalk for a hat" }
+      { "type": "step", "tag": "Trade 4/6", "text": "Trade with the boy next to the castle entrance for a SHINY OBJECT" }
     ] },
     { "type": "step", "text": "Talk to the Prince" },
+       { "type": "block", "routes": "tem", "items": [
+      { "type": "step", "tag": "Trade 5/6", "text": "Deliver to the sailor next to the ship for a SANDWICH" },
+      { "type": "step", "tag": "Trade 6/6", "text": "Give to the cat on the boardwalk for a HAT" }
+    ] },
     { "type": "block", "routes": "temTrue", "items": [
       { "type": "step", "text": "Go to the mansion", "notes": ["Inspecting the crystal and dragon statue is not required."] },
       { "type": "step", "text": "Win the Zera minigame" },
@@ -76,11 +78,26 @@
       { "type": "milestone", "text": "Zera minigame", "icon": "icons/yoki_tired.png" }
     ] },
 
-    { "type": "step", "routes": "temTrue", "text": "Go back to the upper-left forest, shoot the beast, and do the Aimottle minigame" },
+    { "type": "step", "routes": "temTrue", "text": "Go back to the upper-left forest, do the Aimottle minigame then shoot the beast." },
     { "type": "block", "routes": "temTrue", "items": [
       { "type": "step", "text": "Go home, give Claire the order" },
       { "type": "step", "text": "Win the Potion minigame" },
-      { "type": "step", "text": "Fight Claire", "notes": ["Shooting the clones first is faster because otherwise you have to wait for them to explode.", "First time: top is real. Second: left is real."] },
+
+        { "type": "strategy", "title": "Potion minigame strategy", "items": [
+        { "type": "step", "text": "Answers are always the same object and question order, but not the same position." },
+        { "type": "step", "text": "1. Something solid: BANANA" },
+        { "type": "step", "text": "2. Not aquatic: BIRD" },
+        { "type": "step", "text": "3. Not avian: SHRIMP" },
+        { "type": "step", "text": "4. Not fruit: SHRIMP" },
+        { "type": "step", "text": "5. A liquid: POTION" },
+        { "type": "step", "text": "6. No legs: FISH" },
+        { "type": "step", "text": "7. Not invertebrate: FISH" },
+        { "type": "step", "text": "8. Not alive: POTION" },
+        { "type": "step", "text": "9. Has fins: FISH" },
+        { "type": "step", "text": "10. No eyes: BANANA" }
+      ] },
+
+      { "type": "step", "text": "Fight Claire", "notes": ["Shooting the clones first is faster because otherwise you have to wait for them to explode."] },
       { "type": "milestone", "text": "Claire", "icon": "icons/claire_smile.png" }
     ] },
 
@@ -152,7 +169,7 @@
           { "type": "step", "text": "Watch the cat shooting donuts. The first time, go up a little from the bottom to dodge the donut." },
           { "type": "step", "text": "When the cat is going back down, you can stay at the bottom and not get hit." },
           { "type": "heading", "level": 2, "text": "Serious Tem" },
-          { "type": "step", "text": "Flurry attack: go to the E of the word: TEM, then rush left.", "notes": ["Make a 2 shape from the bottom going up.", "You will probably still get hit at least once."] },
+          { "type": "step", "text": "Flurry attack: go to the E of the word: TEM, then rush left.", "notes": ["Make a diamond shape from the bottom, going clock-wise.", "You will probably still get hit at least once."] },
           { "type": "step", "text": "Donut meteors, stars, fireballs, etc. will fall: move side to side under the boss.", "notes": ["This makes the donuts, etc. fly off to the sides of the screen."] },
           { "type": "step", "text": "Then some little donuts." },
           { "type": "step", "text": "One big donut from the center." }
