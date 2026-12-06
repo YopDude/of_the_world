@@ -46,7 +46,7 @@
     { "type": "step", "text": "Fight Wolf" },
     { "type": "milestone", "text": "Wolf", "icon": "icons/wolf_grin.png" },
 
-    { "type": "step", "text": "Mountain", "notes": ["To avoid tornadoes, hug the wall and/or mash the attack button.", "Take the apple in the cave if needed."] },
+    { "type": "step", "text": "Mountain", "notes": ["To avoid tornadoes, hug the wall and/or mash the attack button.", "After the tornadoes section, to avoid the holes, you can just hold up and go right.", "Take the apple in the cave if needed."] },
     { "type": "step", "text": "Fight Dragon", "notes": ["You can't hit the eye during the laser, but before it is fine."] },
     { "type": "milestone", "text": "Dragon", "icon": "icons/dragon_normal.png" },
 
