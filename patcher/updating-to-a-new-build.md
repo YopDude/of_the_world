@@ -1,6 +1,6 @@
-# Updating the translation to a new game build
+# Updating the patch to a new game build
 
-Done for 1.5.2 → 1.6.2 on 2026-12-05.
+Done for 1.5.2 → 1.6.6 on 2026-12-05.
 
 ## How text is found
 Every string ends with 00. The 4 bytes before it are one of:
@@ -11,7 +11,7 @@ Every string ends with 00. The 4 bytes before it are one of:
 scan_text.py finds strings this way. On 1.5.2 it finds all 2,820 spreadsheet strings, plus the countdown "3... 2... 1...", which isn't in the sheet.
 
 ## Steps for a new build
-1. `python3 map_rom.py old.gbc new.gbc old-text.xlsx new-text.xlsx <version>`: moves every row to its new offset. Removed strings go to a "Removed in <version>" sheet. New strings are added with new IDs, an empty French cell and a "New in <version>" note.
+1. `python3 map_rom.py old.gbc new.gbc old-text.xlsx new-text.xlsx <version>`: moves every row to its new offset. Removed strings go to a "Removed in <version>" sheet. New strings are added with new IDs, an empty Language cell and a "New in <version>" note.
 2. Translate the new rows (filter on Reviewer notes "New in").
 3. `python3 rewrap.py` if any rows are too wide, then `python3 apply_translation.py new.gbc new-text.xlsx out.gbc`.
 
@@ -19,7 +19,6 @@ scan_text.py finds strings this way. On 1.5.2 it finds all 2,820 spreadsheet str
 - 2,819 strings unchanged (many moved within the ROM).
 - Removed: "But the bed was so uncomfortable that she lost HP." (ID 2600)
 - Added: IDs 2821–2824 ("But the bed was too uncomfortable.", "She won't feel too rested when she wakes up...", "I can't see...", "But maybe I can still fight!").
-- Claude drafted French for the 4 new strings and shortened 30 strings that touched the box border. All are marked "Please review" in Reviewer notes.
 
 ## Debug room patch on a new build (patcher index.html)
 The patcher looks for a `C3 xx xx 00` jump in bank 0 (the "anchor"), then writes 7 bytes after it: start X (2), start Y (2), map bank (1), map address (2). Each build moves the jump target, so the anchor needs adding to `ANCHORS`.

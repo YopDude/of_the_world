@@ -24,12 +24,12 @@
   <div class="wrap">
     <header>
       <h1>Of the World Patcher</h1>
-      <p id="sub">For game version 1.6.2</p>
+      <p id="sub">For game versions 1.6.2 to 1.6.4</p>
     </header>
 
     <main class="px">
       <p id="summary">
-        Load your ROM, tick the patches you want, then download. Patches are made for v1.6.2. Other versions might work, but expect bugs.
+        Load your ROM, tick the patches you want, then download. Other versions might work, but expect bugs.
       </p>
 
       <div class="bar">
@@ -76,22 +76,10 @@
           <ul class="patch-list">
             <li>
               <label class="patch-opt" id="optDebug">
-                <input type="checkbox" id="chkDebug" />
+                <input type="checkbox" id="chkDebug" checked/>
                 <span class="body">
-                  <strong>Debug Room</strong><span class="tag">v1.6.2 / v1.6.3</span>
+                  <strong>Debug Room</strong><span class="tag">v1.6.2 – v1.6.4</span>
                   <span class="hint" style="display:block;" id="debugStatus">Lets you get into the debug room.</span>
-                </span>
-              </label>
-            </li>
-            <li>
-              <label class="patch-opt" id="optFrench">
-                <input type="checkbox" id="chkFrench" />
-                <span class="body">
-                  <strong>French translation</strong> <span lang="fr">(Traduction française)</span><span class="tag">v1.6.2</span>
-                  <span class="hint" style="display:block;" id="frenchStatus">
-                    Fan translation, still in testing. Spot a typo or a weird line?
-                    <a href="https://github.com/YopDude/of_the_world/tree/main/translations/french">Let us know on GitHub</a>.
-                  </span>
                 </span>
               </label>
             </li>
@@ -132,9 +120,6 @@
     (function () {
       'use strict';
 
-      // ---- Patch files ----
-      const FRENCH_IPS_URL = '../translations/french/of-the-world-1.6.2-fr.ips';
-
       // ---- Debug room patch data ----
       const ANCHORS = [
         Uint8Array.from([0xc3, 0x89, 0x70, 0x00]),
@@ -152,10 +137,6 @@
       let debugPlan = null;
       let debugError = '';
 
-      let frenchIps = null;      // Uint8Array once loaded
-      let frenchError = '';
-      let frenchMaxEnd = 0;
-
       const $ = (id) => document.getElementById(id);
 
       const dom = {
@@ -166,18 +147,14 @@
         romDetails: $('romDetails'),
         patchReadyTag: $('patchReadyTag'),
         chkDebug: $('chkDebug'),
-        chkFrench: $('chkFrench'),
         optDebug: $('optDebug'),
-        optFrench: $('optFrench'),
         debugStatus: $('debugStatus'),
-        frenchStatus: $('frenchStatus'),
         btnDownload: $('btnDownload'),
         dlHint: $('dlHint'),
         msgBox: $('msgBox')
       };
 
       const DEBUG_DEFAULT = dom.debugStatus.innerHTML;
-      const FRENCH_DEFAULT = dom.frenchStatus.innerHTML;
 
       function showMsg(text) {
         dom.msgBox.textContent = text;
@@ -212,7 +189,7 @@
       function findUniqueSig(rom, sig) {
         const first = findBytes(rom, sig, 0, rom.length);
         if (first === -1) {
-          throw new Error("Couldn't find the debug room in this ROM. Is it v1.6.2 or v1.6.3?");
+          throw new Error("Couldn't find the debug room in this ROM. Is it v1.6.2, v1.6.3 or v1.6.4?");
         }
         if (findBytes(rom, sig, first + 1, rom.length) !== -1) {
           throw new Error('Found the debug room in more than one place, so this ROM is probably a different version.');
@@ -268,7 +245,7 @@
         }
 
         if (anchorIdx === -1 || !matchedAnchor) {
-          throw new Error("Couldn't find the start-up code this patch needs. Is it v1.6.2 or v1.6.3?");
+          throw new Error("Couldn't find the start-up code this patch needs. Is it v1.6.2, v1.6.3 or v1.6.4?");
         }
 
         const dataOff = anchorIdx + matchedAnchor.length;
@@ -286,76 +263,6 @@
         writeUint16LE(outBytes, plan.dataOff + 5, plan.addr);
       }
 
-      // ---- IPS ----
-      function readIps(ips) {
-        const magic = String.fromCharCode.apply(null, ips.subarray(0, 5));
-        if (magic !== 'PATCH') throw new Error('The patch file is broken (bad header).');
-        const recs = [];
-        let i = 5;
-        let maxEnd = 0;
-        while (true) {
-          if (i + 3 > ips.length) throw new Error('The patch file is cut off.');
-          if (ips[i] === 0x45 && ips[i + 1] === 0x4f && ips[i + 2] === 0x46) { i += 3; break; }
-          if (i + 5 > ips.length) throw new Error('The patch file is cut off.');
-          const off = (ips[i] << 16) | (ips[i + 1] << 8) | ips[i + 2];
-          let size = (ips[i + 3] << 8) | ips[i + 4];
-          i += 5;
-          if (size === 0) {
-            if (i + 3 > ips.length) throw new Error('The patch file is cut off.');
-            const count = (ips[i] << 8) | ips[i + 1];
-            recs.push({ off, rle: true, count, value: ips[i + 2] });
-            i += 3;
-            maxEnd = Math.max(maxEnd, off + count);
-          } else {
-            if (i + size > ips.length) throw new Error('The patch file is cut off.');
-            recs.push({ off, rle: false, data: ips.subarray(i, i + size) });
-            i += size;
-            maxEnd = Math.max(maxEnd, off + size);
-          }
-        }
-        let truncate = -1;
-        if (i + 3 <= ips.length) {
-          truncate = (ips[i] << 16) | (ips[i + 1] << 8) | ips[i + 2];
-        }
-        return { recs, maxEnd, truncate };
-      }
-
-      function applyIps(romBuf, ips) {
-        const parsed = readIps(ips);
-        let size = Math.max(romBuf.byteLength, parsed.maxEnd);
-        if (parsed.truncate >= 0) size = parsed.truncate;
-        const out = new Uint8Array(size);
-        out.set(new Uint8Array(romBuf).subarray(0, Math.min(size, romBuf.byteLength)));
-        for (const r of parsed.recs) {
-          if (r.rle) {
-            const end = Math.min(r.off + r.count, size);
-            out.fill(r.value, r.off, end);
-          } else if (r.off < size) {
-            out.set(r.off + r.data.length <= size ? r.data : r.data.subarray(0, size - r.off), r.off);
-          }
-        }
-        return out;
-      }
-
-      function loadFrenchPatch() {
-        fetch(FRENCH_IPS_URL)
-          .then((res) => {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.arrayBuffer();
-          })
-          .then((buf) => {
-            frenchIps = new Uint8Array(buf);
-            frenchMaxEnd = readIps(frenchIps).maxEnd;
-            frenchError = '';
-            updateUI();
-          })
-          .catch((err) => {
-            frenchIps = null;
-            frenchError = "Couldn't load the French patch file (" + (err && err.message ? err.message : 'unknown error') + '). Try reloading the page.';
-            updateUI();
-          });
-      }
-
       // ---- UI ----
       function setOpt(label, input, enabled) {
         input.disabled = !enabled;
@@ -365,23 +272,11 @@
 
       function selectedNames() {
         const names = [];
-        if (dom.chkFrench.checked) names.push('French');
         if (dom.chkDebug.checked) names.push('Debug Room');
         return names;
       }
 
       function updateUI() {
-        // French status shows even before a ROM is loaded
-        if (frenchError) {
-          dom.frenchStatus.textContent = frenchError;
-        } else if (!frenchIps) {
-          dom.frenchStatus.innerHTML = 'Loading the patch file…';
-        } else if (romBytes && romBytes.length < frenchMaxEnd) {
-          dom.frenchStatus.textContent = "This ROM is smaller than the game the patch was made for. It's probably not v1.6.2.";
-        } else {
-          dom.frenchStatus.innerHTML = FRENCH_DEFAULT;
-        }
-
         if (!romBytes) {
           dom.romStatus.innerHTML = '<span class="tag">NO ROM</span><span>Pick a ROM to start.</span>';
           dom.romDetails.textContent = 'No ROM loaded.';
@@ -389,7 +284,6 @@
           dom.patchReadyTag.textContent = 'NO ROM';
           dom.debugStatus.innerHTML = DEBUG_DEFAULT;
           setOpt(dom.optDebug, dom.chkDebug, true);
-          setOpt(dom.optFrench, dom.chkFrench, !!frenchIps);
           dom.btnDownload.disabled = true;
           dom.dlHint.textContent = 'Load a ROM first.';
           return;
@@ -407,7 +301,6 @@
           dom.debugStatus.textContent = debugError;
           setOpt(dom.optDebug, dom.chkDebug, false);
         }
-        setOpt(dom.optFrench, dom.chkFrench, !!frenchIps);
 
         const names = selectedNames();
         if (names.length === 0) {
@@ -449,20 +342,18 @@
           showMsg('Load a ROM first.');
           return;
         }
-        const useFrench = dom.chkFrench.checked && frenchIps;
         const useDebug = dom.chkDebug.checked && debugPlan;
-        if (!useFrench && !useDebug) {
+        if (!useDebug) {
           showMsg('Tick at least one patch.');
           return;
         }
 
         try {
-          let out = useFrench ? applyIps(romBuffer, frenchIps) : new Uint8Array(romBuffer.slice(0));
+          let out = new Uint8Array(romBuffer.slice(0));
           if (useDebug) applyDebugPlan(out, debugPlan);
           fixGbcChecksums(out);
 
           const tags = [];
-          if (useFrench) tags.push('fr');
           if (useDebug) tags.push('debug');
 
           const dot = romName.lastIndexOf('.');
@@ -513,11 +404,9 @@
       });
 
       dom.chkDebug.addEventListener('change', updateUI);
-      dom.chkFrench.addEventListener('change', updateUI);
       dom.btnDownload.addEventListener('click', downloadPatched);
 
       updateUI();
-      loadFrenchPatch();
     })();
   </script>
 </body>
