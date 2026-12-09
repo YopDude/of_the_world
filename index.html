@@ -15,6 +15,8 @@
   <header><h1 id="game">Route</h1><p id="sub"></p></header>
   <nav id="tabs" role="tablist" aria-label="Route category"></nav>
   <main class="px" role="tabpanel">
+    <div id="tipsView" hidden></div>
+    <div id="routeView">
     <p id="summary" hidden></p>
     <div class="bar"><span id="meta"></span>
       <div><label><input type="checkbox" id="allnotes"> Show all notes</label>
@@ -32,6 +34,7 @@
       </div>
     </details>
     <ol id="route"></ol>
+    </div>
   </main>
 </div>
 <script src="route-guide.js" defer></script>

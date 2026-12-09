@@ -7,10 +7,26 @@
     "step: one thing to do. Use 'notes' for hideable info behind the info icon and 'tag' for a small label.",
     "strategy: a collapsible section (closed by default) with 'title' and 'items' (steps and level-2 headings).",
     "heading: a sub-heading inside a segment (level 1 or 2). end: the run finishes here.",
+    "tips: optional. Adds a separate 'Tips' tab (not a route). Each tip has a 'title' and either 'text' (a paragraph) or 'items' (bullet points), or both.",
     "block: a group of items that all share its 'routes'. Nested blocks are intersected, so a 'temTrue' block inside a 'notBad' block only shows on Tem% and True Ending."
   ],
   "game": "Of the World",
   "title": "Speedrun Route",
+  "tips": [
+    {
+      "title": "Movement",
+      "text": "Walk in straight lines. Straight movement is 1.25 px per frame; diagonal movement is about 1.05 px per frame overall, which is roughly 15% slower. Don't cut corners diagonally."
+    },
+    {
+      "title": "Text",
+      "text": "Holding A doesn't advance text, neither does B. Mash A about every 3\u20134 frames. Alternating between A and B gives about the same result."
+    },
+    {
+      "title": "Aimottle's garden minigame",
+      "text": "You need 1,000 points or more when time runs out.",
+      "items": ["A normal plant gives +10 points.", "A big plant gives +100 points."]
+    }
+  ],
   "categories": [
     { "id": "tem", "name": "Tem Battle", "short": "Tem%", "summary": "True Ending, Temmie's hat trade quest and win the Dream Battle." },
     { "id": "true", "name": "True Ending", "short": "TE", "summary": "Accept power, play minigames, defeat optional bosses, beat the game." },
@@ -29,7 +45,7 @@
     "endsAfterSei": ["true", "yoki", "noyoki"]
   },
   "route": [
-    { "type": "step", "text": "Tutorial fight" },
+    { "type": "step", "text": "Tutorial fight", "notes": ["You can skip a cycle if you mash attack as the fight starts.","If you get the final hit standing closer to the centre, it will save time"] },
     { "type": "milestone", "text": "Zera", "icon": "icons/zera_smile.png" },
 
       { "type": "block", "routes": "tem", "items": [
@@ -97,7 +113,7 @@
       { "type": "step", "icon": "icons/ingredients/banana.png", "text": "10. No eyes: BANANA" }
     ] },
 
-      { "type": "step", "text": "Fight Claire", "notes": ["When Claire creates clones. The real one is the sprite that is facing right (her hat is on the left side of her head).","Shooting the clones first is faster because otherwise you have to wait for them to explode."] },
+      { "type": "step", "text": "Fight Claire", "notes": ["When Claire creates clones, it's easier to quickly attack them all."] },
       { "type": "milestone", "text": "Claire", "icon": "icons/claire_smile.png" }
     ] },
 

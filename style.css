@@ -486,3 +486,43 @@ footer label {
     font-size: 21px;
   }
 }
+
+/* Tips tab */
+#tipsView {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#tipsView[hidden] {
+  display: none;
+}
+
+.tip {
+  background: var(--paper);
+  padding: 12px 18px 14px;
+  box-shadow:
+    0 -2px 0 var(--ink),
+    0 2px 0 var(--ink),
+    -2px 0 0 var(--ink),
+    2px 0 0 var(--ink);
+}
+
+.tip h2 {
+  margin: 0 0 6px;
+  font: 400 24px/1.2 var(--ui);
+  color: var(--red);
+}
+
+.tip p {
+  margin: 0 0 6px;
+}
+
+.tip ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.tip li::marker {
+  color: var(--ink);
+}

@@ -10,6 +10,13 @@
   };
 
   // Resolve a "routes" value to an array of category IDs (or null for all routes).
+  // The Tips tab is a separate view, not a route category.
+  const TIPS_ID = "tips";
+  const allTabs = () => [
+    ...data.categories,
+    ...(data.tips && data.tips.length ? [{ id: TIPS_ID, name: "Tips", short: "Tips" }] : []),
+  ];
+
   const resolveRoutes = (r) => {
     if (r == null) return null;
     if (Array.isArray(r)) return r;
@@ -171,18 +178,42 @@ function createStepLi(item) {
     syncOpenStates();
   }
 
+  function renderTips() {
+    const view = $("#tipsView");
+    view.textContent = "";
+    for (const tip of data.tips || []) {
+      const card = el("section", "tip");
+      card.append(el("h2", null, tip.title));
+      if (tip.text) card.append(el("p", null, tip.text));
+      if (tip.items && tip.items.length) {
+        const ul = el("ul");
+        tip.items.forEach((t) => ul.append(el("li", null, t)));
+        card.append(ul);
+      }
+      view.append(card);
+    }
+  }
+
   function selectCategory(id, fromHash) {
-    currentCat = data.categories.find((c) => c.id === id) || data.categories[0];
+    const tabs = allTabs();
+    currentCat = tabs.find((c) => c.id === id) || tabs[0];
+    const isTips = currentCat.id === TIPS_ID;
+    $("#tipsView").hidden = !isTips;
+    $("#routeView").hidden = isTips;
     document.querySelectorAll(".tab").forEach((btn) => {
       const selected = btn.dataset.id === currentCat.id;
       btn.setAttribute("aria-selected", selected);
       btn.tabIndex = selected ? 0 : -1;
     });
     $("main").setAttribute("aria-labelledby", "t-" + currentCat.id);
-    $("#summary").textContent = currentCat.summary || "";
-    $("#summary").hidden = !currentCat.summary;
-    $("#xsum").textContent = "Export splits for " + currentCat.name;
-    render();
+    if (isTips) {
+      renderTips();
+    } else {
+      $("#summary").textContent = currentCat.summary || "";
+      $("#summary").hidden = !currentCat.summary;
+      $("#xsum").textContent = "Export splits for " + currentCat.name;
+      render();
+    }
 
     if (!fromHash) {
       try {
@@ -201,7 +232,7 @@ function createStepLi(item) {
 
     const nav = $("#tabs");
     nav.textContent = "";
-    data.categories.forEach((cat) => {
+    allTabs().forEach((cat) => {
       const btn = el("button", "tab px");
       btn.type = "button";
       btn.id = "t-" + cat.id;
@@ -221,11 +252,12 @@ function createStepLi(item) {
   }
 
   $("#tabs").addEventListener("keydown", (e) => {
-    const idx = data.categories.indexOf(currentCat);
+    const tabs = allTabs();
+    const idx = tabs.indexOf(currentCat);
     const delta = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!delta) return;
     e.preventDefault();
-    const next = data.categories[(idx + delta + data.categories.length) % data.categories.length];
+    const next = tabs[(idx + delta + tabs.length) % tabs.length];
     selectCategory(next.id);
     $("#t-" + next.id).focus();
   });
