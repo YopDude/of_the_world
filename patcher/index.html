@@ -24,22 +24,22 @@
   <div class="wrap">
     <header>
       <h1>Of the World Patcher</h1>
-      <p id="sub">For game versions 1.6.2 to 1.6.5</p>
+      <p id="sub">For game versions 1.6.2 to 1.6.5<br>対応バージョン：1.6.2〜1.6.5</p>
     </header>
 
     <main class="px">
       <p id="summary">
         Load your ROM, tick the patches you want, then download. Other versions might work, but expect bugs.<br>
-        ROMを読み込んで、使うパッチを選び、ダウンロードしてください。日本語化には英語版 v1.6.5 のROMが必要です。
+        ROMを読み込み、使うパッチにチェックを入れて、ダウンロードしてください。ほかのバージョンでも動くことがありますが、不具合が出るかもしれません。日本語化には英語版 v1.6.5 のROMが必要です。
       </p>
 
       <div class="bar">
         <div id="romStatus">
-          <span class="tag">NO ROM</span>
-          <span>Pick a ROM to start.</span>
+          <span class="tag">NO ROM / 未読込</span>
+          <span>Pick a ROM to start. / ROMを選んでください。</span>
         </div>
         <div>
-          <span class="tag" id="patchReadyTag">NO ROM</span>
+          <span class="tag" id="patchReadyTag">NO ROM / 未読込</span>
         </div>
       </div>
 
@@ -48,28 +48,30 @@
       <section id="panel-patcher">
         <div class="milestone first">
           <span class="n">1</span>
-          <span class="t">Load your ROM</span>
-          <button type="button" class="info" aria-expanded="false" aria-controls="note-1" title="More info">?</button>
+          <span class="t">Load your ROM / ROMを読み込む</span>
+          <button type="button" class="info" aria-expanded="false" aria-controls="note-1" title="More info / 詳しく">?</button>
           <p class="note" id="note-1" hidden>
-            Patching happens in your browser. Nothing gets uploaded anywhere.
+            Patching happens in your browser. Nothing gets uploaded anywhere.<br>
+            パッチはブラウザの中だけで行われます。ファイルはどこにもアップロードされません。
           </p>
         </div>
 
         <div class="xbody">
           <input type="file" id="romFile" accept=".gbc,.gb" hidden />
           <div class="btns">
-            <button type="button" class="btn" id="btnChooseRom">Choose ROM</button>
-            <button type="button" class="btn" id="btnResetRom" disabled>Remove ROM</button>
+            <button type="button" class="btn" id="btnChooseRom">Choose ROM / ROMを選ぶ</button>
+            <button type="button" class="btn" id="btnResetRom" disabled>Remove ROM / ROMを外す</button>
           </div>
-          <p class="hint" id="romDetails">No ROM loaded.</p>
+          <p class="hint" id="romDetails">No ROM loaded. / ROMが読み込まれていません。</p>
         </div>
 
         <div class="milestone">
           <span class="n">2</span>
-          <span class="t">Pick patches</span>
-          <button type="button" class="info" aria-expanded="false" aria-controls="note-2" title="More info">?</button>
+          <span class="t">Pick patches / パッチを選ぶ</span>
+          <button type="button" class="info" aria-expanded="false" aria-controls="note-2" title="More info / 詳しく">?</button>
           <p class="note" id="note-2" hidden>
-            You can tick more than one. They all go into the same file.
+            You can tick more than one. They all go into the same file.<br>
+            複数選べます。選んだパッチはすべて1つのファイルに入ります。
           </p>
         </div>
 
@@ -77,7 +79,7 @@
           <ul class="patch-list">
             <li>
               <label class="patch-opt" id="optJa">
-                <input type="checkbox" id="chkJa"/>
+                <input type="checkbox" id="chkJa" checked/>
                 <span class="body">
                   <strong>Japanese translation / 日本語化</strong><span class="tag">v1.6.5 only</span>
                   <span class="hint" style="display:block;" id="jaStatus">Unofficial fan translation. Needs the English v1.6.5 ROM.<br>非公式ファン翻訳です。英語版 v1.6.5 のROMが必要です。</span>
@@ -88,8 +90,8 @@
               <label class="patch-opt" id="optDebug">
                 <input type="checkbox" id="chkDebug"/>
                 <span class="body">
-                  <strong>Debug Room</strong><span class="tag">v1.6.2 – v1.6.5</span>
-                  <span class="hint" style="display:block;" id="debugStatus">Lets you get into the debug room.</span>
+                  <strong>Debug Room / デバッグルーム</strong><span class="tag">v1.6.2 – v1.6.5</span>
+                  <span class="hint" style="display:block;" id="debugStatus">Lets you get into the debug room.<br>ゲームをデバッグルームから始められます。</span>
                 </span>
               </label>
             </li>
@@ -97,30 +99,31 @@
         </div>
 
         <details class="strat strategy">
-          <summary>Before you download</summary>
+          <summary>Before you download / ダウンロードの前に</summary>
           <ul class="tips">
             <li class="step">
               <span class="sq"></span>
-              <div class="body">Keep a clean copy of your ROM somewhere safe.</div>
+              <div class="body">Keep a clean copy of your ROM somewhere safe.<br>元のROMは、別の安全な場所に残しておいてください。</div>
             </li>
             <li class="step">
               <span class="sq"></span>
-              <div class="body">The patched game saves as a new file. Your original isn't changed.</div>
+              <div class="body">The patched game saves as a new file. Your original isn't changed.<br>パッチを当てたゲームは新しいファイルとして保存されます。元のファイルは変わりません。</div>
             </li>
           </ul>
         </details>
 
         <div class="end">
-          <button type="button" class="btn btn-save" id="btnDownload" disabled>Download patched ROM</button>
+          <button type="button" class="btn btn-save" id="btnDownload" disabled>Download patched ROM / ダウンロード</button>
           <p class="hint" id="dlHint" style="margin-top: 8px; color: var(--cream);">
-            Load a ROM first.
+            Load a ROM first. / 先にROMを読み込んでください。
           </p>
         </div>
       </section>
 
       <footer>
         <p class="xp">
-          Wrong file? <label for="romFile">Pick a different ROM</label>.
+          Wrong file? <label for="romFile">Pick a different ROM</label>.<br>
+          ファイルを間違えたら、<label for="romFile">別のROMを選んでください</label>。
         </p>
       </footer>
     </main>
@@ -146,7 +149,7 @@
 
       function applyIps(outBytes, ips) {
         const tag = String.fromCharCode(ips[0], ips[1], ips[2], ips[3], ips[4]);
-        if (tag !== 'PATCH') throw new Error('The Japanese patch data is damaged.');
+        if (tag !== 'PATCH') throw new Error('The Japanese patch data is damaged. / 日本語化パッチのデータが壊れています。');
         let p = 5;
         while (p + 3 <= ips.length) {
           if (ips[p] === 0x45 && ips[p + 1] === 0x4F && ips[p + 2] === 0x46) return; // EOF
@@ -162,7 +165,7 @@
             p += size;
           }
         }
-        throw new Error('The Japanese patch data is damaged.');
+        throw new Error('The Japanese patch data is damaged. / 日本語化パッチのデータが壊れています。');
       }
 
       function decodeB64(b64) {
@@ -248,17 +251,17 @@
       function findUniqueSig(rom, sig) {
         const first = findBytes(rom, sig, 0, rom.length);
         if (first === -1) {
-          throw new Error("Couldn't find the debug room in this ROM. Is it v1.6.2 to v1.6.5?");
+          throw new Error("Couldn't find the debug room in this ROM. Is it v1.6.2 to v1.6.5? / このROMにデバッグルームが見つかりません。v1.6.2〜1.6.5 のROMですか？");
         }
         if (findBytes(rom, sig, first + 1, rom.length) !== -1) {
-          throw new Error('Found the debug room in more than one place, so this ROM is probably a different version.');
+          throw new Error('Found the debug room in more than one place, so this ROM is probably a different version. / デバッグルームが複数見つかりました。別のバージョンのROMのようです。');
         }
         return first;
       }
 
       function fixGbcChecksums(rom) {
         if (rom.length < 0x0150) {
-          throw new Error("This file is too small to be a GBC ROM.");
+          throw new Error("This file is too small to be a GBC ROM. / GBCのROMにしては小さすぎるファイルです。");
         }
 
         let chk = 0;
@@ -285,7 +288,7 @@
       // ---- Debug room ----
       function computeDebugPlan(srcBytes) {
         if (!srcBytes || srcBytes.length < BANK_SIZE) {
-          throw new Error('This file is too small to be a GBC ROM.');
+          throw new Error('This file is too small to be a GBC ROM. / GBCのROMにしては小さすぎるファイルです。');
         }
 
         const roomOff = findUniqueSig(srcBytes, DEBUG_ROOM_SIG);
@@ -304,12 +307,12 @@
         }
 
         if (anchorIdx === -1 || !matchedAnchor) {
-          throw new Error("Couldn't find the start-up code this patch needs. Is it v1.6.2 to v1.6.5?");
+          throw new Error("Couldn't find the start-up code this patch needs. Is it v1.6.2 to v1.6.5? / このパッチに必要な起動部分が見つかりません。v1.6.2〜1.6.5 のROMですか？");
         }
 
         const dataOff = anchorIdx + matchedAnchor.length;
         if (dataOff + 7 > srcBytes.length || dataOff + 7 > BANK_SIZE) {
-          throw new Error("This ROM doesn't line up with the debug patch.");
+          throw new Error("This ROM doesn't line up with the debug patch. / このROMにはデバッグルームのパッチが合いません。");
         }
 
         return { roomOff, bank, addr, anchorIdx, matchedAnchor, dataOff };
@@ -336,22 +339,29 @@
         return names;
       }
 
+      function selectedNamesJa() {
+        const names = [];
+        if (dom.chkJa.checked) names.push('日本語化');
+        if (dom.chkDebug.checked) names.push('デバッグルーム');
+        return names;
+      }
+
       function updateUI() {
         if (!romBytes) {
-          dom.romStatus.innerHTML = '<span class="tag">NO ROM</span><span>Pick a ROM to start.</span>';
-          dom.romDetails.textContent = 'No ROM loaded.';
+          dom.romStatus.innerHTML = '<span class="tag">NO ROM / 未読込</span><span>Pick a ROM to start. / ROMを選んでください。</span>';
+          dom.romDetails.textContent = 'No ROM loaded. / ROMが読み込まれていません。';
           dom.btnResetRom.disabled = true;
-          dom.patchReadyTag.textContent = 'NO ROM';
+          dom.patchReadyTag.textContent = 'NO ROM / 未読込';
           dom.debugStatus.innerHTML = DEBUG_DEFAULT;
           setOpt(dom.optDebug, dom.chkDebug, true);
           dom.jaStatus.innerHTML = JA_DEFAULT;
           setOpt(dom.optJa, dom.chkJa, true);
           dom.btnDownload.disabled = true;
-          dom.dlHint.textContent = 'Load a ROM first.';
+          dom.dlHint.textContent = 'Load a ROM first. / 先にROMを読み込んでください。';
           return;
         }
 
-        dom.romStatus.innerHTML = '<span class="tag">LOADED</span><strong></strong>';
+        dom.romStatus.innerHTML = '<span class="tag">LOADED / 読込済</span><strong></strong>';
         dom.romStatus.querySelector('strong').textContent = romName;
         dom.romDetails.textContent = romName + ' (' + fmtBytes(romBytes.length) + ')';
         dom.btnResetRom.disabled = false;
@@ -373,14 +383,15 @@
         }
 
         const names = selectedNames();
+        const namesJa = selectedNamesJa();
         if (names.length === 0) {
-          dom.patchReadyTag.textContent = 'PICK A PATCH';
+          dom.patchReadyTag.textContent = 'PICK A PATCH / パッチを選択';
           dom.btnDownload.disabled = true;
-          dom.dlHint.textContent = 'Tick at least one patch.';
+          dom.dlHint.textContent = 'Tick at least one patch. / パッチを1つ以上選んでください。';
         } else {
-          dom.patchReadyTag.textContent = 'READY';
+          dom.patchReadyTag.textContent = 'READY / 準備OK';
           dom.btnDownload.disabled = false;
-          dom.dlHint.textContent = 'Patching in: ' + names.join(' + ') + '.';
+          dom.dlHint.textContent = 'Patching in: ' + names.join(' + ') + '. / 当てるパッチ：' + namesJa.join('＋') + '。';
         }
       }
 
@@ -393,32 +404,32 @@
           romBytes = new Uint8Array(romBuffer);
           const crc = crc32(romBytes);
           jaOk = crc === JA_BASE_CRC;
-          jaError = jaOk ? '' : 'This ROM isn\'t the English v1.6.5 (CRC32 ' + crc.toString(16).toUpperCase().padStart(8, '0') + ', needs ECBF329A). 英語版 v1.6.5 のROMではありません。';
+          jaError = jaOk ? '' : 'This ROM isn\'t the English v1.6.5 (CRC32 ' + crc.toString(16).toUpperCase().padStart(8, '0') + ', needs ECBF329A). / 英語版 v1.6.5 のROMではありません（CRC32 が ECBF329A のROMが必要です）。';
           try {
             debugPlan = computeDebugPlan(romBytes);
             debugError = '';
           } catch (err) {
             debugPlan = null;
-            debugError = err && err.message ? err.message : "This ROM doesn't work with the debug patch.";
+            debugError = err && err.message ? err.message : "This ROM doesn't work with the debug patch. / このROMにはデバッグルームのパッチが使えません。";
           }
           updateUI();
-          showMsg('Loaded ' + romName + '.');
+          showMsg('Loaded ' + romName + '. / ' + romName + ' を読み込みました。');
         };
         reader.onerror = () => {
-          showMsg("Couldn't read " + file.name + '.');
+          showMsg("Couldn't read " + file.name + '. / ' + file.name + ' を読み込めませんでした。');
         };
         reader.readAsArrayBuffer(file);
       }
 
       function downloadPatched() {
         if (!romBuffer) {
-          showMsg('Load a ROM first.');
+          showMsg('Load a ROM first. / 先にROMを読み込んでください。');
           return;
         }
         const useDebug = dom.chkDebug.checked && debugPlan;
         const useJa = dom.chkJa.checked && jaOk;
         if (!useDebug && !useJa) {
-          showMsg('Tick at least one patch.');
+          showMsg('Tick at least one patch. / パッチを1つ以上選んでください。');
           return;
         }
 
@@ -450,9 +461,9 @@
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-          showMsg('Saved ' + downloadName + '. Have fun!');
+          showMsg('Saved ' + downloadName + '. Have fun! / ' + downloadName + ' を保存しました。楽しんでください！');
         } catch (err) {
-          showMsg(err && err.message ? err.message : 'Something went wrong while patching.');
+          showMsg(err && err.message ? err.message : 'Something went wrong while patching. / パッチ中にエラーが起きました。');
         }
       }
 
@@ -481,7 +492,7 @@
         jaError = '';
         dom.romFile.value = '';
         updateUI();
-        showMsg('ROM removed.');
+        showMsg('ROM removed. / ROMを外しました。');
       });
 
       dom.chkJa.addEventListener('change', updateUI);
