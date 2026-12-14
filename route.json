@@ -45,14 +45,14 @@
     "endsAfterSei": ["true", "yoki", "noyoki"]
   },
   "route": [
-    { "type": "step", "text": "Tutorial fight", "notes": ["You can skip a cycle if you mash attack as the fight starts.","If you get the final hit standing closer to the centre, it will save time"] },
+    { "type": "step", "text": "Tutorial fight", "notes": ["You can skip a cycle if you mash attack as the fight starts.","If you get the final hit standing closer to the centre, it will save time", "The Zera spawn rng seed are the same per patch version."] },
     { "type": "milestone", "text": "Zera", "icon": "icons/zera_smile.png" },
 
       { "type": "block", "routes": "tem", "items": [
       { "type": "step", "tag": "Trade 1/6", "text": "Catch a FISH by the lake to the right of the Red Hut" },
       { "type": "step", "tag": "Trade 2/6", "text": "Trade the FISH at the Red Hut for a BUNNY", "notes": ["Won't talk to you if you have power."] }
     ] },
-    { "type": "step", "text": "Village: Este's mail delivery", "notes": ["Top-left house."] },
+    { "type": "step", "text": "Village: Este's mail delivery"},
     { "type": "step", "text": "Deliver mail to the 3 mailboxes" },
     { "type": "block", "routes": "tem", "items": [
       { "type": "step", "tag": "Trade 3/6", "text": "Deliver to the dark-haired kid in the village for a HAMMER", "notes": ["3 kids by the well.", "Won't talk to you if you have power."] }
@@ -69,7 +69,7 @@
     { "type": "step", "routes": "accept", "text": "Accept the Dragon's power", "notes": ["Accepting the power means No Yoki Return. Rejecting it means Yoki Return."] },
     { "type": "step", "routes": "reject", "text": "Reject the Dragon's power", "notes": ["Rejecting the power means Yoki Return. Accepting it means No Yoki Return."] },
     { "type": "step", "text": "Mountain - Warp out", "notes": ["Or heal in the cave if required."] },
-    { "type": "step", "routes": "temTrue", "text": "Go right and shoot the cat beast" },
+    { "type": "step", "routes": "temTrue", "text": "Go right and shoot the harpy" },
     { "type": "step", "text": "In the central forest, kill the Blight", "notes": ["It will spawn above the girl's head. Shoot there."] },
     { "type": "step", "text": "Go home" },
     { "type": "step", "routes": "temTrue", "text": "Re-enter the house to get Claire's order" },
@@ -94,7 +94,7 @@
       { "type": "milestone", "text": "Zera minigame", "icon": "icons/yoki_tired.png" }
     ] },
 
-    { "type": "step", "routes": "temTrue", "text": "Go back to the upper-left forest, do the Aimottle minigame then shoot the beast." },
+    { "type": "step", "routes": "temTrue", "text": "Go back to the upper-left forest, do the Aimottle minigame then shoot the tigertaur." },
     { "type": "block", "routes": "temTrue", "items": [
       { "type": "step", "text": "Go home, give Claire the order" },
       { "type": "step", "text": "Win the Potion minigame" },

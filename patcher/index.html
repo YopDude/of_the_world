@@ -24,7 +24,7 @@
   <div class="wrap">
     <header>
       <h1>Of the World Patcher</h1>
-      <p id="sub">For game versions 1.6.2 to 1.6.4</p>
+      <p id="sub">For game versions 1.6.2 to 1.6.5</p>
     </header>
 
     <main class="px">
@@ -78,7 +78,7 @@
               <label class="patch-opt" id="optDebug">
                 <input type="checkbox" id="chkDebug" checked/>
                 <span class="body">
-                  <strong>Debug Room</strong><span class="tag">v1.6.2 – v1.6.4</span>
+                  <strong>Debug Room</strong><span class="tag">v1.6.2 – v1.6.5</span>
                   <span class="hint" style="display:block;" id="debugStatus">Lets you get into the debug room.</span>
                 </span>
               </label>
@@ -124,7 +124,8 @@
       const ANCHORS = [
         Uint8Array.from([0xc3, 0x89, 0x70, 0x00]),
         Uint8Array.from([0xc3, 0x93, 0x5b, 0x00]),
-        Uint8Array.from([0xc3, 0x88, 0x77, 0x00])  // v1.6.3
+        Uint8Array.from([0xc3, 0x88, 0x77, 0x00]), // v1.6.3, v1.6.4
+        Uint8Array.from([0xc3, 0x92, 0x7c, 0x00])  // v1.6.5
       ];
       const START_X = 9;
       const START_Y = 10;
@@ -189,7 +190,7 @@
       function findUniqueSig(rom, sig) {
         const first = findBytes(rom, sig, 0, rom.length);
         if (first === -1) {
-          throw new Error("Couldn't find the debug room in this ROM. Is it v1.6.2, v1.6.3 or v1.6.4?");
+          throw new Error("Couldn't find the debug room in this ROM. Is it v1.6.2 to v1.6.5?");
         }
         if (findBytes(rom, sig, first + 1, rom.length) !== -1) {
           throw new Error('Found the debug room in more than one place, so this ROM is probably a different version.');
@@ -245,7 +246,7 @@
         }
 
         if (anchorIdx === -1 || !matchedAnchor) {
-          throw new Error("Couldn't find the start-up code this patch needs. Is it v1.6.2, v1.6.3 or v1.6.4?");
+          throw new Error("Couldn't find the start-up code this patch needs. Is it v1.6.2 to v1.6.5?");
         }
 
         const dataOff = anchorIdx + matchedAnchor.length;

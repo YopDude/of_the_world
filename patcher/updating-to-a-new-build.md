@@ -1,6 +1,6 @@
 # Updating the patch to a new game build
 
-Done for 1.5.2 → 1.6.6 on 2026-12-05.
+Done for 1.5.2 → 1.6.2 on 2026-12-05. Patcher updated for 1.6.3 (2026-12-06), 1.6.4 and 1.6.5 (2026-12-14).
 
 ## How text is found
 Every string ends with 00. The 4 bytes before it are one of:
@@ -24,4 +24,10 @@ scan_text.py finds strings this way. On 1.5.2 it finds all 2,820 spreadsheet str
 The patcher looks for a `C3 xx xx 00` jump in bank 0 (the "anchor"), then writes 7 bytes after it: start X (2), start Y (2), map bank (1), map address (2). Each build moves the jump target, so the anchor needs adding to `ANCHORS`.
 - 1.6.2: `C3 89 70 00`
 - 1.6.3: `C3 88 77 00` at 0x5D4 (added 2026-12-06). Debug room header still found once, at 0x19BB16 (bank 0x66, addr 0x7B16).
+- 1.6.4: same anchor and debug room as 1.6.3, so it already worked.
+- 1.6.5: `C3 92 7C 00` at 0x5D4 (added 2026-12-14). Debug room header found once, at 0x19EF1C (bank 0x67, addr 0x6F1C). 1.6.5 is a full rebuild, so the debug room moved.
+- The `C3 93 5B 00` anchor in the list matches none of 1.6.2–1.6.5; it's probably from an earlier build. Left in, it does no harm.
 - To find it in a new build: list `C3 ?? ?? 00` matches in the first 0x4000 bytes. The right one is followed by 4 bytes, then a bank + address that point at a map header shaped like the debug room signature (`14 xx xx xx 00 00 0x 00`).
+
+## Testing the patcher
+`python3 test_patcher.py <rom> <expected debug rom>` loads the ROM in the page, ticks Debug Room, downloads and compares. On 2026-12-14 it gave identical files for 1.6.4 and 1.6.5.
