@@ -27,6 +27,11 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
   「Upstairs HUD flash fix / 2階のHUDちらつき修正」は、翻訳とは別の非公式なバグ修正です
   （ヨキの家の2階の廊下に入るとき、HUDが一瞬ちらつくのを直します）。使いたい人だけ
   チェックを入れてください。ゲーム本体で直ったら、この項目はなくなります。
+  「Hold B to fast-forward cutscenes / Bボタン長押しでイベント早送り」と
+  「Instant text / 文字を一瞬で表示」は、任意の追加機能です。早送りはイベントを飛ばさずに
+  速く再生するだけで、選択肢では止まります。
+  チート（体力無限／穴に落ちない／ボスを一撃で倒す）も、使いたい人だけ選べます。
+  どれも最初はオフです。
 
 方法2：IPSパッチ
   「Of the World Japanese.ips」を、IPS対応のパッチツール
@@ -97,6 +102,10 @@ Option 1: the patcher page (easiest)
   translation: it stops the HUD flashing for a moment when you walk into the upstairs
   hallway of Yoki's house. Tick it only if you want it; it will be removed once the
   game fixes this itself.
+  "Hold B to fast-forward cutscenes" and "Instant text" are optional extras.
+  Fast-forward plays cutscenes faster without skipping anything, and stops at choices.
+  Cheats (infinite health, no falling into holes, one-hit bosses) are there too, all
+  off unless you tick them.
 
 Option 2: the IPS patch
   Apply "Of the World Japanese.ips" to your English .gbc with any IPS

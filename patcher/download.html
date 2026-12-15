@@ -1,82 +1,85 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-title-ja="Of the World 日本語化パッチ">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Of the World 日本語化パッチ / Japanese patch</title>
+  <title>Of the World Japanese patch</title>
+  <script>
+    // Language: ?jp (or ?ja, ?lang=ja) / ?en in the link wins, then the visitor's last choice, then the browser's language; English otherwise.
+    (function () {
+      var q = location.search, lang = null;
+      if (/[?&](jp|ja)(=[^&]*)?(&|$)/i.test(q) || /[?&]lang=(jp|ja)(&|$)/i.test(q)) lang = 'ja';
+      else if (/[?&]en(=[^&]*)?(&|$)/i.test(q) || /[?&]lang=en(&|$)/i.test(q)) lang = 'en';
+      if (!lang) { try { lang = localStorage.getItem('otw-lang'); } catch (e) {} }
+      if (lang !== 'ja' && lang !== 'en') {
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        lang = /^ja\b/i.test(first) ? 'ja' : 'en';
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <link rel="icon" href="../icons/claire_smile.png" sizes="any">
   <link rel="stylesheet" href="../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lilita+One&display=swap" rel="stylesheet" />
+  <style>
+    html[lang="ja"] .l-en, html:not([lang="ja"]) .l-ja { display: none !important; }
+    .lang-switch { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+    .lang-switch .btn { font-size: 14px; padding: 4px 12px; }
+  </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Of the World 日本語化パッチ</h1>
-      <p id="sub">Japanese patch (unofficial fan translation)<br>非公式ファン翻訳</p>
+      <p class="lang-switch"><button type="button" class="btn" id="langBtn" lang="ja">日本語</button></p>
+      <h1><span class="l-en">Of the World Japanese patch</span><span class="l-ja">Of the World 日本語化パッチ</span></h1>
+      <p id="sub"><span class="l-en">Unofficial fan translation</span><span class="l-ja">非公式ファン翻訳</span></p>
     </header>
 
     <main class="px">
       <p>
-        Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』を日本語で遊ぶための、非公式のファン翻訳パッチです。
-        作者さん公認・公式のものではありません。ゲーム本体は含まれていません。<br>
-        An unofficial fan translation that lets you play Temmie Chang's Game Boy Color game <em>Of the World</em> in Japanese.
-        It isn't made or endorsed by Temmie, and the game itself isn't included.
+        <span class="l-en">An unofficial fan translation that lets you play Temmie Chang's Game Boy Color game <em>Of the World</em> in Japanese. It isn't made or endorsed by Temmie, and the game itself isn't included.</span><span class="l-ja">Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』を日本語で遊ぶための、非公式のファン翻訳パッチです。作者さん公認・公式のものではありません。ゲーム本体は含まれていません。</span>
       </p>
 
       <div class="milestone first">
         <span class="n">1</span>
-        <span class="t">いちばん簡単な方法 / The easy way</span>
+        <span class="t"><span class="l-en">The easy way</span><span class="l-ja">いちばん簡単な方法</span></span>
       </div>
       <div class="xbody">
         <p>
-          パッチャーページで、英語版の .gbc を選んでダウンロードするだけで日本語版ができます。ファイルはどこにもアップロードされません。<br>
-          Use the patcher page: pick your English .gbc and download the Japanese version. Nothing is uploaded anywhere.
+          <span class="l-en">Use the patcher page: pick your English .gbc and download the Japanese version. Nothing is uploaded anywhere.</span><span class="l-ja">パッチャーページで、英語版の .gbc を選んでダウンロードするだけで日本語版ができます。ファイルはどこにもアップロードされません。</span>
         </p>
         <div class="btns">
-          <a class="btn btn-save" href="./">パッチャーを開く / Open the patcher</a>
+          <a class="btn btn-save" href="./" id="patcherLink"><span class="l-en">Open the patcher</span><span class="l-ja">パッチャーを開く</span></a>
         </div>
       </div>
 
       <div class="milestone">
         <span class="n">2</span>
-        <span class="t">IPSファイルを使う / Use the IPS file</span>
+        <span class="t"><span class="l-en">Use the IPS file</span><span class="l-ja">IPSファイルを使う</span></span>
       </div>
       <div class="xbody">
         <p>
-          自分のパッチツールを使いたい人向けです。下のボタンで <strong>Of the World Japanese.ips</strong>（パッチの差分データ、約130KB）がダウンロードされます。
-          ゲーム本体ではありません。<br>
-          For people who prefer their own patching tool. The button below downloads <strong>Of the World Japanese.ips</strong>,
-          a small patch file (about 130 KB), not the game.
+          <span class="l-en">For people who prefer their own patching tool. The button below downloads <strong>Of the World Japanese.ips</strong>, a small patch file (about 130 KB), not the game.</span><span class="l-ja">自分のパッチツールを使いたい人向けです。下のボタンで <strong>Of the World Japanese.ips</strong>（パッチの差分データ、約130KB）がダウンロードされます。ゲーム本体ではありません。</span>
         </p>
         <div class="btns">
-          <a class="btn" href="Of%20the%20World%20Japanese.ips" download>IPSをダウンロード / Download the IPS</a>
+          <a class="btn" href="Of%20the%20World%20Japanese.ips" download><span class="l-en">Download the IPS</span><span class="l-ja">IPSをダウンロード</span></a>
         </div>
         <ul>
-          <li>
-            作者さんの itch.io ページで配布されている<strong>最新版の英語版 .gbc</strong> に当ててください。<br>
-            Apply it to the <strong>latest English .gbc</strong> from Temmie's itch.io page.
-          </li>
-          <li>
-            Rom Patcher JS（ブラウザで使えます）や Floating IPS などのツールで当てられます。<br>
-            Any IPS tool works, for example Rom Patcher JS (in the browser) or Floating IPS.
-          </li>
-          <li>
-            元の .gbc は別に保存しておき、日本語版は別のファイルとして置いてください。<br>
-            Keep a clean copy of your .gbc, and keep the Japanese version as a separate file.
-          </li>
+          <li><span class="l-en">Apply it to the <strong>latest English .gbc</strong> from Temmie's itch.io page.</span><span class="l-ja">作者さんの itch.io ページで配布されている<strong>最新版の英語版 .gbc</strong> に当ててください。</span></li>
+          <li><span class="l-en">Any IPS tool works, for example Rom Patcher JS (in the browser) or Floating IPS.</span><span class="l-ja">Rom Patcher JS（ブラウザで使えます）や Floating IPS などのツールで当てられます。</span></li>
+          <li><span class="l-en">Keep a clean copy of your .gbc, and keep the Japanese version as a separate file.</span><span class="l-ja">元の .gbc は別に保存しておき、日本語版は別のファイルとして置いてください。</span></li>
         </ul>
       </div>
 
       <div class="milestone">
         <span class="n">3</span>
-        <span class="t">報告・質問 / Feedback</span>
+        <span class="t"><span class="l-en">Feedback</span><span class="l-ja">報告・質問</span></span>
       </div>
       <div class="xbody">
         <p>
-          誤字やおかしな訳、うまく当たらないときは Discord で教えてください。<br>
-          Found a typo or an odd line, or the patch won't apply? Tell me on Discord.
+          <span class="l-en">Found a typo or an odd line, or the patch won't apply? Tell me on Discord.</span><span class="l-ja">誤字やおかしな訳、うまく当たらないときは Discord で教えてください。</span>
         </p>
         <div class="btns">
           <a class="btn" href="https://discord.gg/waYD7ygfg">Discord</a>
@@ -85,11 +88,45 @@
 
       <footer>
         <p class="xp">
-          ゲーム：Temmie Chang ／ 日本語訳：yopdude ／ フォント：美咲ゴシック（門真なむ さん）<br>
-          Game by Temmie Chang · Japanese translation by yopdude · Font: Misaki Gothic by Num Kadoma
+          <span class="l-en">Game by Temmie Chang · Japanese translation by yopdude · Font: Misaki Gothic by Num Kadoma</span><span class="l-ja">ゲーム：Temmie Chang ／ 日本語訳：yopdude ／ フォント：美咲ゴシック（門真なむ さん）</span>
         </p>
       </footer>
     </main>
   </div>
+  <script>
+    // Language switch button: shows the other language; the choice is remembered and put in the address (?jp).
+    (function () {
+      var TITLES = { en: document.title, ja: document.documentElement.getAttribute('data-title-ja') || document.title };
+      function apply(lang) {
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang];
+        var btn = document.getElementById('langBtn');
+        if (btn) { btn.textContent = lang === 'ja' ? 'English' : '日本語'; btn.setAttribute('lang', lang === 'ja' ? 'en' : 'ja'); }
+        document.querySelectorAll('[data-title-' + lang + ']').forEach(function (el) { el.title = el.getAttribute('data-title-' + lang); });
+      }
+      function choose(lang) {
+        apply(lang);
+        try { localStorage.setItem('otw-lang', lang); } catch (e) {}
+        try {
+          var u = new URL(location.href), keep = [];
+          u.searchParams.forEach(function (v, k) { if (!/^(jp|ja|en|lang)$/i.test(k)) keep.push([k, v]); });
+          var qs = keep.map(function (kv) { return encodeURIComponent(kv[0]) + (kv[1] ? '=' + encodeURIComponent(kv[1]) : ''); });
+          if (lang === 'ja') qs.unshift('jp');
+          history.replaceState(null, '', u.pathname + (qs.length ? '?' + qs.join('&') : '') + u.hash);
+        } catch (e) {}
+      }
+      apply(document.documentElement.lang === 'ja' ? 'ja' : 'en');
+      var btn = document.getElementById('langBtn');
+      if (btn) btn.addEventListener('click', function () { choose(document.documentElement.lang === 'ja' ? 'en' : 'ja'); });
+    })();
+  </script>
+  <script>
+    // Keep the chosen language when opening the patcher.
+    (function () {
+      var a = document.getElementById('patcherLink');
+      function sync() { a.href = document.documentElement.lang === 'ja' ? './?jp' : './'; }
+      sync(); document.getElementById('langBtn').addEventListener('click', sync);
+    })();
+  </script>
 </body>
 </html>

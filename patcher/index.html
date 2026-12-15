@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-ja="Of the World パッチャー">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Of the World Patcher</title>
+  <script>
+    // Language: ?jp (or ?ja, ?lang=ja) / ?en in the link wins, then the visitor's last choice, then the browser's language; English otherwise.
+    (function () {
+      var q = location.search, lang = null;
+      if (/[?&](jp|ja)(=[^&]*)?(&|$)/i.test(q) || /[?&]lang=(jp|ja)(&|$)/i.test(q)) lang = 'ja';
+      else if (/[?&]en(=[^&]*)?(&|$)/i.test(q) || /[?&]lang=en(&|$)/i.test(q)) lang = 'en';
+      if (!lang) { try { lang = localStorage.getItem('otw-lang'); } catch (e) {} }
+      if (lang !== 'ja' && lang !== 'en') {
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        lang = /^ja\b/i.test(first) ? 'ja' : 'en';
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <link rel="icon" href="../icons/claire_smile.png" sizes="any">
   <link rel="stylesheet" href="../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,29 +34,32 @@
     .btn:disabled:hover { background: var(--cream); }
     .dropzone { border: 2px dashed transparent; border-radius: 8px; padding: 8px; margin: -10px; transition: border-color .15s, background-color .15s; }
     .dropzone .drop-hint { opacity: 0.8; }
+    html[lang="ja"] .l-en, html:not([lang="ja"]) .l-ja { display: none !important; }
+    .lang-switch { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+    .lang-switch .btn { font-size: 14px; padding: 4px 12px; }
     .dropzone.dragover { border-color: currentColor; background-color: rgba(255, 255, 255, 0.08); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
+      <p class="lang-switch"><button type="button" class="btn" id="langBtn" lang="ja">日本語</button></p>
       <h1>Of the World Patcher</h1>
-      <p id="sub">For the English .gbc of Of the World<br>英語版『Of the World』の .gbc 用</p>
+      <p id="sub"><span class="l-en">For the English .gbc of Of the World</span><span class="l-ja">英語版『Of the World』の .gbc 用</span></p>
     </header>
 
     <main class="px">
       <p id="summary">
-        Load your ROM, tick the patches you want, then download. The Japanese translation needs the latest English .gbc from Temmie's itch.io page.<br>
-        ROMを読み込み、使うパッチにチェックを入れて、ダウンロードしてください。日本語化には、作者のitch.ioページで配布されている最新版の英語版 .gbc が必要です。
+        <span class="l-en">Load your ROM, tick the patches you want, then download. The Japanese translation needs the latest English .gbc from Temmie's itch.io page.</span><span class="l-ja">ROMを読み込み、使うパッチにチェックを入れて、ダウンロードしてください。日本語化には、作者のitch.ioページで配布されている最新版の英語版 .gbc が必要です。</span>
       </p>
 
       <div class="bar">
         <div id="romStatus">
-          <span class="tag">NO ROM / 未読込</span>
-          <span>Pick a ROM to start. / ROMを選んでください。</span>
+          <span class="tag"><span class="l-en">NO ROM</span><span class="l-ja">未読込</span></span>
+          <span><span class="l-en">Pick a ROM to start.</span><span class="l-ja">ROMを選んでください。</span></span>
         </div>
         <div>
-          <span class="tag" id="patchReadyTag">NO ROM / 未読込</span>
+          <span class="tag" id="patchReadyTag"><span class="l-en">NO ROM</span><span class="l-ja">未読込</span></span>
         </div>
       </div>
 
@@ -51,31 +68,29 @@
       <section id="panel-patcher">
         <div class="milestone first">
           <span class="n">1</span>
-          <span class="t">Load your ROM / ROMを読み込む</span>
-          <button type="button" class="info" aria-expanded="false" aria-controls="note-1" title="More info / 詳しく">?</button>
+          <span class="t"><span class="l-en">Load your ROM</span><span class="l-ja">ROMを読み込む</span></span>
+          <button type="button" class="info" aria-expanded="false" aria-controls="note-1" title="More info" data-title-en="More info" data-title-ja="詳しく">?</button>
           <p class="note" id="note-1" hidden>
-            Patching happens in your browser. Nothing gets uploaded anywhere.<br>
-            パッチはブラウザの中だけで行われます。ファイルはどこにもアップロードされません。
+            <span class="l-en">Patching happens in your browser. Nothing gets uploaded anywhere.</span><span class="l-ja">パッチはブラウザの中だけで行われます。ファイルはどこにもアップロードされません。</span>
           </p>
         </div>
 
         <div class="xbody dropzone" id="dropZone">
           <input type="file" id="romFile" accept=".gbc,.gb" hidden />
           <div class="btns">
-            <button type="button" class="btn" id="btnChooseRom">Choose ROM / ROMを選ぶ</button>
-            <button type="button" class="btn" id="btnResetRom" disabled>Remove ROM / ROMを外す</button>
+            <button type="button" class="btn" id="btnChooseRom"><span class="l-en">Choose ROM</span><span class="l-ja">ROMを選ぶ</span></button>
+            <button type="button" class="btn" id="btnResetRom" disabled><span class="l-en">Remove ROM</span><span class="l-ja">ROMを外す</span></button>
           </div>
-          <p class="hint drop-hint">…or drag your .gbc file here. / .gbc ファイルをここにドラッグしても読み込めます。</p>
-          <p class="hint" id="romDetails">No ROM loaded. / ROMが読み込まれていません。</p>
+          <p class="hint drop-hint"><span class="l-en">…or drag your .gbc file here.</span><span class="l-ja">.gbc ファイルをここにドラッグしても読み込めます。</span></p>
+          <p class="hint" id="romDetails"><span class="l-en">No ROM loaded.</span><span class="l-ja">ROMが読み込まれていません。</span></p>
         </div>
 
         <div class="milestone">
           <span class="n">2</span>
-          <span class="t">Pick patches / パッチを選ぶ</span>
-          <button type="button" class="info" aria-expanded="false" aria-controls="note-2" title="More info / 詳しく">?</button>
+          <span class="t"><span class="l-en">Pick patches</span><span class="l-ja">パッチを選ぶ</span></span>
+          <button type="button" class="info" aria-expanded="false" aria-controls="note-2" title="More info" data-title-en="More info" data-title-ja="詳しく">?</button>
           <p class="note" id="note-2" hidden>
-            You can tick more than one. They all go into the same file.<br>
-            複数選べます。選んだパッチはすべて1つのファイルに入ります。
+            <span class="l-en">You can tick more than one. They all go into the same file.</span><span class="l-ja">複数選べます。選んだパッチはすべて1つのファイルに入ります。</span>
           </p>
         </div>
 
@@ -85,8 +100,8 @@
               <label class="patch-opt" id="optJa">
                 <input type="checkbox" id="chkJa" checked/>
                 <span class="body">
-                  <strong>Japanese translation / 日本語化</strong><span class="tag">Latest version / 最新版</span>
-                  <span class="hint" style="display:block;" id="jaStatus">Unofficial fan translation. Needs the latest English .gbc.<br>非公式ファン翻訳です。最新版の英語版 .gbc が必要です。</span>
+                  <strong><span class="l-en">Japanese translation</span><span class="l-ja">日本語化</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="jaStatus"><span class="l-en">Unofficial fan translation. Needs the latest English .gbc.</span><span class="l-ja">非公式ファン翻訳です。最新版の英語版 .gbc が必要です。</span></span>
                 </span>
               </label>
             </li>
@@ -94,8 +109,8 @@
               <label class="patch-opt" id="optDebug">
                 <input type="checkbox" id="chkDebug"/>
                 <span class="body">
-                  <strong>Debug Room / デバッグルーム</strong><span class="tag">1.6.2+ / 1.6.2以降</span>
-                  <span class="hint" style="display:block;" id="debugStatus">Lets you get into the debug room.<br>ゲームをデバッグルームから始められます。</span>
+                  <strong><span class="l-en">Debug Room</span><span class="l-ja">デバッグルーム</span></strong><span class="tag"><span class="l-en">1.6.2+</span><span class="l-ja">1.6.2以降</span></span>
+                  <span class="hint" style="display:block;" id="debugStatus"><span class="l-en">Lets you get into the debug room.</span><span class="l-ja">ゲームをデバッグルームから始められます。</span></span>
                 </span>
               </label>
             </li>
@@ -103,8 +118,80 @@
               <label class="patch-opt" id="optHud">
                 <input type="checkbox" id="chkHud"/>
                 <span class="body">
-                  <strong>Upstairs HUD flash fix / 2階のHUDちらつき修正</strong><span class="tag">Latest version / 最新版</span>
-                  <span class="hint" style="display:block;" id="hudStatus">Unofficial bug fix: stops the HUD flashing for a moment when you walk into the upstairs hallway of Yoki's house (most noticeable leaving Claire's room). Only until the game fixes it itself.<br>非公式のバグ修正です。ヨキの家の2階の廊下に入るとき（特にクレアの部屋から出るとき）に、HUDが一瞬ちらつくのを直します。ゲーム本体で直るまでの一時的なものです。</span>
+                  <strong><span class="l-en">Upstairs HUD flash fix</span><span class="l-ja">2階のHUDちらつき修正</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="hudStatus"><span class="l-en">Unofficial bug fix: stops the HUD flashing for a moment when you walk into the upstairs hallway of Yoki's house (most noticeable leaving Claire's room). Only until the game fixes it itself.</span><span class="l-ja">非公式のバグ修正です。ヨキの家の2階の廊下に入るとき（特にクレアの部屋から出るとき）に、HUDが一瞬ちらつくのを直します。ゲーム本体で直るまでの一時的なものです。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optFf">
+                <input type="checkbox" id="chkFf"/>
+                <span class="body">
+                  <strong><span class="l-en">Hold B to fast-forward cutscenes</span><span class="l-ja">Bボタン長押しでイベント早送り</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene is playing, hold B to speed it up; text boxes advance by themselves. Nothing is skipped (every scene still plays, just faster), and choices still wait for you.</span><span class="l-ja">任意の追加機能です。イベント中にBボタンを押し続けると早送りになり、メッセージも自動で進みます。内容は飛ばさずに速く再生するだけで、選択肢では止まります。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optText">
+                <input type="checkbox" id="chkText"/>
+                <span class="body">
+                  <strong><span class="l-en">Instant text</span><span class="l-ja">文字を一瞬で表示</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="textStatus"><span class="l-en">Optional extra. Text boxes show their whole text at once instead of letter by letter.</span><span class="l-ja">任意の追加機能です。メッセージを1文字ずつではなく、一度に表示します。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optHp">
+                <input type="checkbox" id="chkHp"/>
+                <span class="body">
+                  <strong><span class="l-en">Cheat: infinite health</span><span class="l-ja">チート：体力無限</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="hpStatus"><span class="l-en">Cheat. Yoki never loses health, so there is no game over.</span><span class="l-ja">チートです。ヨキの体力が減らなくなり、ゲームオーバーになりません。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optFall">
+                <input type="checkbox" id="chkFall"/>
+                <span class="body">
+                  <strong><span class="l-en">Cheat: no falling into holes</span><span class="l-ja">チート：穴に落ちない</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="fallStatus"><span class="l-en">Cheat. Holes in the floor (in the void and on the mountain) block you like a wall instead of letting you fall in. You can still drop off the edge of an island (the game puts you back as usual), but it costs no health.</span><span class="l-ja">チートです。床の穴（無の世界や山の上）が壁のようになり、落ちなくなります。島の端からは今まで通り落ちることがあります（元の場所に戻されます）が、体力は減りません。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optBoss">
+                <input type="checkbox" id="chkBoss"/>
+                <span class="body">
+                  <strong><span class="l-en">Cheat: one-hit bosses</span><span class="l-ja">チート：ボスを一撃で倒す</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="bossStatus"><span class="l-en">Cheat. Bosses go down in a single hit (with several targets, like the eye boss, each one goes down in a single hit).</span><span class="l-ja">チートです。ボスを一撃で倒せます（目玉のボスのように的が複数あるときは、それぞれ一撃です）。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optLap">
+                <input type="checkbox" id="chkLap"/>
+                <span class="body">
+                  <strong><span class="l-en">Eye boss fight in one lap</span><span class="l-ja">目玉のボス戦を1周で</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="lapStatus"><span class="l-en">Optional extra. In the fight with the big eye (debug menu: Null), one lap through the leaves, fire and laser rooms is enough to reach the dark room where you can hit it. Normally the first time takes two laps.</span><span class="l-ja">任意の追加機能です。大きな目玉のボス戦で、葉っぱ・火・レーザーの部屋を1周するだけで、攻撃できる暗い部屋に行けます（ふだんは最初だけ2周必要です）。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optLever">
+                <input type="checkbox" id="chkLever"/>
+                <span class="body">
+                  <strong><span class="l-en">Skip the tunnel levers</span><span class="l-ja">トンネルのレバーを飛ばす</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="leverStatus"><span class="l-en">Optional extra. In the underground tunnels, both gates open the first time you use them, whatever position the other levers are in, so there's no lever pulling to do.</span><span class="l-ja">任意の追加機能です。地下トンネルの2つの門が、ほかのレバーの向きに関係なく、1回目で開きます。レバーを動かして回る必要はありません。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optKeys">
+                <input type="checkbox" id="chkKeys"/>
+                <span class="body">
+                  <strong><span class="l-en">Skip the void keys</span><span class="l-ja">無の世界のカギを飛ばす</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="keysStatus"><span class="l-en">Optional extra. The door to the lonely girl's house in the void opens without the five keys, so you can skip collecting them.</span><span class="l-ja">任意の追加機能です。無の世界にある、ひとりぼっちの少女の家のドアが、5つのカギがなくても開きます。カギ集めを飛ばせます。</span></span>
                 </span>
               </label>
             </li>
@@ -112,32 +199,29 @@
         </div>
 
         <details class="strat strategy">
-          <summary>Before you download / ダウンロードの前に</summary>
+          <summary><span class="l-en">Before you download</span><span class="l-ja">ダウンロードの前に</span></summary>
           <ul class="tips">
             <li class="step">
               <span class="sq"></span>
-              <div class="body">Keep a clean copy of your ROM somewhere safe.<br>元のROMは、別の安全な場所に残しておいてください。</div>
+              <div class="body"><span class="l-en">Keep a clean copy of your ROM somewhere safe.</span><span class="l-ja">元のROMは、別の安全な場所に残しておいてください。</span></div>
             </li>
             <li class="step">
               <span class="sq"></span>
-              <div class="body">The patched game saves as a new file. Your original isn't changed.<br>パッチを当てたゲームは新しいファイルとして保存されます。元のファイルは変わりません。</div>
+              <div class="body"><span class="l-en">The patched game saves as a new file. Your original isn't changed.</span><span class="l-ja">パッチを当てたゲームは新しいファイルとして保存されます。元のファイルは変わりません。</span></div>
             </li>
           </ul>
         </details>
 
         <div class="end">
-          <button type="button" class="btn btn-save" id="btnDownload" disabled>Download patched ROM / ダウンロード</button>
-          <button type="button" class="btn" id="btnIps" disabled>Download as an IPS patch / IPSパッチでダウンロード</button>
-          <p class="hint" id="dlHint" style="margin-top: 8px; color: var(--cream);">
-            Load a ROM first. / 先にROMを読み込んでください。
-          </p>
+          <button type="button" class="btn btn-save" id="btnDownload" disabled><span class="l-en">Download patched ROM</span><span class="l-ja">パッチを当ててダウンロード</span></button>
+          <button type="button" class="btn" id="btnIps" disabled><span class="l-en">Download as an IPS patch</span><span class="l-ja">IPSパッチでダウンロード</span></button>
+          <p class="hint" id="dlHint" style="margin-top: 8px; color: var(--cream);"><span class="l-en">Load a ROM first.</span><span class="l-ja">先にROMを読み込んでください。</span></p>
         </div>
       </section>
 
       <footer>
         <p class="xp">
-          Wrong file? <label for="romFile">Pick a different ROM</label>.<br>
-          ファイルを間違えたら、<label for="romFile">別のROMを選んでください</label>。
+          <span class="l-en">Wrong file? <label for="romFile">Pick a different ROM</label>.</span><span class="l-ja">ファイルを間違えたら、<label for="romFile">別のROMを選んでください</label>。</span>
         </p>
       </footer>
     </main>
@@ -146,6 +230,16 @@
   <script>
     (function () {
       'use strict';
+
+      // ---- Language: bilingual strings are 'English\u241eJapanese'; bi() turns them into l-en / l-ja spans ----
+      const SEP = '\u241e';
+      function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+      function bi(s) {
+        s = String(s);
+        const i = s.indexOf(SEP);
+        if (i < 0) return esc(s);
+        return '<span class="l-en">' + esc(s.slice(0, i).trim()) + '</span><span class="l-ja">' + esc(s.slice(i + 1).trim()) + '</span>';
+      }
 
       // ---- Japanese translation patch (IPS, made against the latest English .gbc; its CRC32 is JA_BASE_CRC) ----
       const JA_BASE_CRC = 0x2F5BB31C;
@@ -163,7 +257,7 @@
 
       function applyIps(outBytes, ips) {
         const tag = String.fromCharCode(ips[0], ips[1], ips[2], ips[3], ips[4]);
-        if (tag !== 'PATCH') throw new Error('The Japanese patch data is damaged. / 日本語化パッチのデータが壊れています。');
+        if (tag !== 'PATCH') throw new Error('The Japanese patch data is damaged.\u241e日本語化パッチのデータが壊れています。');
         let p = 5;
         while (p + 3 <= ips.length) {
           if (ips[p] === 0x45 && ips[p + 1] === 0x4F && ips[p + 2] === 0x46) return; // EOF
@@ -179,7 +273,7 @@
             p += size;
           }
         }
-        throw new Error('The Japanese patch data is damaged. / 日本語化パッチのデータが壊れています。');
+        throw new Error('The Japanese patch data is damaged.\u241e日本語化パッチのデータが壊れています。');
       }
 
       function decodeB64(b64) {
@@ -215,8 +309,58 @@
       }
 
       function applyHudFix(outBytes) {
-        if (!hudFixFits(outBytes)) throw new Error("The HUD fix doesn't fit this ROM. / このROMにはHUD修正が合いません。");
+        if (!hudFixFits(outBytes)) throw new Error("The HUD fix doesn't fit this ROM.\u241eこのROMにはHUD修正が合いません。");
         for (const f of HUD_FIX) outBytes.set(hexBytes(f.to), f.off);
+      }
+
+      // ---- Engine extras: hold-B fast-forward and instant text ----
+      // Byte edits to the GB Studio engine (see jp/ff_patch.py). Offered only for checked versions whose bytes match.
+      // Fast-forward: while a script holds the VM lock and B is held, skip the frame waits in the game loop and in
+      // modal text boxes, and let a held B close a text box. Instant text: always fast-forward text drawing.
+      const ENGINE_CRCS = [0xECBF329A, 0x2F5BB31C];
+      const FF_EDITS = [
+        { off: 0x003F80, from: 'ffffffffffffffffffffffffffffff', to: 'fa7edbe6202805fa90c4b7c0c3bd01' },
+        { off: 0x003F8F, from: 'ffffffffffffffffffffffffffffffffff', to: 'fa7edbe6202806fa81dbf630c9fa81dbc9' },
+        { off: 0x0DCD88, from: 'cdbd01', to: 'cd803f' },
+        { off: 0x004DE8, from: 'cdbd01', to: 'cd803f' },
+        { off: 0x004D6F, from: 'fa81db', to: 'cd8f3f' }
+      ];
+      const TEXT_EDITS = [
+        { off: 0x004AE5, from: '2807', to: '0000' }
+      ];
+
+
+      // ---- Cheats (see jp/cheats.py); only for the checked version and only if every byte matches ----
+      // Infinite health: every "health - 1" becomes "health - 0".
+      // No falling: hole actors always take their do-nothing branch (solid); island-edge falls cost no health.
+      // One-hit bosses: each boss's starting health is 0 (the eye boss's four orbs start at 1).
+      const CHEAT_CRCS = [0x2F5BB31C];
+      const toEdits = (L) => L.map(([off, from, to]) => ({ off, from, to }));
+      const HP_EDITS = toEdits([[113968,'01','00'],[113985,'01','00'],[142787,'01','00'],[228769,'01','00'],[294668,'01','00'],[722534,'01','00'],[723025,'01','00'],[766878,'01','00'],[768208,'01','00'],[769538,'01','00'],[772394,'01','00'],[773724,'01','00'],[775054,'01','00'],[776384,'01','00'],[777714,'01','00'],[779044,'01','00'],[799603,'01','00'],[835048,'01','00'],[835059,'01','00'],[835070,'01','00'],[835081,'01','00'],[835794,'01','00'],[857855,'01','00'],[863377,'01','00'],[867798,'01','00'],[883470,'01','00'],[884558,'01','00'],[885662,'01','00'],[886750,'01','00'],[887826,'01','00'],[889976,'01','00'],[931207,'01','00'],[950503,'01','00'],[951002,'01','00'],[954970,'01','00'],[956738,'01','00'],[966370,'01','00'],[987357,'01','00'],[992213,'01','00'],[993020,'01','00'],[993827,'01','00'],[994634,'01','00'],[995441,'01','00'],[996248,'01','00'],[997055,'01','00'],[997862,'01','00'],[998669,'01','00'],[999615,'01','00'],[1000422,'01','00'],[1001229,'01','00'],[1002036,'01','00'],[1002843,'01','00'],[1003650,'01','00'],[1004457,'01','00'],[1008463,'01','00'],[1009255,'01','00'],[1010047,'01','00'],[1010839,'01','00'],[1011631,'01','00'],[1012423,'01','00'],[1013215,'01','00'],[1014007,'01','00'],[1026465,'01','00'],[1027231,'01','00'],[1027997,'01','00'],[1028763,'01','00'],[1031403,'01','00'],[1036161,'01','00'],[1038386,'01','00'],[1039123,'01','00'],[1039857,'01','00'],[1050211,'01','00'],[1062718,'01','00'],[1063393,'01','00'],[1093951,'01','00'],[1097564,'01','00'],[1104446,'01','00'],[1105027,'01','00'],[1112178,'01','00'],[1112752,'01','00'],[1113326,'01','00'],[1114528,'01','00'],[1115556,'01','00'],[1116237,'01','00'],[1116805,'01','00'],[1119040,'01','00'],[1119598,'01','00'],[1121260,'01','00'],[1142671,'01','00'],[1142682,'01','00'],[1142693,'01','00'],[1142704,'01','00'],[1145210,'01','00'],[1149049,'01','00'],[1150984,'01','00'],[1151469,'01','00'],[1151954,'01','00'],[1152439,'01','00'],[1152924,'01','00'],[1153409,'01','00'],[1153894,'01','00'],[1154379,'01','00'],[1159677,'01','00'],[1160154,'01','00'],[1161108,'01','00'],[1161585,'01','00'],[1166250,'01','00'],[1166716,'01','00'],[1167181,'01','00'],[1171754,'01','00'],[1172206,'01','00'],[1183714,'01','00'],[1196193,'01','00'],[1215936,'01','00'],[1486639,'01','00'],[1486982,'01','00'],[1505486,'01','00'],[1507842,'01','00'],[1549693,'01','00'],[1549965,'01','00'],[1550509,'01','00'],[1550781,'01','00'],[1566960,'01','00'],[1567470,'01','00'],[1567725,'01','00'],[1567980,'01','00'],[1570627,'01','00']]);
+      const FALL_EDITS = toEdits([[765871,'6fb9','74d7'],[767201,'74eb','7a09'],[768531,'7a1d','7f3b'],[771387,'4545','4a63'],[772717,'4a77','4f95'],[774047,'4fa9','54c7'],[775377,'54db','59f9'],[776707,'5a0d','5f2b'],[778037,'5f3f','645d'],[882553,'7783','7baf'],[883641,'7bc3','7fef'],[884745,'4013','443f'],[885833,'4453','487f'],[886921,'4893','4cb3'],[931207,'01','00'],[1026465,'01','00'],[1027231,'01','00'],[1027997,'01','00'],[1028763,'01','00'],[1112178,'01','00'],[1112752,'01','00'],[1113326,'01','00'],[1114528,'01','00'],[1115830,'46c0','48e4'],[1116398,'48f8','4b1c'],[1118645,'51bf','53d9'],[1119203,'53ed','5607'],[1120877,'5a77','5c8f'],[1531609,'5ee3','5ff6'],[1558071,'4641','4733'],[1558333,'4747','4839'],[1558595,'484d','493f'],[1558857,'4953','4a45'],[1559119,'4a59','4b4b'],[1559381,'4b5f','4c51'],[1559643,'4c65','4d57'],[1559905,'4d6b','4e5d']]);
+      // Eye boss (Blight, debug "Null"): the laser-room warp goes to the dark room when variable 26 >= 2; make it >= 1.
+      // Tunnel gates: room 226's lever checks always pass, room 232's never fail (IF condition bytes).
+      const LEVER_EDITS = toEdits([[1068501,'06','05'],[1068578,'06','05'],[1068655,'06','05'],[1017459,'06','02'],[1017477,'06','02'],[1017495,'06','02'],[1017513,'06','02']]);
+      // Void keys: the house door's five key checks always pass (IF condition bytes).
+      const KEY_EDITS = toEdits([[81236,'06','05'],[81323,'06','05'],[81410,'06','05'],[81497,'06','05'],[81584,'06','05']]);
+      const LAP_EDITS = [{ off: 0x176414, from: '15fd1a00fe02000500', to: '15fd1a00fe01000500' }];
+      const BOSS_EDITS = toEdits([[832540,'28','00'],[833529,'28','00'],[980432,'14','00'],[981036,'14','00'],[977901,'1a','00'],[977909,'19','00'],[978383,'1a','00'],[978391,'23','00'],[1186898,'0f','01'],[1186928,'0f','01'],[1186913,'0f','01'],[1186943,'0f','01'],[881591,'0f','00'],[1171252,'0c','00'],[1171457,'0c','00'],[955688,'14','00'],[955696,'05','00'],[956382,'14','00'],[956390,'05','00'],[376842,'05','00'],[242970,'05','00'],[242978,'0f','00'],[244701,'05','00'],[244709,'0f','00']]);
+
+      function editsFit(bytes, edits) {
+        return edits.every((e) => {
+          const want = hexBytes(e.from), done = hexBytes(e.to);
+          let isFrom = true, isTo = true;
+          for (let i = 0; i < want.length; i++) {
+            if (bytes[e.off + i] !== want[i]) isFrom = false;
+            if (bytes[e.off + i] !== done[i]) isTo = false;
+          }
+          return isFrom || isTo;
+        });
+      }
+
+      function applyEdits(outBytes, edits, what) {
+        if (!editsFit(outBytes, edits)) throw new Error(what + " doesn't fit this ROM.\u241eこのROMには合いません。");
+        for (const e of edits) outBytes.set(hexBytes(e.to), e.off);
       }
 
       // ---- Debug room patch data ----
@@ -239,6 +383,14 @@
       let jaOk = false;
       let jaError = '';
       let hudOk = false;
+      let ffOk = false;
+      let textOk = false;
+      let hpOk = false;
+      let fallOk = false;
+      let bossOk = false;
+      let lapOk = false;
+      let leverOk = false;
+      let keysOk = false;
 
       const $ = (id) => document.getElementById(id);
 
@@ -254,6 +406,30 @@
         jaStatus: $('jaStatus'),
         chkDebug: $('chkDebug'),
         chkHud: $('chkHud'),
+        chkFf: $('chkFf'),
+        optFf: $('optFf'),
+        ffStatus: $('ffStatus'),
+        chkText: $('chkText'),
+        optText: $('optText'),
+        textStatus: $('textStatus'),
+        chkHp: $('chkHp'),
+        optHp: $('optHp'),
+        hpStatus: $('hpStatus'),
+        chkFall: $('chkFall'),
+        optFall: $('optFall'),
+        fallStatus: $('fallStatus'),
+        chkBoss: $('chkBoss'),
+        optBoss: $('optBoss'),
+        bossStatus: $('bossStatus'),
+        chkLap: $('chkLap'),
+        optLap: $('optLap'),
+        lapStatus: $('lapStatus'),
+        chkLever: $('chkLever'),
+        optLever: $('optLever'),
+        leverStatus: $('leverStatus'),
+        chkKeys: $('chkKeys'),
+        optKeys: $('optKeys'),
+        keysStatus: $('keysStatus'),
         optHud: $('optHud'),
         hudStatus: $('hudStatus'),
         optDebug: $('optDebug'),
@@ -266,10 +442,18 @@
 
       const DEBUG_DEFAULT = dom.debugStatus.innerHTML;
       const HUD_DEFAULT = dom.hudStatus.innerHTML;
+      const FF_DEFAULT = dom.ffStatus.innerHTML;
+      const TEXT_DEFAULT = dom.textStatus.innerHTML;
+      const HP_DEFAULT = dom.hpStatus.innerHTML;
+      const FALL_DEFAULT = dom.fallStatus.innerHTML;
+      const BOSS_DEFAULT = dom.bossStatus.innerHTML;
+      const LAP_DEFAULT = dom.lapStatus.innerHTML;
+      const LEVER_DEFAULT = dom.leverStatus.innerHTML;
+      const KEYS_DEFAULT = dom.keysStatus.innerHTML;
       const JA_DEFAULT = dom.jaStatus.innerHTML;
 
       function showMsg(text) {
-        dom.msgBox.textContent = text;
+        dom.msgBox.innerHTML = bi(text);
         dom.msgBox.hidden = false;
       }
 
@@ -301,17 +485,17 @@
       function findUniqueSig(rom, sig) {
         const first = findBytes(rom, sig, 0, rom.length);
         if (first === -1) {
-          throw new Error("Couldn't find the debug room in this ROM. Is it version 1.6.2 or later? / このROMにデバッグルームが見つかりません。バージョン 1.6.2 以降のROMですか？");
+          throw new Error("Couldn't find the debug room in this ROM. Is it version 1.6.2 or later?\u241eこのROMにデバッグルームが見つかりません。バージョン 1.6.2 以降のROMですか？");
         }
         if (findBytes(rom, sig, first + 1, rom.length) !== -1) {
-          throw new Error('Found the debug room in more than one place, so this ROM is probably a different version. / デバッグルームが複数見つかりました。別のバージョンのROMのようです。');
+          throw new Error('Found the debug room in more than one place, so this ROM is probably a different version.\u241eデバッグルームが複数見つかりました。別のバージョンのROMのようです。');
         }
         return first;
       }
 
       function fixGbcChecksums(rom) {
         if (rom.length < 0x0150) {
-          throw new Error("This file is too small to be a GBC ROM. / GBCのROMにしては小さすぎるファイルです。");
+          throw new Error("This file is too small to be a GBC ROM.\u241eGBCのROMにしては小さすぎるファイルです。");
         }
 
         let chk = 0;
@@ -338,7 +522,7 @@
       // ---- Debug room ----
       function computeDebugPlan(srcBytes) {
         if (!srcBytes || srcBytes.length < BANK_SIZE) {
-          throw new Error('This file is too small to be a GBC ROM. / GBCのROMにしては小さすぎるファイルです。');
+          throw new Error('This file is too small to be a GBC ROM.\u241eGBCのROMにしては小さすぎるファイルです。');
         }
 
         const roomOff = findUniqueSig(srcBytes, DEBUG_ROOM_SIG);
@@ -357,12 +541,12 @@
         }
 
         if (anchorIdx === -1 || !matchedAnchor) {
-          throw new Error("Couldn't find the start-up code this patch needs. Is it version 1.6.2 or later? / このパッチに必要な起動部分が見つかりません。バージョン 1.6.2 以降のROMですか？");
+          throw new Error("Couldn't find the start-up code this patch needs. Is it version 1.6.2 or later?\u241eこのパッチに必要な起動部分が見つかりません。バージョン 1.6.2 以降のROMですか？");
         }
 
         const dataOff = anchorIdx + matchedAnchor.length;
         if (dataOff + 7 > srcBytes.length || dataOff + 7 > BANK_SIZE) {
-          throw new Error("This ROM doesn't line up with the debug patch. / このROMにはデバッグルームのパッチが合いません。");
+          throw new Error("This ROM doesn't line up with the debug patch.\u241eこのROMにはデバッグルームのパッチが合いません。");
         }
 
         return { roomOff, bank, addr, anchorIdx, matchedAnchor, dataOff };
@@ -376,6 +560,16 @@
       }
 
       // ---- UI ----
+      function anyCheat() {
+        return dom.chkHp.checked || dom.chkFall.checked || dom.chkBoss.checked || dom.chkLap.checked || dom.chkLever.checked || dom.chkKeys.checked;
+      }
+
+      function cheatsChosen() {
+        const c = { hp: dom.chkHp.checked && hpOk, fall: dom.chkFall.checked && fallOk, boss: dom.chkBoss.checked && bossOk, lap: dom.chkLap.checked && lapOk, lever: dom.chkLever.checked && leverOk, keys: dom.chkKeys.checked && keysOk };
+        c.any = c.hp || c.fall || c.boss || c.lap || c.lever || c.keys;
+        return c;
+      }
+
       function setOpt(label, input, enabled) {
         input.disabled = !enabled;
         if (!enabled) input.checked = false;
@@ -387,6 +581,14 @@
         if (dom.chkJa.checked) names.push('Japanese');
         if (dom.chkDebug.checked) names.push('Debug Room');
         if (dom.chkHud.checked) names.push('HUD fix');
+        if (dom.chkFf.checked) names.push('Fast-forward');
+        if (dom.chkText.checked) names.push('Instant text');
+        if (dom.chkHp.checked) names.push('Infinite health');
+        if (dom.chkFall.checked) names.push('No falling');
+        if (dom.chkBoss.checked) names.push('One-hit bosses');
+        if (dom.chkLap.checked) names.push('Eye boss in one lap');
+        if (dom.chkLever.checked) names.push('Skip tunnel levers');
+        if (dom.chkKeys.checked) names.push('Skip void keys');
         return names;
       }
 
@@ -395,40 +597,58 @@
         if (dom.chkJa.checked) names.push('日本語化');
         if (dom.chkDebug.checked) names.push('デバッグルーム');
         if (dom.chkHud.checked) names.push('HUD修正');
+        if (dom.chkFf.checked) names.push('早送り');
+        if (dom.chkText.checked) names.push('文字一瞬表示');
+        if (dom.chkHp.checked) names.push('体力無限');
+        if (dom.chkFall.checked) names.push('穴に落ちない');
+        if (dom.chkBoss.checked) names.push('ボス一撃');
+        if (dom.chkLap.checked) names.push('目玉ボス1周');
+        if (dom.chkLever.checked) names.push('レバー省略');
+        if (dom.chkKeys.checked) names.push('カギ省略');
         return names;
       }
 
       function updateUI() {
         if (!romBytes) {
-          dom.romStatus.innerHTML = '<span class="tag">NO ROM / 未読込</span><span>Pick a ROM to start. / ROMを選んでください。</span>';
-          dom.romDetails.textContent = 'No ROM loaded. / ROMが読み込まれていません。';
+          dom.romStatus.innerHTML = '<span class="tag">' + bi('NO ROM\u241e未読込') + '</span><span>' + bi('Pick a ROM to start.\u241eROMを選んでください。') + '</span>';
+          dom.romDetails.innerHTML = bi('No ROM loaded.\u241eROMが読み込まれていません。');
           dom.btnResetRom.disabled = true;
-          dom.patchReadyTag.textContent = 'NO ROM / 未読込';
+          dom.patchReadyTag.innerHTML = bi('NO ROM\u241e未読込');
           dom.debugStatus.innerHTML = DEBUG_DEFAULT;
           setOpt(dom.optDebug, dom.chkDebug, true);
           dom.hudStatus.innerHTML = HUD_DEFAULT;
           setOpt(dom.optHud, dom.chkHud, true);
+          dom.ffStatus.innerHTML = FF_DEFAULT;
+          setOpt(dom.optFf, dom.chkFf, true);
+          dom.textStatus.innerHTML = TEXT_DEFAULT;
+          setOpt(dom.optText, dom.chkText, true);
+          dom.hpStatus.innerHTML = HP_DEFAULT; setOpt(dom.optHp, dom.chkHp, true);
+          dom.fallStatus.innerHTML = FALL_DEFAULT; setOpt(dom.optFall, dom.chkFall, true);
+          dom.bossStatus.innerHTML = BOSS_DEFAULT; setOpt(dom.optBoss, dom.chkBoss, true);
+          dom.lapStatus.innerHTML = LAP_DEFAULT; setOpt(dom.optLap, dom.chkLap, true);
+          dom.leverStatus.innerHTML = LEVER_DEFAULT; setOpt(dom.optLever, dom.chkLever, true);
+          dom.keysStatus.innerHTML = KEYS_DEFAULT; setOpt(dom.optKeys, dom.chkKeys, true);
           dom.jaStatus.innerHTML = JA_DEFAULT;
           setOpt(dom.optJa, dom.chkJa, true);
           dom.btnDownload.disabled = true;
-          const jaAlone = dom.chkJa.checked && !dom.chkDebug.checked && !dom.chkHud.checked;
+          const jaAlone = dom.chkJa.checked && !dom.chkDebug.checked && !dom.chkHud.checked && !dom.chkFf.checked && !dom.chkText.checked && !anyCheat();
           dom.btnIps.disabled = !jaAlone;
-          dom.dlHint.textContent = jaAlone
-            ? 'Load a ROM first, or download the Japanese patch as an IPS file. / 先にROMを読み込むか、日本語化パッチをIPSファイルでダウンロードしてください。'
-            : 'Load a ROM first. An IPS with Debug Room or the HUD fix is made from your ROM. / 先にROMを読み込んでください。デバッグルームやHUD修正を含むIPSは、読み込んだROMから作ります。';
+          dom.dlHint.innerHTML = bi(jaAlone
+            ? 'Load a ROM first, or download the Japanese patch as an IPS file.\u241e先にROMを読み込むか、日本語化パッチをIPSファイルでダウンロードしてください。'
+            : 'Load a ROM first. An IPS with the extra options is made from your ROM.\u241e先にROMを読み込んでください。追加の項目を含むIPSは、読み込んだROMから作ります。');
           return;
         }
 
-        dom.romStatus.innerHTML = '<span class="tag">LOADED / 読込済</span><strong></strong>';
+        dom.romStatus.innerHTML = '<span class="tag">' + bi('LOADED\u241e読込済') + '</span><strong></strong>';
         dom.romStatus.querySelector('strong').textContent = romName;
-        dom.romDetails.textContent = romName + ' (' + fmtBytes(romBytes.length) + ')';
+        dom.romDetails.innerHTML = bi(romName + ' (' + fmtBytes(romBytes.length) + ')');
         dom.btnResetRom.disabled = false;
 
         if (jaOk) {
           dom.jaStatus.innerHTML = JA_DEFAULT;
           if (dom.optJa.classList.contains('off')) { setOpt(dom.optJa, dom.chkJa, true); dom.chkJa.checked = true; }
         } else {
-          dom.jaStatus.textContent = jaError;
+          dom.jaStatus.innerHTML = bi(jaError);
           setOpt(dom.optJa, dom.chkJa, false);
         }
 
@@ -436,7 +656,7 @@
           dom.debugStatus.innerHTML = DEBUG_DEFAULT;
           setOpt(dom.optDebug, dom.chkDebug, true);
         } else {
-          dom.debugStatus.textContent = debugError;
+          dom.debugStatus.innerHTML = bi(debugError);
           setOpt(dom.optDebug, dom.chkDebug, false);
         }
 
@@ -444,22 +664,40 @@
           dom.hudStatus.innerHTML = HUD_DEFAULT;
           setOpt(dom.optHud, dom.chkHud, true);
         } else {
-          dom.hudStatus.textContent = "This fix is made for the latest English .gbc and doesn't fit this ROM. / このHUD修正は最新版の英語版 .gbc 用で、このROMには合いません。";
+          dom.hudStatus.innerHTML = bi("This fix is made for the latest English .gbc and doesn't fit this ROM.\u241eこのHUD修正は最新版の英語版 .gbc 用で、このROMには合いません。");
           setOpt(dom.optHud, dom.chkHud, false);
         }
+
+        const extraMsg = "Made for the latest English .gbc; doesn't fit this ROM.\u241e最新版の英語版 .gbc 用で、このROMには合いません。";
+        if (ffOk) { dom.ffStatus.innerHTML = FF_DEFAULT; setOpt(dom.optFf, dom.chkFf, true); }
+        else { dom.ffStatus.innerHTML = bi(extraMsg); setOpt(dom.optFf, dom.chkFf, false); }
+        if (textOk) { dom.textStatus.innerHTML = TEXT_DEFAULT; setOpt(dom.optText, dom.chkText, true); }
+        else { dom.textStatus.innerHTML = bi(extraMsg); setOpt(dom.optText, dom.chkText, false); }
+        if (hpOk) { dom.hpStatus.innerHTML = HP_DEFAULT; setOpt(dom.optHp, dom.chkHp, true); }
+        else { dom.hpStatus.innerHTML = bi(extraMsg); setOpt(dom.optHp, dom.chkHp, false); }
+        if (fallOk) { dom.fallStatus.innerHTML = FALL_DEFAULT; setOpt(dom.optFall, dom.chkFall, true); }
+        else { dom.fallStatus.innerHTML = bi(extraMsg); setOpt(dom.optFall, dom.chkFall, false); }
+        if (bossOk) { dom.bossStatus.innerHTML = BOSS_DEFAULT; setOpt(dom.optBoss, dom.chkBoss, true); }
+        else { dom.bossStatus.innerHTML = bi(extraMsg); setOpt(dom.optBoss, dom.chkBoss, false); }
+        if (lapOk) { dom.lapStatus.innerHTML = LAP_DEFAULT; setOpt(dom.optLap, dom.chkLap, true); }
+        else { dom.lapStatus.innerHTML = bi(extraMsg); setOpt(dom.optLap, dom.chkLap, false); }
+        if (leverOk) { dom.leverStatus.innerHTML = LEVER_DEFAULT; setOpt(dom.optLever, dom.chkLever, true); }
+        else { dom.leverStatus.innerHTML = bi(extraMsg); setOpt(dom.optLever, dom.chkLever, false); }
+        if (keysOk) { dom.keysStatus.innerHTML = KEYS_DEFAULT; setOpt(dom.optKeys, dom.chkKeys, true); }
+        else { dom.keysStatus.innerHTML = bi(extraMsg); setOpt(dom.optKeys, dom.chkKeys, false); }
 
         const names = selectedNames();
         const namesJa = selectedNamesJa();
         if (names.length === 0) {
-          dom.patchReadyTag.textContent = 'PICK A PATCH / パッチを選択';
+          dom.patchReadyTag.innerHTML = bi('PICK A PATCH\u241eパッチを選択');
           dom.btnDownload.disabled = true;
           dom.btnIps.disabled = true;
-          dom.dlHint.textContent = 'Tick at least one patch. / パッチを1つ以上選んでください。';
+          dom.dlHint.innerHTML = bi('Tick at least one patch.\u241eパッチを1つ以上選んでください。');
         } else {
-          dom.patchReadyTag.textContent = 'READY / 準備OK';
+          dom.patchReadyTag.innerHTML = bi('READY\u241e準備OK');
           dom.btnDownload.disabled = false;
           dom.btnIps.disabled = false;
-          dom.dlHint.textContent = 'Patching in: ' + names.join(' + ') + '. / 当てるパッチ：' + namesJa.join('＋') + '。';
+          dom.dlHint.innerHTML = bi('Patching in: ' + names.join(' + ') + '.\u241e当てるパッチ：' + namesJa.join('＋') + '。');
         }
       }
 
@@ -473,25 +711,34 @@
           const crc = crc32(romBytes);
           const crcHex = crc.toString(16).toUpperCase().padStart(8, '0');
           jaOk = crc === JA_BASE_CRC;
-          jaError = jaOk ? '' : 'This isn\'t the English version the Japanese patch was made for. Get the latest .gbc from Temmie\'s itch.io page. (CRC32 ' + crcHex + ') / 日本語化パッチに対応した英語版ではありません。作者のitch.ioページから最新版の .gbc を入手してください。（CRC32: ' + crcHex + '）';
+          jaError = jaOk ? '' : 'This isn\'t the English version the Japanese patch was made for. Get the latest .gbc from Temmie\'s itch.io page. (CRC32 ' + crcHex + ')\u241e日本語化パッチに対応した英語版ではありません。作者のitch.ioページから最新版の .gbc を入手してください。（CRC32: ' + crcHex + '）';
           hudOk = HUD_FIX_CRCS.includes(crc) && hudFixFits(romBytes);
+          ffOk = ENGINE_CRCS.includes(crc) && editsFit(romBytes, FF_EDITS);
+          textOk = ENGINE_CRCS.includes(crc) && editsFit(romBytes, TEXT_EDITS);
+          hpOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, HP_EDITS);
+          fallOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, FALL_EDITS);
+          bossOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, BOSS_EDITS);
+          lapOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, LAP_EDITS);
+          leverOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, LEVER_EDITS);
+          keysOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, KEY_EDITS);
           try {
             debugPlan = computeDebugPlan(romBytes);
             debugError = '';
           } catch (err) {
             debugPlan = null;
-            debugError = err && err.message ? err.message : "This ROM doesn't work with the debug patch. / このROMにはデバッグルームのパッチが使えません。";
+            debugError = err && err.message ? err.message : "This ROM doesn't work with the debug patch.\u241eこのROMにはデバッグルームのパッチが使えません。";
           }
           updateUI();
-          showMsg('Loaded ' + romName + '. / ' + romName + ' を読み込みました。');
+          showMsg('Loaded ' + romName + '.\u241e' + romName + ' を読み込みました。');
         };
         reader.onerror = () => {
-          showMsg("Couldn't read " + file.name + '. / ' + file.name + ' を読み込めませんでした。');
+          showMsg("Couldn't read " + file.name + '.\u241e' + file.name + ' を読み込めませんでした。');
         };
         reader.readAsArrayBuffer(file);
       }
 
-      function buildPatched(useJa, useDebug, useHud) {
+      function buildPatched(useJa, useDebug, useHud, useFf, useText, ch) {
+        ch = ch || {};
         const out = new Uint8Array(romBuffer.slice(0));
         let plan = debugPlan;
         if (useJa) {
@@ -500,6 +747,14 @@
         }
         if (useDebug) applyDebugPlan(out, plan);
         if (useHud) applyHudFix(out);
+        if (useFf) applyEdits(out, FF_EDITS, 'Fast-forward');
+        if (useText) applyEdits(out, TEXT_EDITS, 'Instant text');
+        if (ch.hp) applyEdits(out, HP_EDITS, 'Infinite health');
+        if (ch.fall) applyEdits(out, FALL_EDITS, 'No falling');
+        if (ch.boss) applyEdits(out, BOSS_EDITS, 'One-hit bosses');
+        if (ch.lap) applyEdits(out, LAP_EDITS, 'Eye boss in one lap');
+        if (ch.lever) applyEdits(out, LEVER_EDITS, 'Skip tunnel levers');
+        if (ch.keys) applyEdits(out, KEY_EDITS, 'Skip void keys');
         fixGbcChecksums(out);
         return out;
       }
@@ -548,63 +803,86 @@
         return out;
       }
 
-      function ipsName(useJa, useDebug, useHud) {
+      function ipsName(useJa, useDebug, useHud, useFf, useText, ch) {
+        ch = ch || {};
         const parts = [];
         if (useJa) parts.push('Japanese');
         if (useDebug) parts.push('Debug Room');
         if (useHud) parts.push('HUD fix');
+        if (useFf) parts.push('Fast-forward');
+        if (useText) parts.push('Instant text');
+        if (ch.hp) parts.push('Infinite health');
+        if (ch.fall) parts.push('No falling');
+        if (ch.boss) parts.push('One-hit bosses');
+        if (ch.lap) parts.push('Eye boss in one lap');
+        if (ch.lever) parts.push('Skip tunnel levers');
+        if (ch.keys) parts.push('Skip void keys');
         return 'Of the World ' + parts.join(' + ') + '.ips';
       }
 
       function downloadIps() {
         try {
           if (!romBuffer) {
-            if (!(dom.chkJa.checked && !dom.chkDebug.checked && !dom.chkHud.checked)) {
-              showMsg('Load a ROM first. / 先にROMを読み込んでください。');
+            if (!(dom.chkJa.checked && !dom.chkDebug.checked && !dom.chkHud.checked && !dom.chkFf.checked && !dom.chkText.checked && !anyCheat())) {
+              showMsg('Load a ROM first.\u241e先にROMを読み込んでください。');
               return;
             }
             const name = ipsName(true, false);
             saveFile(decodeB64(JA_IPS_B64), name);
-            showMsg('Saved ' + name + '. It only works on the latest English .gbc. / ' + name + ' を保存しました。最新版の英語版 .gbc にだけ使えます。');
+            showMsg('Saved ' + name + '. It only works on the latest English .gbc.\u241e' + name + ' を保存しました。最新版の英語版 .gbc にだけ使えます。');
             return;
           }
           const useDebug = dom.chkDebug.checked && debugPlan;
           const useJa = dom.chkJa.checked && jaOk;
           const useHud = dom.chkHud.checked && hudOk;
-          if (!useDebug && !useJa && !useHud) {
-            showMsg('Tick at least one patch. / パッチを1つ以上選んでください。');
+          const useFf = dom.chkFf.checked && ffOk;
+          const useText = dom.chkText.checked && textOk;
+        const ch = cheatsChosen();
+          if (!useDebug && !useJa && !useHud && !useFf && !useText && !ch.any) {
+            showMsg('Tick at least one patch.\u241eパッチを1つ以上選んでください。');
             return;
           }
           const orig = new Uint8Array(romBuffer);
-          const ips = makeIps(orig, buildPatched(useJa, useDebug, useHud));
-          const name = ipsName(useJa, useDebug, useHud);
+          const ips = makeIps(orig, buildPatched(useJa, useDebug, useHud, useFf, useText, ch));
+          const name = ipsName(useJa, useDebug, useHud, useFf, useText, ch);
           saveFile(ips, name);
-          showMsg('Saved ' + name + '. It works on the same ROM you loaded here. / ' + name + ' を保存しました。ここで読み込んだのと同じROMに使えます。');
+          showMsg('Saved ' + name + '. It works on the same ROM you loaded here.\u241e' + name + ' を保存しました。ここで読み込んだのと同じROMに使えます。');
         } catch (err) {
-          showMsg(err && err.message ? err.message : 'Something went wrong while making the IPS. / IPSを作るときにエラーが起きました。');
+          showMsg(err && err.message ? err.message : 'Something went wrong while making the IPS.\u241eIPSを作るときにエラーが起きました。');
         }
       }
 
       function downloadPatched() {
         if (!romBuffer) {
-          showMsg('Load a ROM first. / 先にROMを読み込んでください。');
+          showMsg('Load a ROM first.\u241e先にROMを読み込んでください。');
           return;
         }
         const useDebug = dom.chkDebug.checked && debugPlan;
         const useJa = dom.chkJa.checked && jaOk;
         const useHud = dom.chkHud.checked && hudOk;
-        if (!useDebug && !useJa && !useHud) {
-          showMsg('Tick at least one patch. / パッチを1つ以上選んでください。');
+        const useFf = dom.chkFf.checked && ffOk;
+        const useText = dom.chkText.checked && textOk;
+        const ch = cheatsChosen();
+        if (!useDebug && !useJa && !useHud && !useFf && !useText && !ch.any) {
+          showMsg('Tick at least one patch.\u241eパッチを1つ以上選んでください。');
           return;
         }
 
         try {
-          const out = buildPatched(useJa, useDebug, useHud);
+          const out = buildPatched(useJa, useDebug, useHud, useFf, useText, ch);
 
           const tags = [];
           if (useJa) tags.push('ja');
           if (useDebug) tags.push('debug');
           if (useHud) tags.push('hudfix');
+          if (useFf) tags.push('ff');
+          if (useText) tags.push('instanttext');
+          if (ch.hp) tags.push('infhp');
+          if (ch.fall) tags.push('nofall');
+          if (ch.boss) tags.push('onehit');
+          if (ch.lap) tags.push('onelap');
+          if (ch.lever) tags.push('nolevers');
+          if (ch.keys) tags.push('nokeys');
 
           const dot = romName.lastIndexOf('.');
           const base = dot > 0 ? romName.slice(0, dot) : romName;
@@ -613,9 +891,9 @@
 
           saveFile(out, downloadName);
 
-          showMsg('Saved ' + downloadName + '. Have fun! / ' + downloadName + ' を保存しました。楽しんでください！');
+          showMsg('Saved ' + downloadName + '. Have fun!\u241e' + downloadName + ' を保存しました。楽しんでください！');
         } catch (err) {
-          showMsg(err && err.message ? err.message : 'Something went wrong while patching. / パッチ中にエラーが起きました。');
+          showMsg(err && err.message ? err.message : 'Something went wrong while patching.\u241eパッチ中にエラーが起きました。');
         }
       }
 
@@ -657,7 +935,7 @@
         dropZone.classList.remove('dragover');
         const files = e.dataTransfer.files;
         if (!files || files.length === 0) return;
-        if (files.length > 1) showMsg('Drop one file at a time. / ファイルは1つずつドロップしてください。');
+        if (files.length > 1) showMsg('Drop one file at a time.\u241eファイルは1つずつドロップしてください。');
         handleFile(files[0]);
       });
 
@@ -674,18 +952,61 @@
         jaOk = false;
         jaError = '';
         hudOk = false;
+        ffOk = false;
+        textOk = false;
+        hpOk = false;
+        fallOk = false;
+        bossOk = false;
+        lapOk = false;
+        leverOk = false;
+        keysOk = false;
         dom.romFile.value = '';
         updateUI();
-        showMsg('ROM removed. / ROMを外しました。');
+        showMsg('ROM removed.\u241eROMを外しました。');
       });
 
       dom.chkJa.addEventListener('change', updateUI);
       dom.chkDebug.addEventListener('change', updateUI);
       dom.chkHud.addEventListener('change', updateUI);
+      dom.chkFf.addEventListener('change', updateUI);
+      dom.chkText.addEventListener('change', updateUI);
+      dom.chkHp.addEventListener('change', updateUI);
+      dom.chkFall.addEventListener('change', updateUI);
+      dom.chkBoss.addEventListener('change', updateUI);
+      dom.chkLap.addEventListener('change', updateUI);
+      dom.chkLever.addEventListener('change', updateUI);
+      dom.chkKeys.addEventListener('change', updateUI);
       dom.btnDownload.addEventListener('click', downloadPatched);
       dom.btnIps.addEventListener('click', downloadIps);
 
       updateUI();
+    })();
+  </script>
+  <script>
+    // Language switch button: shows the other language; the choice is remembered and put in the address (?jp).
+    (function () {
+      var TITLES = { en: document.title, ja: document.documentElement.getAttribute('data-title-ja') || document.title };
+      function apply(lang) {
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang];
+        var btn = document.getElementById('langBtn');
+        if (btn) { btn.textContent = lang === 'ja' ? 'English' : '日本語'; btn.setAttribute('lang', lang === 'ja' ? 'en' : 'ja'); }
+        document.querySelectorAll('[data-title-' + lang + ']').forEach(function (el) { el.title = el.getAttribute('data-title-' + lang); });
+      }
+      function choose(lang) {
+        apply(lang);
+        try { localStorage.setItem('otw-lang', lang); } catch (e) {}
+        try {
+          var u = new URL(location.href), keep = [];
+          u.searchParams.forEach(function (v, k) { if (!/^(jp|ja|en|lang)$/i.test(k)) keep.push([k, v]); });
+          var qs = keep.map(function (kv) { return encodeURIComponent(kv[0]) + (kv[1] ? '=' + encodeURIComponent(kv[1]) : ''); });
+          if (lang === 'ja') qs.unshift('jp');
+          history.replaceState(null, '', u.pathname + (qs.length ? '?' + qs.join('&') : '') + u.hash);
+        } catch (e) {}
+      }
+      apply(document.documentElement.lang === 'ja' ? 'ja' : 'en');
+      var btn = document.getElementById('langBtn');
+      if (btn) btn.addEventListener('click', function () { choose(document.documentElement.lang === 'ja' ? 'en' : 'ja'); });
     })();
   </script>
 </body>
