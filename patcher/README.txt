@@ -1,4 +1,4 @@
-Of the World 日本語化パッチ（非公式ファン翻訳） v1.1
+Of the World 日本語化パッチ（非公式ファン翻訳）
 =====================================================
 
 Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』を日本語で遊ぶための
@@ -11,24 +11,28 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 
 ■ 必要なもの
 -------------
-・英語版『Of the World』の .gbc ファイル、バージョン 1.6.6
-  （CRC32: 2F5BB31C）
-  これ以外のバージョンには使えません。
+・英語版『Of the World』の .gbc ファイル（作者さんの itch.io ページで配布されている最新版）
+  ほかのバージョンには使えません。ゲームが更新されたときは、パッチもあとから更新します。
 
 
 ■ パッチの当て方
 -----------------
 方法1：パッチャーページ（いちばん簡単）
-  1. パッチャーページを開く： [パッチャーページのURL]
-  2. 「Choose ROM」で英語版 1.6.6 の .gbc を選ぶ
+  1. パッチャーページを開く： https://yopdude.github.io/of_the_world/patcher/
+  2. 「Choose ROM」で英語版の .gbc を選ぶ
   3. 「Japanese translation / 日本語化」にチェックが入っていることを確認
   4. 「Download patched ROM」で日本語版を保存
   パッチはブラウザの中だけで行われ、ファイルはどこにもアップロードされません。
   「Debug Room」にもチェックを入れると、デバッグルームから始まる版になります。
+  「Upstairs HUD flash fix / 2階のHUDちらつき修正」は、翻訳とは別の非公式なバグ修正です
+  （ヨキの家の2階の廊下に入るとき、HUDが一瞬ちらつくのを直します）。使いたい人だけ
+  チェックを入れてください。ゲーム本体で直ったら、この項目はなくなります。
 
 方法2：IPSパッチ
-  「Of the World 1.6.6 Japanese.ips」を、IPS対応のパッチツール
-  （Rom Patcher JS、Floating IPS など）で英語版 1.6.6 の .gbc に当ててください。
+  「Of the World Japanese.ips」を、IPS対応のパッチツール
+  （Rom Patcher JS、Floating IPS など）で英語版の .gbc に当ててください。
+  IPSは次のページからもダウンロードできます：
+  https://yopdude.github.io/of_the_world/patcher/download.html
 
 元の .gbc は必ず別に保存しておいてください。
 
@@ -37,7 +41,7 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 -----------------
 ・日本語版は、元のゲームとは別のファイルとして、別の場所に置いてください。
   （作者さんの案内と同じく、セーブのある .gbc に上書きしないでください）
-・古いバージョン（1.6.5 以前）のセーブは使えません。
+・ほかのバージョンのセーブは引き継げないことがあります。
 
 
 ■ 翻訳について
@@ -49,9 +53,8 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 
 ■ 誤字・おかしな訳の報告
 -------------------------
-見つけたら、次のどれかで教えてください。スクリーンショットがあると助かります。
-・Discord： [DiscordのURL]
-・itch.io の投稿： [itch.io の投稿のURL]
+見つけたら Discord で教えてください。スクリーンショットがあると助かります。
+・Discord： https://discord.gg/waYD7ygfg
 どの場面か（だれのセリフか、どこで見たか）と、表示された文章を添えてください。
 
 
@@ -61,16 +64,9 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 日本語訳     yopdude（辞書と翻訳ツールを多用しています）
 フォント     美咲ゴシック（門真なむ さん / littlelimit.net）
 
-
-■ 更新履歴
------------
-v1.1  ゲーム本体 1.6.6 に対応（翻訳の内容は v1.0 と同じです）
-v1.0  最初の公開（ゲーム本体 1.6.5 用）
-
-
 =====================================================
 
-Of the World Japanese patch (unofficial fan translation) v1.1
+Of the World Japanese patch (unofficial fan translation)
 ==============================================================
 
 An unofficial fan translation that lets you play Temmie Chang's Game Boy Color game
@@ -83,23 +79,29 @@ An unofficial fan translation that lets you play Temmie Chang's Game Boy Color g
 
 What you need
 -------------
-- The English "Of the World" .gbc file, version 1.6.6 (CRC32: 2F5BB31C).
-  The patch does not work with any other version.
+- The English "Of the World" .gbc file: the latest version on Temmie's itch.io page.
+  The patch does not work with other versions. When the game is updated, the patch
+  will be updated too.
 
 
 How to patch
 ------------
 Option 1: the patcher page (easiest)
-  1. Open the patcher page: [patcher page URL]
-  2. Click "Choose ROM" and pick your English 1.6.6 .gbc
+  1. Open the patcher page: https://yopdude.github.io/of_the_world/patcher/
+  2. Click "Choose ROM" and pick your English .gbc
   3. Make sure "Japanese translation / 日本語化" is ticked
   4. Click "Download patched ROM"
   Patching happens in your browser; nothing is uploaded anywhere.
   Tick "Debug Room" as well if you want a version that starts in the debug room.
+  "Upstairs HUD flash fix" is an optional, unofficial bug fix, separate from the
+  translation: it stops the HUD flashing for a moment when you walk into the upstairs
+  hallway of Yoki's house. Tick it only if you want it; it will be removed once the
+  game fixes this itself.
 
 Option 2: the IPS patch
-  Apply "Of the World 1.6.6 Japanese.ips" to your English 1.6.6 .gbc with any IPS
-  patcher (Rom Patcher JS, Floating IPS, ...).
+  Apply "Of the World Japanese.ips" to your English .gbc with any IPS
+  patcher (Rom Patcher JS, Floating IPS, ...). The IPS is also on this page:
+  https://yopdude.github.io/of_the_world/patcher/download.html
 
 Keep a clean copy of your original .gbc.
 
@@ -108,7 +110,7 @@ Saves
 -----
 - Keep the Japanese version as a separate file in a different location, as Temmie
   advises for new versions; don't overwrite a .gbc that has a save.
-- Saves from older versions (1.6.5 and earlier) won't work.
+- Saves from other versions may not carry over.
 
 
 About the translation
@@ -120,9 +122,8 @@ About the translation
 
 Reporting a typo or an odd line
 -------------------------------
-Let me know through either of these; a screenshot helps:
-- Discord: [Discord URL]
-- itch.io post: [itch.io post URL]
+Let me know on Discord; a screenshot helps:
+- Discord: https://discord.gg/waYD7ygfg
 Include where you saw it (who says it, which scene) and the text on screen.
 
 
@@ -131,9 +132,3 @@ Credits
 Game                  "Of the World" by Temmie Chang
 Japanese translation  yopdude (with heavy usage of dictionaries and translation tools)
 Font                  Misaki Gothic by Num Kadoma (littlelimit.net)
-
-
-Version history
----------------
-v1.1  For game version 1.6.6 (same translation as v1.0)
-v1.0  First release (for game version 1.6.5)

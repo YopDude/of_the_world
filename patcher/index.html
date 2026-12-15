@@ -99,6 +99,15 @@
                 </span>
               </label>
             </li>
+            <li>
+              <label class="patch-opt" id="optHud">
+                <input type="checkbox" id="chkHud"/>
+                <span class="body">
+                  <strong>Upstairs HUD flash fix / 2階のHUDちらつき修正</strong><span class="tag">Latest version / 最新版</span>
+                  <span class="hint" style="display:block;" id="hudStatus">Unofficial bug fix: stops the HUD flashing for a moment when you walk into the upstairs hallway of Yoki's house (most noticeable leaving Claire's room). Only until the game fixes it itself.<br>非公式のバグ修正です。ヨキの家の2階の廊下に入るとき（特にクレアの部屋から出るとき）に、HUDが一瞬ちらつくのを直します。ゲーム本体で直るまでの一時的なものです。</span>
+                </span>
+              </label>
+            </li>
           </ul>
         </div>
 
@@ -180,6 +189,36 @@
         return out;
       }
 
+      // ---- Upstairs HUD flash fix ----
+      // In the upstairs hallway's and the bathroom's On Init, the HUD palette load (11 bytes) runs before the
+      // HUD script call (4 bytes), so the HUD shows for a frame before its tiles are ready. The fix swaps the two.
+      // The same 15 bytes appear in ~100 scenes, so the fix is offered only for ROMs whose offsets were checked
+      // by hand (CRC32 below) AND that hold exactly these bytes. Add a new version's CRC only after checking it.
+      const HUD_FIX_CRCS = [0xECBF329A, 0x2F5BB31C];
+      const HUD_FIX = [
+        { off: 0x1A869D, from: '7c0380bf675b26b51066280a4bd768', to: '0a4bd7687c0380bf675b26b5106628' },
+        { off: 0x1A8341, from: '7c0380bf675b26b51066280a4bd768', to: '0a4bd7687c0380bf675b26b5106628' }
+      ];
+
+      function hexBytes(h) {
+        const out = new Uint8Array(h.length / 2);
+        for (let i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2, 2), 16);
+        return out;
+      }
+
+      function hudFixFits(bytes) {
+        return HUD_FIX.every((f) => {
+          const want = hexBytes(f.from);
+          for (let i = 0; i < want.length; i++) if (bytes[f.off + i] !== want[i]) return false;
+          return true;
+        });
+      }
+
+      function applyHudFix(outBytes) {
+        if (!hudFixFits(outBytes)) throw new Error("The HUD fix doesn't fit this ROM. / このROMにはHUD修正が合いません。");
+        for (const f of HUD_FIX) outBytes.set(hexBytes(f.to), f.off);
+      }
+
       // ---- Debug room patch data ----
       const ANCHORS = [
         Uint8Array.from([0xc3, 0x89, 0x70, 0x00]),
@@ -199,6 +238,7 @@
       let debugError = '';
       let jaOk = false;
       let jaError = '';
+      let hudOk = false;
 
       const $ = (id) => document.getElementById(id);
 
@@ -213,6 +253,9 @@
         optJa: $('optJa'),
         jaStatus: $('jaStatus'),
         chkDebug: $('chkDebug'),
+        chkHud: $('chkHud'),
+        optHud: $('optHud'),
+        hudStatus: $('hudStatus'),
         optDebug: $('optDebug'),
         debugStatus: $('debugStatus'),
         btnDownload: $('btnDownload'),
@@ -222,6 +265,7 @@
       };
 
       const DEBUG_DEFAULT = dom.debugStatus.innerHTML;
+      const HUD_DEFAULT = dom.hudStatus.innerHTML;
       const JA_DEFAULT = dom.jaStatus.innerHTML;
 
       function showMsg(text) {
@@ -342,6 +386,7 @@
         const names = [];
         if (dom.chkJa.checked) names.push('Japanese');
         if (dom.chkDebug.checked) names.push('Debug Room');
+        if (dom.chkHud.checked) names.push('HUD fix');
         return names;
       }
 
@@ -349,6 +394,7 @@
         const names = [];
         if (dom.chkJa.checked) names.push('日本語化');
         if (dom.chkDebug.checked) names.push('デバッグルーム');
+        if (dom.chkHud.checked) names.push('HUD修正');
         return names;
       }
 
@@ -360,14 +406,16 @@
           dom.patchReadyTag.textContent = 'NO ROM / 未読込';
           dom.debugStatus.innerHTML = DEBUG_DEFAULT;
           setOpt(dom.optDebug, dom.chkDebug, true);
+          dom.hudStatus.innerHTML = HUD_DEFAULT;
+          setOpt(dom.optHud, dom.chkHud, true);
           dom.jaStatus.innerHTML = JA_DEFAULT;
           setOpt(dom.optJa, dom.chkJa, true);
           dom.btnDownload.disabled = true;
-          const jaAlone = dom.chkJa.checked && !dom.chkDebug.checked;
+          const jaAlone = dom.chkJa.checked && !dom.chkDebug.checked && !dom.chkHud.checked;
           dom.btnIps.disabled = !jaAlone;
           dom.dlHint.textContent = jaAlone
             ? 'Load a ROM first, or download the Japanese patch as an IPS file. / 先にROMを読み込むか、日本語化パッチをIPSファイルでダウンロードしてください。'
-            : 'Load a ROM first. A Debug Room IPS is made from your ROM. / 先にROMを読み込んでください。デバッグルームのIPSは、読み込んだROMから作ります。';
+            : 'Load a ROM first. An IPS with Debug Room or the HUD fix is made from your ROM. / 先にROMを読み込んでください。デバッグルームやHUD修正を含むIPSは、読み込んだROMから作ります。';
           return;
         }
 
@@ -390,6 +438,14 @@
         } else {
           dom.debugStatus.textContent = debugError;
           setOpt(dom.optDebug, dom.chkDebug, false);
+        }
+
+        if (hudOk) {
+          dom.hudStatus.innerHTML = HUD_DEFAULT;
+          setOpt(dom.optHud, dom.chkHud, true);
+        } else {
+          dom.hudStatus.textContent = "This fix is made for the latest English .gbc and doesn't fit this ROM. / このHUD修正は最新版の英語版 .gbc 用で、このROMには合いません。";
+          setOpt(dom.optHud, dom.chkHud, false);
         }
 
         const names = selectedNames();
@@ -418,6 +474,7 @@
           const crcHex = crc.toString(16).toUpperCase().padStart(8, '0');
           jaOk = crc === JA_BASE_CRC;
           jaError = jaOk ? '' : 'This isn\'t the English version the Japanese patch was made for. Get the latest .gbc from Temmie\'s itch.io page. (CRC32 ' + crcHex + ') / 日本語化パッチに対応した英語版ではありません。作者のitch.ioページから最新版の .gbc を入手してください。（CRC32: ' + crcHex + '）';
+          hudOk = HUD_FIX_CRCS.includes(crc) && hudFixFits(romBytes);
           try {
             debugPlan = computeDebugPlan(romBytes);
             debugError = '';
@@ -434,7 +491,7 @@
         reader.readAsArrayBuffer(file);
       }
 
-      function buildPatched(useJa, useDebug) {
+      function buildPatched(useJa, useDebug, useHud) {
         const out = new Uint8Array(romBuffer.slice(0));
         let plan = debugPlan;
         if (useJa) {
@@ -442,6 +499,7 @@
           if (useDebug) plan = computeDebugPlan(out);
         }
         if (useDebug) applyDebugPlan(out, plan);
+        if (useHud) applyHudFix(out);
         fixGbcChecksums(out);
         return out;
       }
@@ -490,17 +548,18 @@
         return out;
       }
 
-      function ipsName(useJa, useDebug) {
+      function ipsName(useJa, useDebug, useHud) {
         const parts = [];
         if (useJa) parts.push('Japanese');
         if (useDebug) parts.push('Debug Room');
+        if (useHud) parts.push('HUD fix');
         return 'Of the World ' + parts.join(' + ') + '.ips';
       }
 
       function downloadIps() {
         try {
           if (!romBuffer) {
-            if (!(dom.chkJa.checked && !dom.chkDebug.checked)) {
+            if (!(dom.chkJa.checked && !dom.chkDebug.checked && !dom.chkHud.checked)) {
               showMsg('Load a ROM first. / 先にROMを読み込んでください。');
               return;
             }
@@ -511,13 +570,14 @@
           }
           const useDebug = dom.chkDebug.checked && debugPlan;
           const useJa = dom.chkJa.checked && jaOk;
-          if (!useDebug && !useJa) {
+          const useHud = dom.chkHud.checked && hudOk;
+          if (!useDebug && !useJa && !useHud) {
             showMsg('Tick at least one patch. / パッチを1つ以上選んでください。');
             return;
           }
           const orig = new Uint8Array(romBuffer);
-          const ips = makeIps(orig, buildPatched(useJa, useDebug));
-          const name = ipsName(useJa, useDebug);
+          const ips = makeIps(orig, buildPatched(useJa, useDebug, useHud));
+          const name = ipsName(useJa, useDebug, useHud);
           saveFile(ips, name);
           showMsg('Saved ' + name + '. It works on the same ROM you loaded here. / ' + name + ' を保存しました。ここで読み込んだのと同じROMに使えます。');
         } catch (err) {
@@ -532,17 +592,19 @@
         }
         const useDebug = dom.chkDebug.checked && debugPlan;
         const useJa = dom.chkJa.checked && jaOk;
-        if (!useDebug && !useJa) {
+        const useHud = dom.chkHud.checked && hudOk;
+        if (!useDebug && !useJa && !useHud) {
           showMsg('Tick at least one patch. / パッチを1つ以上選んでください。');
           return;
         }
 
         try {
-          const out = buildPatched(useJa, useDebug);
+          const out = buildPatched(useJa, useDebug, useHud);
 
           const tags = [];
           if (useJa) tags.push('ja');
           if (useDebug) tags.push('debug');
+          if (useHud) tags.push('hudfix');
 
           const dot = romName.lastIndexOf('.');
           const base = dot > 0 ? romName.slice(0, dot) : romName;
@@ -611,6 +673,7 @@
         debugError = '';
         jaOk = false;
         jaError = '';
+        hudOk = false;
         dom.romFile.value = '';
         updateUI();
         showMsg('ROM removed. / ROMを外しました。');
@@ -618,6 +681,7 @@
 
       dom.chkJa.addEventListener('change', updateUI);
       dom.chkDebug.addEventListener('change', updateUI);
+      dom.chkHud.addEventListener('change', updateUI);
       dom.btnDownload.addEventListener('click', downloadPatched);
       dom.btnIps.addEventListener('click', downloadIps);
 
