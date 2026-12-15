@@ -30,6 +30,8 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
   「Hold B to fast-forward cutscenes / Bボタン長押しでイベント早送り」と
   「Instant text / 文字を一瞬で表示」は、任意の追加機能です。早送りはイベントを飛ばさずに
   速く再生するだけで、選択肢では止まります。Bを押している間は、しゃべる音が小さくなります。
+  通常のプレイや部屋の移動は速くなりません。光の点滅に敏感な方のため、場面の切り替えの
+  フェードは1秒に3回以下の点滅に抑えています。
   チート（体力無限／穴に落ちない／ボスを一撃で倒す）も、使いたい人だけ選べます。
   「Eye boss fight in one lap / 目玉のボス戦を1周で」を選ぶと、目玉のボス戦で
   攻撃できる暗い部屋まで1周で行けます。「Skip the tunnel levers / トンネルのレバーを飛ばす」
@@ -109,7 +111,9 @@ Option 1: the patcher page (easiest)
   game fixes this itself.
   "Hold B to fast-forward cutscenes" and "Instant text" are optional extras.
   Fast-forward plays cutscenes faster without skipping anything, and stops at choices;
-  the talking beeps are quieter while you hold B.
+  the talking beeps are quieter while you hold B. Normal play and room transitions
+  are never sped up, and for photosensitive players fades between scenes are kept
+  under 3 flashes a second.
   Cheats (infinite health, no falling into holes, one-hit bosses) are there too, all
   off unless you tick them. "Eye boss fight in one lap" lets you reach the dark room
   in the eye boss fight after one lap instead of two, and "Skip the tunnel levers"

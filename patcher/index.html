@@ -138,7 +138,7 @@
                 <input type="checkbox" id="chkFf"/>
                 <span class="body">
                   <strong><span class="l-en">Hold B to fast-forward cutscenes</span><span class="l-ja">Bボタン長押しでイベント早送り</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene is playing, hold B to speed it up; text boxes advance by themselves. Nothing is skipped (every scene still plays, just faster), and choices still wait for you. While you hold B, the talking beeps are quieter; music and other sounds are unchanged.</span><span class="l-ja">任意の追加機能です。イベント中にBボタンを押し続けると早送りになり、メッセージも自動で進みます。内容は飛ばさずに速く再生するだけで、選択肢では止まります。Bを押している間は、しゃべる音が小さくなります（音楽やほかの効果音はそのままです）。</span></span>
+                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene or text is playing, hold B to speed it up (the ending credits included); text boxes and the pictures that wait for a button advance by themselves. Normal play and room transitions are never sped up. For photosensitive players, fades between scenes are kept at a safe pace (no more than 3 flashes a second). Nothing is skipped (every scene still plays, just faster), and choices still wait for you. While you hold B, the talking beeps are quieter; music and other sounds are unchanged.</span><span class="l-ja">任意の追加機能です。イベントやメッセージの間にBボタンを押し続けると早送りになり（エンディングのクレジットも）、メッセージやボタン待ちの一枚絵も自動で進みます。通常のプレイや部屋の移動は速くなりません。光の点滅に敏感な方のため、場面の切り替えのフェードは安全な速さ（1秒に3回以下の点滅）に抑えています。内容は飛ばさずに速く再生するだけで、選択肢では止まります。Bを押している間は、しゃべる音が小さくなります（音楽やほかの効果音はそのままです）。</span></span>
                 </span>
               </label>
             </li>
@@ -338,20 +338,25 @@
 
       // ---- Engine extras: hold-B fast-forward and instant text ----
       // Byte edits to the GB Studio engine (see jp/ff_patch.py). Offered only for checked versions whose bytes match.
-      // Fast-forward: while B is held and a script holds the VM lock, or an unlocked cutscene has taken over the
-      // directions (slot 1, or slot 3 without A; not an enemy knockback (slot 5) or a fall (slot 3 with A)), skip the
-      // frame waits in the game loop; inside text boxes a held B skips the frame waits and closes the box. While B is
-      // held, the voice blips (text beeps) play from copies at 1/4 volume (jp/ff_patch.py quiet_voice_edits). Instant text: always fast-forward text drawing.
+      // Fast-forward (jp/ff_patch.py, version 5): only during text and cutscenes, never in normal play. A "cutscene"
+      // flag (variable 0xD4) is set by text boxes, "press A or B" pictures and cutscene takeovers (slot 1, slot 3
+      // without A, slot 3 with A and the HUD hidden = credits) and cleared whenever the player has control again,
+      // so door transitions and room loading run at normal speed. While B is held and the flag is set, the game
+      // loop and modal fades skip frame waits; fades never go faster than 6 frames per step (30 frames a fade), so
+      // fade-outs and fade-ins between scenes stay under 3 flashes a second. A held B closes text boxes at once. "Press A or B" pictures: a held B counts as a new press (flag in variable 0xD0). The six "press A"
+      // pictures at the end of the endings (handlers 69:548D etc.): a held B presses A. While B is held, the voice
+      // blips (text beeps) play from copies at 1/4 volume (quiet_voice_edits). Instant text: always fast-forward text drawing.
       const ENGINE_CRCS = [0xECBF329A, 0x2F5BB31C];   // instant text
       // Fast-forward (incl. the quieter voice blips, whose table is specific to this version): latest version only.
       const FF_CRCS = [0x2F5BB31C];
       const FF_EDITS = [
-        { off: 0x003F80, from: 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', to: 'fa7adbe6202823fa90c4b7c0fae9da21eadabe201523be201123be200dfe81c8fe832006faeddafe83c0c3bd01' },
-        { off: 0x003FAD, from: 'ffffffffffffffffffffffffffffffffff', to: 'fa7edbe6202806fa81dbf630c9fa81dbc9' },
-        { off: 0x003FBE, from: 'ffffffffffffffffff', to: 'fa7adbe620c0c3bd01' },
-        { off: 0x0DCD88, from: 'cdbd01', to: 'cd803f' },
-        { off: 0x004DE8, from: 'cdbd01', to: 'cdbe3f' },
-        { off: 0x004D6F, from: 'fa81db', to: 'cdad3f' },
+        { off: 0x003E60, from: 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', to: 'afea3ac6fa90c4b72808fa42c6b7286d186521edda2afe832027be2024fae9dafe83281df04afe8028173e01ea42c6fa7adbe6202847217adbcbae3e01ea3ac6c9fae9da21eadabe201d23be201923be2015fe81281cfe83200dfaeddafe832011f04afe80200bcd3c3f2806afea42c6180b3e01ea42c6fa7adbe620c0c3bd01fa3ac6b7200dfa7adbe62028f0fa42c6b728eafa86da2189daa6fe0638dfc93e01ea42c6fa7adbe620c018d1fa7edbe6202806fa81dbf630c9fa81dbc9cdd13acb6fc85ffa90c4b72010fa7fdbcb672009cd3c3f20047bf610c97bc9faeddafe84c0fad2dafe69c0c5fad4da47fad3da4f21663f2ab7280ab92a20f8b820f5c1afc9c1f601c98d54565432550e565f772a7700' },
+        { off: 0x0DCD88, from: 'cdbd01', to: 'cd603e' },
+        { off: 0x004DE8, from: 'cdbd01', to: 'cdff3e' },
+        { off: 0x106405, from: 'cdbd01', to: 'cde03e' },
+        { off: 0x10641F, from: 'cdbd01', to: 'cde03e' },
+        { off: 0x003759, from: 'cdd13a', to: 'cd1d3f' },
+        { off: 0x004D6F, from: 'fa81db', to: 'cd0c3f' },
         { off: 0x003C18, from: 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', to: '2cf37faa3c6a5566b73c6a7166c53c6a9b66d33c6a7572e13c6a9c72ee3c6ac372fb3c6add72083d6aea72153d6af772223d6a11732f3d6a52733c3d6a5f73493d6a9373563d6aa073633d6aad73703d6aba737d3d6ae1738a3d6aee73973d6afb73a43d6a1574b13d6a2f74be3d6a4974cb3d6a6374d83d6a7074e53d6a8a74f23d6a9774ff3d6aa4740c3e6ab174193e0081f80001400080012800c00107f1f8000140128720012800c00107f1f8000140268720012800c00107f1f8000140b88670012800c0010761f8000140fa86012800c0010761f8000140e182012800c00107b1f80001404b86012800c00107b1f80001404587012800c00107b1f80001406e87012800c00107b1f8000140fa86012800c00107b1f8000140b886012800c0010761f80001404b86012800c00107b1f80001402687012800c0010761f80001406686012800c0010761f80001402d87012800c0010761f8000140c886012800c00107b1f80001400487012800c0010761f8000140b886012800c0010761f80001405c87012800c0010761f80001407185012800c0010761f80001405487012800c00107f17b0142138020012b00c0010761f80001402687012800c0010761f80001405a87012800c0010761f80001405687012800c0010761f80001405887012800c00107b1f80001405c87012800c0010761f80001404587012800c0010761f80001406e87012800c00107fa7adbe6202820f8024621183c2ab72816b8200d2abb200a2aba20072a5f5618062323232318e621b5c07b2272c9' },
         { off: 0x171492, from: '21b5c07b2272', to: 'cd263e000000' }
       ];
