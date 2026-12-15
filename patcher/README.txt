@@ -1,4 +1,4 @@
-Of the World 日本語化パッチ（非公式ファン翻訳） v1.0
+Of the World 日本語化パッチ（非公式ファン翻訳） v1.1
 =====================================================
 
 Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』を日本語で遊ぶための
@@ -11,24 +11,24 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 
 ■ 必要なもの
 -------------
-・英語版『Of the World』の .gbc ファイル、バージョン 1.6.5
-  （CRC32: ECBF329A）
+・英語版『Of the World』の .gbc ファイル、バージョン 1.6.6
+  （CRC32: 2F5BB31C）
   これ以外のバージョンには使えません。
 
 
 ■ パッチの当て方
 -----------------
 方法1：パッチャーページ（いちばん簡単）
-  1. パッチャーページを開く： https://yopdude.github.io/of_the_world/patcher/
-  2. 「Choose ROM」で英語版 1.6.5 の .gbc を選ぶ
+  1. パッチャーページを開く： [パッチャーページのURL]
+  2. 「Choose ROM」で英語版 1.6.6 の .gbc を選ぶ
   3. 「Japanese translation / 日本語化」にチェックが入っていることを確認
   4. 「Download patched ROM」で日本語版を保存
   パッチはブラウザの中だけで行われ、ファイルはどこにもアップロードされません。
   「Debug Room」にもチェックを入れると、デバッグルームから始まる版になります。
 
 方法2：IPSパッチ
-  「Of the World 1.6.5 Japanese.ips」を、IPS対応のパッチツール
-  （Rom Patcher JS、Floating IPS など）で英語版 1.6.5 の .gbc に当ててください。
+  「Of the World 1.6.6 Japanese.ips」を、IPS対応のパッチツール
+  （Rom Patcher JS、Floating IPS など）で英語版 1.6.6 の .gbc に当ててください。
 
 元の .gbc は必ず別に保存しておいてください。
 
@@ -37,7 +37,7 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 -----------------
 ・日本語版は、元のゲームとは別のファイルとして、別の場所に置いてください。
   （作者さんの案内と同じく、セーブのある .gbc に上書きしないでください）
-・古いバージョン（1.6.4 以前）のセーブは使えません。
+・古いバージョン（1.6.5 以前）のセーブは使えません。
 
 
 ■ 翻訳について
@@ -50,21 +50,27 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
 ■ 誤字・おかしな訳の報告
 -------------------------
 見つけたら、次のどれかで教えてください。スクリーンショットがあると助かります。
-・Discord： https://discord.gg/waYD7ygfg
-・itch.io の投稿： https://itch.io/t/7669740/unofficial-japanese-fan-translation-
+・Discord： [DiscordのURL]
+・itch.io の投稿： [itch.io の投稿のURL]
 どの場面か（だれのセリフか、どこで見たか）と、表示された文章を添えてください。
 
 
 ■ クレジット
 -------------
 ゲーム       Temmie Chang『Of the World』
-日本語訳     yopdude（辞書と翻訳ツールを用しています）
+日本語訳     yopdude（辞書と翻訳ツールを多用しています）
 フォント     美咲ゴシック（門真なむ さん / littlelimit.net）
+
+
+■ 更新履歴
+-----------
+v1.1  ゲーム本体 1.6.6 に対応（翻訳の内容は v1.0 と同じです）
+v1.0  最初の公開（ゲーム本体 1.6.5 用）
 
 
 =====================================================
 
-Of the World Japanese patch (unofficial fan translation) v1.0
+Of the World Japanese patch (unofficial fan translation) v1.1
 ==============================================================
 
 An unofficial fan translation that lets you play Temmie Chang's Game Boy Color game
@@ -77,22 +83,22 @@ An unofficial fan translation that lets you play Temmie Chang's Game Boy Color g
 
 What you need
 -------------
-- The English "Of the World" .gbc file, version 1.6.5 (CRC32: ECBF329A).
+- The English "Of the World" .gbc file, version 1.6.6 (CRC32: 2F5BB31C).
   The patch does not work with any other version.
 
 
 How to patch
 ------------
 Option 1: the patcher page (easiest)
-  1. Open the patcher page: https://yopdude.github.io/of_the_world/patcher/
-  2. Click "Choose ROM" and pick your English 1.6.5 .gbc
+  1. Open the patcher page: [patcher page URL]
+  2. Click "Choose ROM" and pick your English 1.6.6 .gbc
   3. Make sure "Japanese translation / 日本語化" is ticked
   4. Click "Download patched ROM"
   Patching happens in your browser; nothing is uploaded anywhere.
   Tick "Debug Room" as well if you want a version that starts in the debug room.
 
 Option 2: the IPS patch
-  Apply "Of the World 1.6.5 Japanese.ips" to your English 1.6.5 .gbc with any IPS
+  Apply "Of the World 1.6.6 Japanese.ips" to your English 1.6.6 .gbc with any IPS
   patcher (Rom Patcher JS, Floating IPS, ...).
 
 Keep a clean copy of your original .gbc.
@@ -102,7 +108,7 @@ Saves
 -----
 - Keep the Japanese version as a separate file in a different location, as Temmie
   advises for new versions; don't overwrite a .gbc that has a save.
-- Saves from older versions (1.6.4 and earlier) won't work.
+- Saves from older versions (1.6.5 and earlier) won't work.
 
 
 About the translation
@@ -115,13 +121,19 @@ About the translation
 Reporting a typo or an odd line
 -------------------------------
 Let me know through either of these; a screenshot helps:
-- Discord: https://discord.gg/waYD7ygfg
-- itch.io post: https://itch.io/t/7669740/unofficial-japanese-fan-translation-
+- Discord: [Discord URL]
+- itch.io post: [itch.io post URL]
 Include where you saw it (who says it, which scene) and the text on screen.
 
 
 Credits
 -------
 Game                  "Of the World" by Temmie Chang
-Japanese translation  yopdude (usage of dictionaries and translation tools)
+Japanese translation  yopdude (with heavy usage of dictionaries and translation tools)
 Font                  Misaki Gothic by Num Kadoma (littlelimit.net)
+
+
+Version history
+---------------
+v1.1  For game version 1.6.6 (same translation as v1.0)
+v1.0  First release (for game version 1.6.5)
