@@ -24,14 +24,19 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
   4. 「Download patched ROM」で日本語版を保存
   パッチはブラウザの中だけで行われ、ファイルはどこにもアップロードされません。
   「Debug Room」にもチェックを入れると、デバッグルームから始まる版になります。
-  「Upstairs HUD flash fix / 2階のHUDちらつき修正」は、翻訳とは別の非公式なバグ修正です
-  （ヨキの家の2階の廊下に入るとき、HUDが一瞬ちらつくのを直します）。使いたい人だけ
+  「HUD flash fix / HUDちらつき修正」は、翻訳とは別の非公式なバグ修正です
+  （部屋に入るときにHUDが一瞬ちらつくのを、ゲーム全体で直します）。使いたい人だけ
   チェックを入れてください。ゲーム本体で直ったら、この項目はなくなります。
   「Hold B to fast-forward cutscenes / Bボタン長押しでイベント早送り」と
   「Instant text / 文字を一瞬で表示」は、任意の追加機能です。早送りはイベントを飛ばさずに
-  速く再生するだけで、選択肢では止まります。
+  速く再生するだけで、選択肢では止まります。Bを押している間は、しゃべる音が小さくなります。
   チート（体力無限／穴に落ちない／ボスを一撃で倒す）も、使いたい人だけ選べます。
-  どれも最初はオフです。
+  「Eye boss fight in one lap / 目玉のボス戦を1周で」を選ぶと、目玉のボス戦で
+  攻撃できる暗い部屋まで1周で行けます。「Skip the tunnel levers / トンネルのレバーを飛ばす」
+  を選ぶと、地下トンネルの門がレバーを動かさなくても開きます。「Skip the void keys /
+  無の世界のカギを飛ばす」を選ぶと、ひとりぼっちの少女の家のドアがカギなしで開きます。
+  「Hold B to skip minigames / B長押しでミニゲームをスキップ」を選ぶと、畑・特訓・くすり作りの
+  ミニゲームでBを2秒ほど押し続けると、クリアしたことになります。どれも最初はオフです。
 
 方法2：IPSパッチ
   「Of the World Japanese.ips」を、IPS対応のパッチツール
@@ -98,14 +103,20 @@ Option 1: the patcher page (easiest)
   4. Click "Download patched ROM"
   Patching happens in your browser; nothing is uploaded anywhere.
   Tick "Debug Room" as well if you want a version that starts in the debug room.
-  "Upstairs HUD flash fix" is an optional, unofficial bug fix, separate from the
-  translation: it stops the HUD flashing for a moment when you walk into the upstairs
-  hallway of Yoki's house. Tick it only if you want it; it will be removed once the
+  "HUD flash fix" is an optional, unofficial bug fix, separate from the translation:
+  it stops the HUD flashing for a moment when you walk into a room, across the whole
+  game. Tick it only if you want it; it will be removed once the
   game fixes this itself.
   "Hold B to fast-forward cutscenes" and "Instant text" are optional extras.
-  Fast-forward plays cutscenes faster without skipping anything, and stops at choices.
+  Fast-forward plays cutscenes faster without skipping anything, and stops at choices;
+  the talking beeps are quieter while you hold B.
   Cheats (infinite health, no falling into holes, one-hit bosses) are there too, all
-  off unless you tick them.
+  off unless you tick them. "Eye boss fight in one lap" lets you reach the dark room
+  in the eye boss fight after one lap instead of two, and "Skip the tunnel levers"
+  opens the underground tunnel gates without the lever puzzle. "Skip the void keys"
+  opens the door to the lonely girl's house without the five keys. "Hold B to skip
+  minigames" finishes the garden, Zera's training or Claire's potion minigame as won
+  when you hold B for about 2 seconds. (All off unless ticked.)
 
 Option 2: the IPS patch
   Apply "Of the World Japanese.ips" to your English .gbc with any IPS

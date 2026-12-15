@@ -138,7 +138,7 @@
                 <input type="checkbox" id="chkFf"/>
                 <span class="body">
                   <strong><span class="l-en">Hold B to fast-forward cutscenes</span><span class="l-ja">Bボタン長押しでイベント早送り</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene is playing, hold B to speed it up; text boxes advance by themselves. Nothing is skipped (every scene still plays, just faster), and choices still wait for you.</span><span class="l-ja">任意の追加機能です。イベント中にBボタンを押し続けると早送りになり、メッセージも自動で進みます。内容は飛ばさずに速く再生するだけで、選択肢では止まります。</span></span>
+                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene is playing, hold B to speed it up; text boxes advance by themselves. Nothing is skipped (every scene still plays, just faster), and choices still wait for you. While you hold B, the talking beeps are quieter; music and other sounds are unchanged.</span><span class="l-ja">任意の追加機能です。イベント中にBボタンを押し続けると早送りになり、メッセージも自動で進みます。内容は飛ばさずに速く再生するだけで、選択肢では止まります。Bを押している間は、しゃべる音が小さくなります（音楽やほかの効果音はそのままです）。</span></span>
                 </span>
               </label>
             </li>
@@ -146,8 +146,8 @@
               <label class="patch-opt" id="optHud">
                 <input type="checkbox" id="chkHud"/>
                 <span class="body">
-                  <strong><span class="l-en">Upstairs HUD flash fix</span><span class="l-ja">2階のHUDちらつき修正</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="hudStatus"><span class="l-en">Unofficial bug fix: stops the HUD flashing for a moment when you walk into the upstairs hallway of Yoki's house (most noticeable leaving Claire's room). Only until the game fixes it itself.</span><span class="l-ja">非公式のバグ修正です。ヨキの家の2階の廊下に入るとき（特にクレアの部屋から出るとき）に、HUDが一瞬ちらつくのを直します。ゲーム本体で直るまでの一時的なものです。</span></span>
+                  <strong><span class="l-en">HUD flash fix</span><span class="l-ja">HUDちらつき修正</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="hudStatus"><span class="l-en">Unofficial bug fix: stops the HUD flashing for a moment when you walk into a room (for example Yoki's upstairs hallway, Zera's mansion, the village and the castle town). Applied to the whole game. Only until the game fixes it itself.</span><span class="l-ja">非公式のバグ修正です。部屋に入るときにHUDが一瞬ちらつくのを直します（ヨキの家の2階の廊下、ゼラのやしき、村、じょうかまちなど）。ゲーム全体に当てます。ゲーム本体で直るまでの一時的なものです。</span></span>
                 </span>
               </label>
             </li>
@@ -181,6 +181,15 @@
                 </span>
               </label>
             </li>
+            <li>
+              <label class="patch-opt" id="optMg">
+                <input type="checkbox" id="chkMg"/>
+                <span class="body">
+                  <strong><span class="l-en">Hold B to skip minigames</span><span class="l-ja">B長押しでミニゲームをスキップ</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="mgStatus"><span class="l-en">Optional extra. In Aimottle's garden, Zera's training and Claire's potion minigame, hold B for about 2 seconds to finish the minigame as if you had won.</span><span class="l-ja">任意の追加機能です。エイモトルの畑、ゼラの特訓、クレアのくすり作りのミニゲームで、Bボタンを2秒ほど押し続けると、クリアしたことになって終わります。</span></span>
+                </span>
+              </label>
+            </li>
           </ul>
           <h3 class="patch-group"><span class="l-en">Cheats</span><span class="l-ja">チート</span></h3>
           <ul class="patch-list">
@@ -207,7 +216,7 @@
                 <input type="checkbox" id="chkFall"/>
                 <span class="body">
                   <strong><span class="l-en">No falling into holes</span><span class="l-ja">穴に落ちない</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="fallStatus"><span class="l-en">Cheat. Holes in the floor (in the void and on the mountain) block you like a wall instead of letting you fall in. You can still drop off the edge of an island (the game puts you back as usual), but it costs no health.</span><span class="l-ja">チートです。床の穴（無の世界や山の上）が壁のようになり、落ちなくなります。島の端からは今まで通り落ちることがあります（元の場所に戻されます）が、体力は減りません。</span></span>
+                  <span class="hint" style="display:block;" id="fallStatus"><span class="l-en">Cheat. Holes in the floor (in the void and on the mountain) block you like a wall instead of letting you fall in, and the tornadoes on the mountain no longer blow you down into the cave (the tornadoes inside the caves still work). You can still drop off the edge of an island (the game puts you back as usual), but it costs no health.</span><span class="l-ja">チートです。床の穴（無の世界や山の上）が壁のようになり、落ちなくなります。山の竜巻で下のどうくつに飛ばされることもなくなります（どうくつの中の竜巻はそのまま使えます）。島の端からは今まで通り落ちることがあります（元の場所に戻されます）が、体力は減りません。</span></span>
                 </span>
               </label>
             </li>
@@ -299,16 +308,14 @@
         return out;
       }
 
-      // ---- Upstairs HUD flash fix ----
-      // In the upstairs hallway's and the bathroom's On Init, the HUD palette load (11 bytes) runs before the
-      // HUD script call (4 bytes), so the HUD shows for a frame before its tiles are ready. The fix swaps the two.
-      // The same 15 bytes appear in ~100 scenes, so the fix is offered only for ROMs whose offsets were checked
-      // by hand (CRC32 below) AND that hold exactly these bytes. Add a new version's CRC only after checking it.
-      const HUD_FIX_CRCS = [0xECBF329A, 0x2F5BB31C];
-      const HUD_FIX = [
-        { off: 0x1A869D, from: '7c0380bf675b26b51066280a4bd768', to: '0a4bd7687c0380bf675b26b5106628' },
-        { off: 0x1A8341, from: '7c0380bf675b26b51066280a4bd768', to: '0a4bd7687c0380bf675b26b5106628' }
-      ];
+      // ---- HUD flash fix (whole game) ----
+      // In 98 room scripts (mostly On Init) the HUD palette load (11 bytes) runs before the HUD script call (4 bytes),
+      // so the HUD can show for a frame before its tiles are ready when you walk into the room. The fix swaps the two
+      // everywhere. The pair also appears in 4 places no room script reaches; those are left alone, so the list is
+      // per version (checked by hand: settled screens identical in all 86 rooms). Add a new version only after checking it.
+      const HUD_FIX_CRCS = [0x2F5BB31C];
+      const HUD_FROM = '7c0380bf675b26b51066280a4bd768', HUD_TO = '0a4bd7687c0380bf675b26b5106628';
+      const HUD_FIX = [90585, 180112, 191778, 208083, 338913, 398559, 489955, 522264, 832548, 833537, 934861, 937687, 955662, 956356, 1015472, 1015847, 1018061, 1018282, 1054985, 1068397, 1068901, 1146771, 1171260, 1171465, 1194296, 1204460, 1213254, 1310605, 1497285, 1497450, 1498591, 1499937, 1511514, 1521558, 1554873, 1557955, 1587572, 1594356, 1602639, 1603655, 1603849, 1604425, 1611569, 1612061, 1612316, 1612873, 1624936, 1626000, 1626439, 1627461, 1627897, 1629857, 1633168, 1637848, 1645178, 1646246, 1650431, 1650548, 1650665, 1650782, 1650899, 1651016, 1651133, 1651250, 1652684, 1664813, 1676905, 1692818, 1693287, 1701705, 1702233, 1735578, 1737365, 1737408, 1737494, 1737537, 1737580, 1737623, 1737666, 1737709, 1737752, 1737795, 1737838, 1737881, 1737924, 1737967, 1738010, 1738053, 1738096, 1738139, 1738182, 1738225, 1738268, 1738311, 1738354, 1738397, 1739261, 1739366].map((off) => ({ off, from: HUD_FROM, to: HUD_TO }));
 
       function hexBytes(h) {
         const out = new Uint8Array(h.length / 2);
@@ -331,15 +338,22 @@
 
       // ---- Engine extras: hold-B fast-forward and instant text ----
       // Byte edits to the GB Studio engine (see jp/ff_patch.py). Offered only for checked versions whose bytes match.
-      // Fast-forward: while a script holds the VM lock and B is held, skip the frame waits in the game loop and in
-      // modal text boxes, and let a held B close a text box. Instant text: always fast-forward text drawing.
-      const ENGINE_CRCS = [0xECBF329A, 0x2F5BB31C];
+      // Fast-forward: while B is held and a script holds the VM lock, or an unlocked cutscene has taken over the
+      // directions (slot 1, or slot 3 without A; not an enemy knockback (slot 5) or a fall (slot 3 with A)), skip the
+      // frame waits in the game loop; inside text boxes a held B skips the frame waits and closes the box. While B is
+      // held, the voice blips (text beeps) play from copies at 1/4 volume (jp/ff_patch.py quiet_voice_edits). Instant text: always fast-forward text drawing.
+      const ENGINE_CRCS = [0xECBF329A, 0x2F5BB31C];   // instant text
+      // Fast-forward (incl. the quieter voice blips, whose table is specific to this version): latest version only.
+      const FF_CRCS = [0x2F5BB31C];
       const FF_EDITS = [
-        { off: 0x003F80, from: 'ffffffffffffffffffffffffffffff', to: 'fa7edbe6202805fa90c4b7c0c3bd01' },
-        { off: 0x003F8F, from: 'ffffffffffffffffffffffffffffffffff', to: 'fa7edbe6202806fa81dbf630c9fa81dbc9' },
+        { off: 0x003F80, from: 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', to: 'fa7adbe6202823fa90c4b7c0fae9da21eadabe201523be201123be200dfe81c8fe832006faeddafe83c0c3bd01' },
+        { off: 0x003FAD, from: 'ffffffffffffffffffffffffffffffffff', to: 'fa7edbe6202806fa81dbf630c9fa81dbc9' },
+        { off: 0x003FBE, from: 'ffffffffffffffffff', to: 'fa7adbe620c0c3bd01' },
         { off: 0x0DCD88, from: 'cdbd01', to: 'cd803f' },
-        { off: 0x004DE8, from: 'cdbd01', to: 'cd803f' },
-        { off: 0x004D6F, from: 'fa81db', to: 'cd8f3f' }
+        { off: 0x004DE8, from: 'cdbd01', to: 'cdbe3f' },
+        { off: 0x004D6F, from: 'fa81db', to: 'cdad3f' },
+        { off: 0x003C18, from: 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', to: '2cf37faa3c6a5566b73c6a7166c53c6a9b66d33c6a7572e13c6a9c72ee3c6ac372fb3c6add72083d6aea72153d6af772223d6a11732f3d6a52733c3d6a5f73493d6a9373563d6aa073633d6aad73703d6aba737d3d6ae1738a3d6aee73973d6afb73a43d6a1574b13d6a2f74be3d6a4974cb3d6a6374d83d6a7074e53d6a8a74f23d6a9774ff3d6aa4740c3e6ab174193e0081f80001400080012800c00107f1f8000140128720012800c00107f1f8000140268720012800c00107f1f8000140b88670012800c0010761f8000140fa86012800c0010761f8000140e182012800c00107b1f80001404b86012800c00107b1f80001404587012800c00107b1f80001406e87012800c00107b1f8000140fa86012800c00107b1f8000140b886012800c0010761f80001404b86012800c00107b1f80001402687012800c0010761f80001406686012800c0010761f80001402d87012800c0010761f8000140c886012800c00107b1f80001400487012800c0010761f8000140b886012800c0010761f80001405c87012800c0010761f80001407185012800c0010761f80001405487012800c00107f17b0142138020012b00c0010761f80001402687012800c0010761f80001405a87012800c0010761f80001405687012800c0010761f80001405887012800c00107b1f80001405c87012800c0010761f80001404587012800c0010761f80001406e87012800c00107fa7adbe6202820f8024621183c2ab72816b8200d2abb200a2aba20072a5f5618062323232318e621b5c07b2272c9' },
+        { off: 0x171492, from: '21b5c07b2272', to: 'cd263e000000' }
       ];
       const TEXT_EDITS = [
         { off: 0x004AE5, from: '2807', to: '0000' }
@@ -353,12 +367,15 @@
       const CHEAT_CRCS = [0x2F5BB31C];
       const toEdits = (L) => L.map(([off, from, to]) => ({ off, from, to }));
       const HP_EDITS = toEdits([[113968,'01','00'],[113985,'01','00'],[142787,'01','00'],[228769,'01','00'],[294668,'01','00'],[722534,'01','00'],[723025,'01','00'],[766878,'01','00'],[768208,'01','00'],[769538,'01','00'],[772394,'01','00'],[773724,'01','00'],[775054,'01','00'],[776384,'01','00'],[777714,'01','00'],[779044,'01','00'],[799603,'01','00'],[835048,'01','00'],[835059,'01','00'],[835070,'01','00'],[835081,'01','00'],[835794,'01','00'],[857855,'01','00'],[863377,'01','00'],[867798,'01','00'],[883470,'01','00'],[884558,'01','00'],[885662,'01','00'],[886750,'01','00'],[887826,'01','00'],[889976,'01','00'],[931207,'01','00'],[950503,'01','00'],[951002,'01','00'],[954970,'01','00'],[956738,'01','00'],[966370,'01','00'],[987357,'01','00'],[992213,'01','00'],[993020,'01','00'],[993827,'01','00'],[994634,'01','00'],[995441,'01','00'],[996248,'01','00'],[997055,'01','00'],[997862,'01','00'],[998669,'01','00'],[999615,'01','00'],[1000422,'01','00'],[1001229,'01','00'],[1002036,'01','00'],[1002843,'01','00'],[1003650,'01','00'],[1004457,'01','00'],[1008463,'01','00'],[1009255,'01','00'],[1010047,'01','00'],[1010839,'01','00'],[1011631,'01','00'],[1012423,'01','00'],[1013215,'01','00'],[1014007,'01','00'],[1026465,'01','00'],[1027231,'01','00'],[1027997,'01','00'],[1028763,'01','00'],[1031403,'01','00'],[1036161,'01','00'],[1038386,'01','00'],[1039123,'01','00'],[1039857,'01','00'],[1050211,'01','00'],[1062718,'01','00'],[1063393,'01','00'],[1093951,'01','00'],[1097564,'01','00'],[1104446,'01','00'],[1105027,'01','00'],[1112178,'01','00'],[1112752,'01','00'],[1113326,'01','00'],[1114528,'01','00'],[1115556,'01','00'],[1116237,'01','00'],[1116805,'01','00'],[1119040,'01','00'],[1119598,'01','00'],[1121260,'01','00'],[1142671,'01','00'],[1142682,'01','00'],[1142693,'01','00'],[1142704,'01','00'],[1145210,'01','00'],[1149049,'01','00'],[1150984,'01','00'],[1151469,'01','00'],[1151954,'01','00'],[1152439,'01','00'],[1152924,'01','00'],[1153409,'01','00'],[1153894,'01','00'],[1154379,'01','00'],[1159677,'01','00'],[1160154,'01','00'],[1161108,'01','00'],[1161585,'01','00'],[1166250,'01','00'],[1166716,'01','00'],[1167181,'01','00'],[1171754,'01','00'],[1172206,'01','00'],[1183714,'01','00'],[1196193,'01','00'],[1215936,'01','00'],[1486639,'01','00'],[1486982,'01','00'],[1505486,'01','00'],[1507842,'01','00'],[1549693,'01','00'],[1549965,'01','00'],[1550509,'01','00'],[1550781,'01','00'],[1566960,'01','00'],[1567470,'01','00'],[1567725,'01','00'],[1567980,'01','00'],[1570627,'01','00']]);
-      const FALL_EDITS = toEdits([[765871,'6fb9','74d7'],[767201,'74eb','7a09'],[768531,'7a1d','7f3b'],[771387,'4545','4a63'],[772717,'4a77','4f95'],[774047,'4fa9','54c7'],[775377,'54db','59f9'],[776707,'5a0d','5f2b'],[778037,'5f3f','645d'],[882553,'7783','7baf'],[883641,'7bc3','7fef'],[884745,'4013','443f'],[885833,'4453','487f'],[886921,'4893','4cb3'],[931207,'01','00'],[1026465,'01','00'],[1027231,'01','00'],[1027997,'01','00'],[1028763,'01','00'],[1112178,'01','00'],[1112752,'01','00'],[1113326,'01','00'],[1114528,'01','00'],[1115830,'46c0','48e4'],[1116398,'48f8','4b1c'],[1118645,'51bf','53d9'],[1119203,'53ed','5607'],[1120877,'5a77','5c8f'],[1531609,'5ee3','5ff6'],[1558071,'4641','4733'],[1558333,'4747','4839'],[1558595,'484d','493f'],[1558857,'4953','4a45'],[1559119,'4a59','4b4b'],[1559381,'4b5f','4c51'],[1559643,'4c65','4d57'],[1559905,'4d6b','4e5d']]);
+      const FALL_EDITS = toEdits([[765871,'6fb9','74d7'],[767201,'74eb','7a09'],[768531,'7a1d','7f3b'],[771387,'4545','4a63'],[772717,'4a77','4f95'],[774047,'4fa9','54c7'],[775377,'54db','59f9'],[776707,'5a0d','5f2b'],[778037,'5f3f','645d'],[882553,'7783','7baf'],[883641,'7bc3','7fef'],[884745,'4013','443f'],[885833,'4453','487f'],[886921,'4893','4cb3'],[931207,'01','00'],[1026465,'01','00'],[1027231,'01','00'],[1027997,'01','00'],[1028763,'01','00'],[1112178,'01','00'],[1112752,'01','00'],[1113326,'01','00'],[1114528,'01','00'],[1115830,'46c0','48e4'],[1116398,'48f8','4b1c'],[1118645,'51bf','53d9'],[1119203,'53ed','5607'],[1120877,'5a77','5c8f'],[1558071,'4641','4733'],[1558333,'4747','4839'],[1558595,'484d','493f'],[1558857,'4953','4a45'],[1559119,'4a59','4b4b'],[1559381,'4b5f','4c51'],[1559905,'4d6b','4e5d'],[1736122,'7dc4','7de0'],[1736218,'7e24','7e40']]);
       // Eye boss (Blight, debug "Null"): the laser-room warp goes to the dark room when variable 26 >= 2; make it >= 1.
       // Tunnel gates: room 226's lever checks always pass, room 232's never fail (IF condition bytes).
       const LEVER_EDITS = toEdits([[1068501,'06','05'],[1068578,'06','05'],[1068655,'06','05'],[1017459,'06','02'],[1017477,'06','02'],[1017495,'06','02'],[1017513,'06','02']]);
       // Void keys: the house door's five key checks always pass (IF condition bytes).
       const KEY_EDITS = toEdits([[81236,'06','05'],[81323,'06','05'],[81410,'06','05'],[81497,'06','05'],[81584,'06','05']]);
+      // Minigame skip (jp/cheats.py minigame_skip_edits): routines in bank 0x7F called from the garden, Zera and
+      // potion loops; holding B for ~2 s finishes the minigame as won.
+      const MG_EDITS = toEdits([[2080768,'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff','14003cfffa15f9757adbff200f001a01401e0000ffff0614000000c00b0015fdc000ff010afbc000001a004034000200c0050b0014000000c0140001002e140001002f14000000300b0014003cfffa15f9757adbff200f001a0140680000ffff0614000000c00b0015fdc000ff010afbc000001a00407e000200c0050b0014000000c0140001002f14000000300b0014003cfffa15f9757adbff200f001a0140ad0000ffff0614000000c00b0015fdc000ff010afbc000001a0040c3000200c0050b0014000000c012042545fd12001844030015ff96f87525dc006115fd3c00fe100010fb3c0000140000fffc3e20fffc140000fffc3d0ffffc606b7f1315ff0ff86986da00570115fe0005fbfdfffe0008fbfeff00140000fffc35fffc3201fffc15ff03f86997da0027030267726b00'],[1061172,'14003cfffc','0a40007f26'],[1547949,'14003cfffc','0a404a7f26'],[1545456,'14003cfffc','0a408f7f26']]);
       const LAP_EDITS = [{ off: 0x176414, from: '15fd1a00fe02000500', to: '15fd1a00fe01000500' }];
       const BOSS_EDITS = toEdits([[832540,'28','00'],[833529,'28','00'],[980432,'14','00'],[981036,'14','00'],[977901,'1a','00'],[977909,'19','00'],[978383,'1a','00'],[978391,'23','00'],[1186898,'0f','01'],[1186928,'0f','01'],[1186913,'0f','01'],[1186943,'0f','01'],[881591,'0f','00'],[1171252,'0c','00'],[1171457,'0c','00'],[955688,'14','00'],[955696,'05','00'],[956382,'14','00'],[956390,'05','00'],[376842,'05','00'],[242970,'05','00'],[242978,'0f','00'],[244701,'05','00'],[244709,'0f','00']]);
 
@@ -407,6 +424,7 @@
       let lapOk = false;
       let leverOk = false;
       let keysOk = false;
+      let mgOk = false;
 
       const $ = (id) => document.getElementById(id);
 
@@ -446,6 +464,9 @@
         chkKeys: $('chkKeys'),
         optKeys: $('optKeys'),
         keysStatus: $('keysStatus'),
+        chkMg: $('chkMg'),
+        optMg: $('optMg'),
+        mgStatus: $('mgStatus'),
         optHud: $('optHud'),
         hudStatus: $('hudStatus'),
         optDebug: $('optDebug'),
@@ -466,6 +487,7 @@
       const LAP_DEFAULT = dom.lapStatus.innerHTML;
       const LEVER_DEFAULT = dom.leverStatus.innerHTML;
       const KEYS_DEFAULT = dom.keysStatus.innerHTML;
+      const MG_DEFAULT = dom.mgStatus.innerHTML;
       const JA_DEFAULT = dom.jaStatus.innerHTML;
 
       function showMsg(text) {
@@ -580,12 +602,12 @@
       function jaDefault() { return document.documentElement.lang === 'ja'; }
 
       function anyCheat() {
-        return dom.chkHp.checked || dom.chkFall.checked || dom.chkBoss.checked || dom.chkLap.checked || dom.chkLever.checked || dom.chkKeys.checked;
+        return dom.chkHp.checked || dom.chkFall.checked || dom.chkBoss.checked || dom.chkLap.checked || dom.chkLever.checked || dom.chkKeys.checked || dom.chkMg.checked;
       }
 
       function cheatsChosen() {
-        const c = { hp: dom.chkHp.checked && hpOk, fall: dom.chkFall.checked && fallOk, boss: dom.chkBoss.checked && bossOk, lap: dom.chkLap.checked && lapOk, lever: dom.chkLever.checked && leverOk, keys: dom.chkKeys.checked && keysOk };
-        c.any = c.hp || c.fall || c.boss || c.lap || c.lever || c.keys;
+        const c = { hp: dom.chkHp.checked && hpOk, fall: dom.chkFall.checked && fallOk, boss: dom.chkBoss.checked && bossOk, lap: dom.chkLap.checked && lapOk, lever: dom.chkLever.checked && leverOk, keys: dom.chkKeys.checked && keysOk, mg: dom.chkMg.checked && mgOk };
+        c.any = c.hp || c.fall || c.boss || c.lap || c.lever || c.keys || c.mg;
         return c;
       }
 
@@ -608,6 +630,7 @@
         if (dom.chkLap.checked) names.push('Eye boss in one lap');
         if (dom.chkLever.checked) names.push('Skip tunnel levers');
         if (dom.chkKeys.checked) names.push('Skip void keys');
+        if (dom.chkMg.checked) names.push('Minigame skip');
         return names;
       }
 
@@ -624,6 +647,7 @@
         if (dom.chkLap.checked) names.push('目玉ボス1周');
         if (dom.chkLever.checked) names.push('レバー省略');
         if (dom.chkKeys.checked) names.push('カギ省略');
+        if (dom.chkMg.checked) names.push('ミニゲームスキップ');
         return names;
       }
 
@@ -647,6 +671,7 @@
           dom.lapStatus.innerHTML = LAP_DEFAULT; setOpt(dom.optLap, dom.chkLap, true);
           dom.leverStatus.innerHTML = LEVER_DEFAULT; setOpt(dom.optLever, dom.chkLever, true);
           dom.keysStatus.innerHTML = KEYS_DEFAULT; setOpt(dom.optKeys, dom.chkKeys, true);
+          dom.mgStatus.innerHTML = MG_DEFAULT; setOpt(dom.optMg, dom.chkMg, true);
           dom.jaStatus.innerHTML = JA_DEFAULT;
           setOpt(dom.optJa, dom.chkJa, true);
           dom.btnDownload.disabled = true;
@@ -704,6 +729,8 @@
         else { dom.leverStatus.innerHTML = bi(extraMsg); setOpt(dom.optLever, dom.chkLever, false); }
         if (keysOk) { dom.keysStatus.innerHTML = KEYS_DEFAULT; setOpt(dom.optKeys, dom.chkKeys, true); }
         else { dom.keysStatus.innerHTML = bi(extraMsg); setOpt(dom.optKeys, dom.chkKeys, false); }
+        if (mgOk) { dom.mgStatus.innerHTML = MG_DEFAULT; setOpt(dom.optMg, dom.chkMg, true); }
+        else { dom.mgStatus.innerHTML = bi(extraMsg); setOpt(dom.optMg, dom.chkMg, false); }
 
         const names = selectedNames();
         const namesJa = selectedNamesJa();
@@ -732,7 +759,7 @@
           jaOk = crc === JA_BASE_CRC;
           jaError = jaOk ? '' : 'This isn\'t the English version the Japanese patch was made for. Get the latest .gbc from Temmie\'s itch.io page. (CRC32 ' + crcHex + ')\u241e日本語化パッチに対応した英語版ではありません。作者のitch.ioページから最新版の .gbc を入手してください。（CRC32: ' + crcHex + '）';
           hudOk = HUD_FIX_CRCS.includes(crc) && hudFixFits(romBytes);
-          ffOk = ENGINE_CRCS.includes(crc) && editsFit(romBytes, FF_EDITS);
+          ffOk = FF_CRCS.includes(crc) && editsFit(romBytes, FF_EDITS);
           textOk = ENGINE_CRCS.includes(crc) && editsFit(romBytes, TEXT_EDITS);
           hpOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, HP_EDITS);
           fallOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, FALL_EDITS);
@@ -740,6 +767,7 @@
           lapOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, LAP_EDITS);
           leverOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, LEVER_EDITS);
           keysOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, KEY_EDITS);
+          mgOk = CHEAT_CRCS.includes(crc) && editsFit(romBytes, MG_EDITS);
           try {
             debugPlan = computeDebugPlan(romBytes);
             debugError = '';
@@ -774,6 +802,7 @@
         if (ch.lap) applyEdits(out, LAP_EDITS, 'Eye boss in one lap');
         if (ch.lever) applyEdits(out, LEVER_EDITS, 'Skip tunnel levers');
         if (ch.keys) applyEdits(out, KEY_EDITS, 'Skip void keys');
+        if (ch.mg) applyEdits(out, MG_EDITS, 'Minigame skip');
         fixGbcChecksums(out);
         return out;
       }
@@ -836,6 +865,7 @@
         if (ch.lap) parts.push('Eye boss in one lap');
         if (ch.lever) parts.push('Skip tunnel levers');
         if (ch.keys) parts.push('Skip void keys');
+        if (ch.mg) parts.push('Minigame skip');
         return 'Of the World ' + parts.join(' + ') + '.ips';
       }
 
@@ -902,6 +932,7 @@
           if (ch.lap) tags.push('onelap');
           if (ch.lever) tags.push('nolevers');
           if (ch.keys) tags.push('nokeys');
+          if (ch.mg) tags.push('minigameskip');
 
           const dot = romName.lastIndexOf('.');
           const base = dot > 0 ? romName.slice(0, dot) : romName;
@@ -979,6 +1010,7 @@
         lapOk = false;
         leverOk = false;
         keysOk = false;
+        mgOk = false;
         dom.romFile.value = '';
         updateUI();
         showMsg('ROM removed.\u241eROMを外しました。');
@@ -995,6 +1027,7 @@
       dom.chkLap.addEventListener('change', updateUI);
       dom.chkLever.addEventListener('change', updateUI);
       dom.chkKeys.addEventListener('change', updateUI);
+      dom.chkMg.addEventListener('change', updateUI);
       dom.btnDownload.addEventListener('click', downloadPatched);
       dom.btnIps.addEventListener('click', downloadIps);
 
