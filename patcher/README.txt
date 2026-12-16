@@ -39,6 +39,9 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
   無の世界のカギを飛ばす」を選ぶと、ひとりぼっちの少女の家のドアがカギなしで開きます。
   「Hold B to skip minigames / B長押しでミニゲームをスキップ」を選ぶと、畑・特訓・くすり作りの
   ミニゲームでBを2秒ほど押し続けると、クリアしたことになります。どれも最初はオフです。
+  「おまけ」の「Play as Dragon / ドラゴンで遊ぶ」は、ヨキのかわりにドラゴンで遊べる
+  お楽しみ用のMODです（歩く姿、顔グラフィック、HUDの顔）。Bボタンでボス戦の目玉を呼び出し、
+  押し続けるとレーザーを撃ちます。ストーリーと文章はそのままです。これも最初はオフです。
 
 方法2：IPSパッチ
   「Of the World Japanese.ips」を、IPS対応のパッチツール
@@ -121,6 +124,10 @@ Option 1: the patcher page (easiest)
   opens the door to the lonely girl's house without the five keys. "Hold B to skip
   minigames" finishes the garden, Zera's training or Claire's potion minigame as won
   when you hold B for about 2 seconds. (All off unless ticked.)
+  Under "Fun", "Play as Dragon" is a just-for-fun mod: you play as Dragon instead of
+  Yoki (his sprite, portraits and HUD face). Press B to summon the eye from his boss
+  fight and keep holding it to fire a laser. The story and text are unchanged. Also off
+  unless ticked.
 
 Option 2: the IPS patch
   Apply "Of the World Japanese.ips" to your English .gbc with any IPS
