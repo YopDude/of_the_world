@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Of the World sprites</title>
-<meta name="claude:search" content="A fan sprite archive for the Game Boy Color game Of the World, laid out like a sprite archive game page. Character sprite sheets with portraits and animated icons, creatures, objects, effects, cutscene pictures, maps, title screen, font and HUD, each opened in a pixel-perfect zoom viewer.">
 <link rel="icon" href="../icons/este.png" sizes="any">
+<meta name="claude:search" content="A fan sprite archive for the Game Boy Color game Of the World, laid out like a sprite archive game page. Character sprite sheets with portraits and animated icons, creatures, objects, effects, cutscene pictures, maps, title screen, font and HUD, each opened in a pixel-perfect zoom viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -58,11 +58,11 @@ section h2 small{font:15px "Atkinson Hyperlegible",sans-serif;opacity:.7}
 .t:hover{border-color:var(--or)}
 .t .ic{width:148px;height:125px;display:grid;place-items:center;border-radius:4px;background:light-dark(#f3dfb8,#1f1433)}
 .t b{font-size:15px;line-height:1.2;justify-self:stretch}
-.t span{font-size:13px;opacity:1.0;justify-self:stretch;margin-top:-6px}
+.t span:not(.ic){font-size:13px;opacity:.75;justify-self:stretch;margin-top:-6px}
 footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;font-size:14px;opacity:.8}
 </style>
 <main id="main"></main>
-<footer><p><a href="https://tuyoki.itch.io/of-the-world">Of the World</a> is by Temmie Chang. This is a fan archive of the game's graphics; colours are the game's own palettes, read from the ROM. To keep an image, open it and use your browser's save image option.</p></footer>
+<footer><p>Of the World is by Temmie Chang. This is a fan archive of the game's graphics; colours are the game's own palettes, read from the ROM. To keep an image, open it and use your browser's save image option.</p></footer>
 
 <style>
 dialog{border:0;padding:0;width:min(1200px,96vw);height:min(92vh,1000px);background:var(--card);color:var(--ink);border-radius:10px;overflow:hidden}
@@ -76,6 +76,16 @@ dialog::backdrop{background:#0009}
 .db{overflow:auto;padding:12px}
 .stage{display:inline-block;background:repeating-conic-gradient(light-dark(#e9d9b6,#34245a) 0 25%,light-dark(#f6ead0,#2a1b44) 0 50%) 0 0/16px 16px;line-height:0;border-radius:4px}
 .stage img{display:block;max-width:none}
+.stage img.pick{cursor:zoom-in}
+dialog{position:fixed}
+.sub{position:absolute;inset:0;background:var(--card);display:grid;grid-template-rows:auto minmax(0,1fr);z-index:3}
+.sub[hidden]{display:none}
+.sub .sh{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.sub .sh h3{font-size:22px;flex:1 1 160px}
+.sub .sh button{min-height:44px;min-width:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;padding:0 12px}
+.sub .sh button[aria-pressed=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.sub .sb{overflow:auto;display:grid;place-items:center;padding:16px}
+.sub canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:repeating-conic-gradient(light-dark(#e9d9b6,#34245a) 0 25%,light-dark(#f6ead0,#2a1b44) 0 50%) 0 0/16px 16px;border-radius:4px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .gal h4{grid-column:1/-1;margin:12px 0 0;font:600 20px "Pixelify Sans",sans-serif}
 .g{background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:6px;cursor:pointer;display:grid;gap:4px;justify-items:center;align-content:start}
@@ -84,16 +94,17 @@ dialog::backdrop{background:#0009}
 .g .th img{max-height:144px;max-width:160px;width:auto;height:auto}
 .g span{font-size:13px}
 </style>
-<dialog id="dlg" aria-labelledby="dt">
+<dialog id="dlg" aria-labelledby="dt" style="position:fixed">
 <div class="dh"><button id="back" hidden aria-label="Back to the list">←</button><h3 id="dt"></h3><span id="zooms" role="group" aria-label="Zoom"></span><button id="close" aria-label="Close">✕</button><div class="info" id="info"></div></div>
 <div class="db" id="db"></div>
+<div class="sub" id="sub" hidden role="region" aria-label="Zoomed sprite"><div class="sh"><button id="subback">← Sheet</button><h3 id="subt">Sprite</h3><span id="subz" role="group" aria-label="Sprite zoom"></span></div><div class="sb" id="sb"></div></div>
 </dialog>
 
 <script>
 {
-const ITEMS=[{"name":"Yoki","section":"Characters","slug":"yoki","icon":"img/yoki/icon.gif","src":"img/yoki/sheet.png","w":416,"h":692},{"name":"Claire","section":"Characters","slug":"claire","icon":"img/claire/icon.gif","src":"img/claire/sheet.png","w":212,"h":344},{"name":"Zera","section":"Characters","slug":"zera","icon":"img/zera/icon.gif","src":"img/zera/sheet.png","w":176,"h":188},{"name":"Lonely Girl","section":"Characters","slug":"lonely-girl","icon":"img/lonely-girl/icon.gif","src":"img/lonely-girl/sheet.png","w":176,"h":138},{"name":"Wolf","section":"Characters","slug":"wolf","icon":"img/wolf/icon.gif","src":"img/wolf/sheet.png","w":176,"h":194},{"name":"Aimottle","section":"Characters","slug":"aimottle","icon":"img/aimottle/icon.gif","src":"img/aimottle/sheet.png","w":176,"h":256},{"name":"Caina","section":"Characters","slug":"caina","icon":"img/caina/icon.gif","src":"img/caina/sheet.png","w":176,"h":104},{"name":"Dragon","section":"Characters","slug":"dragon","icon":"img/dragon/icon.gif","src":"img/dragon/sheet.png","w":352,"h":200},{"name":"Este","section":"Characters","slug":"este","icon":"img/este/icon.gif","src":"img/este/sheet.png","w":176,"h":82},{"name":"HarP","section":"Characters","slug":"harp","icon":"img/harp/icon.gif","src":"img/harp/sheet.png","w":304,"h":66},{"name":"High Knight","section":"Characters","slug":"high-knight","icon":"img/high-knight/icon.gif","src":"img/high-knight/sheet.png","w":208,"h":195},{"name":"Noname","section":"Characters","slug":"noname","icon":"img/noname/icon.gif","src":"img/noname/sheet.png","w":176,"h":50},{"name":"Prince","section":"Characters","slug":"prince","icon":"img/prince/icon.gif","src":"img/prince/sheet.png","w":176,"h":82},{"name":"Sei","section":"Characters","slug":"sei","icon":"img/sei/icon.gif","src":"img/sei/sheet.png","w":196,"h":98},{"name":"Temmie","section":"Characters","slug":"temmie","icon":"img/temmie/icon.gif","src":"img/temmie/sheet.png","w":176,"h":138},{"name":"Tigertaur","section":"Characters","slug":"tigertaur","icon":"img/tigertaur/icon.gif","src":"img/tigertaur/sheet.png","w":176,"h":104},{"name":"Morningstar","section":"Characters","slug":"morningstar","icon":"img/morningstar/icon.gif","src":"img/morningstar/sheet.png","w":344,"h":174},{"name":"NPCs","section":"Characters","slug":"npcs","icon":"img/npcs/icon.gif","src":"img/npcs/sheet.png","w":508,"h":662},{"name":"Creatures","section":"Enemies & Creatures","slug":"creatures","icon":"img/creatures/icon.gif","src":"img/creatures/sheet.png","w":524,"h":662},{"name":"Objects","section":"Objects","slug":"objects","icon":"img/objects/icon.png","src":"img/objects/sheet.png","w":172,"h":660},{"name":"Effects","section":"Effects","slug":"effects","icon":"img/effects/icon.png","src":"img/effects/sheet.png","w":356,"h":660},{"name":"Pictures","section":"Pictures","slug":"pictures","icon":"img/pictures/icon.png","src":"img/pictures/sheet.png","w":680,"h":1560},{"name":"Title Screen","section":"Title Screen","slug":"title-screen","icon":"img/title-screen/icon.png","src":"img/title-screen/sheet.png","w":160,"h":160},{"name":"Overworld","section":"Maps","slug":"overworld","icon":"img/overworld/icon.png","src":"img/overworld/sheet.png","w":680,"h":5712},{"name":"Interior","section":"Maps","slug":"interior","icon":"img/interior/icon.png","src":"img/interior/sheet.png","w":680,"h":2450},{"name":"Special Maps","section":"Maps","slug":"special-maps","icon":"img/special-maps/icon.png","src":"img/special-maps/sheet.png","w":680,"h":1328},{"name":"Font","section":"Fonts & UI","slug":"font","icon":"img/font/icon.png","src":"img/font/sheet.png","w":128,"h":104},{"name":"HUD","section":"Fonts & UI","slug":"hud","icon":"img/hud/icon.png","src":"img/hud/sheet.png","w":176,"h":128},{"name":"Other Screens","section":"Fonts & UI","slug":"other-screens","icon":"img/other-screens/icon.png","src":"img/other-screens/sheet.png","w":660,"h":744}];
+const ITEMS=[{"name":"Yoki","section":"Characters","slug":"yoki","icon":"img/yoki/icon.gif","src":"img/yoki/sheet.png","w":416,"h":692},{"name":"Claire","section":"Characters","slug":"claire","icon":"img/claire/icon.gif","src":"img/claire/sheet.png","w":212,"h":344},{"name":"Zera","section":"Characters","slug":"zera","icon":"img/zera/icon.gif","src":"img/zera/sheet.png","w":176,"h":188},{"name":"Lonely Girl","section":"Characters","slug":"lonely-girl","icon":"img/lonely-girl/icon.gif","src":"img/lonely-girl/sheet.png","w":176,"h":138},{"name":"Wolf","section":"Characters","slug":"wolf","icon":"img/wolf/icon.gif","src":"img/wolf/sheet.png","w":176,"h":194},{"name":"Aimottle","section":"Characters","slug":"aimottle","icon":"img/aimottle/icon.gif","src":"img/aimottle/sheet.png","w":176,"h":256},{"name":"Caina","section":"Characters","slug":"caina","icon":"img/caina/icon.gif","src":"img/caina/sheet.png","w":176,"h":104},{"name":"Dragon","section":"Characters","slug":"dragon","icon":"img/dragon/icon.gif","src":"img/dragon/sheet.png","w":352,"h":200},{"name":"Este","section":"Characters","slug":"este","icon":"img/este/icon.gif","src":"img/este/sheet.png","w":176,"h":82},{"name":"HarP","section":"Characters","slug":"harp","icon":"img/harp/icon.gif","src":"img/harp/sheet.png","w":304,"h":66},{"name":"High Knight","section":"Characters","slug":"high-knight","icon":"img/high-knight/icon.gif","src":"img/high-knight/sheet.png","w":208,"h":195},{"name":"Noname","section":"Characters","slug":"noname","icon":"img/noname/icon.gif","src":"img/noname/sheet.png","w":176,"h":50},{"name":"Prince","section":"Characters","slug":"prince","icon":"img/prince/icon.gif","src":"img/prince/sheet.png","w":176,"h":82},{"name":"Sei","section":"Characters","slug":"sei","icon":"img/sei/icon.gif","src":"img/sei/sheet.png","w":196,"h":98},{"name":"Temmie","section":"Characters","slug":"temmie","icon":"img/temmie/icon.gif","src":"img/temmie/sheet.png","w":176,"h":138},{"name":"Tigertaur","section":"Characters","slug":"tigertaur","icon":"img/tigertaur/icon.gif","src":"img/tigertaur/sheet.png","w":176,"h":104},{"name":"Morningstar","section":"Characters","slug":"morningstar","icon":"img/morningstar/icon.gif","src":"img/morningstar/sheet.png","w":344,"h":174},{"name":"NPCs","section":"Characters","slug":"npcs","icon":"img/npcs/icon.gif","src":"img/npcs/sheet.png","w":508,"h":662},{"name":"Creatures","section":"Enemies & Creatures","slug":"creatures","icon":"img/creatures/icon.gif","src":"img/creatures/sheet.png","w":524,"h":662},{"name":"Objects","section":"Objects","slug":"objects","icon":"img/objects/icon.png","src":"img/objects/sheet.png","w":172,"h":660},{"name":"Effects","section":"Effects","slug":"effects","icon":"img/effects/icon.png","src":"img/effects/sheet.png","w":356,"h":660},{"name":"Overworld","section":"Maps","slug":"overworld","icon":"img/overworld/icon.png","src":"img/overworld/sheet.png","w":1016,"h":3544},{"name":"Interior","section":"Maps","slug":"interior","icon":"img/interior/icon.png","src":"img/interior/sheet.png","w":680,"h":2450},{"name":"Special Maps","section":"Maps","slug":"special-maps","icon":"img/special-maps/icon.png","src":"img/special-maps/sheet.png","w":680,"h":1328},{"name":"Font","section":"Miscellaneous","slug":"font","icon":"img/font/icon.png","src":"img/font/sheet.png","w":128,"h":104},{"name":"HUD","section":"Miscellaneous","slug":"hud","icon":"img/hud/icon.png","src":"img/hud/sheet.png","w":176,"h":240},{"name":"Pictures","section":"Miscellaneous","slug":"pictures","icon":"img/pictures/icon.png","src":"img/pictures/sheet.png","w":680,"h":1560},{"name":"Screens","section":"Miscellaneous","slug":"screens","icon":"img/screens/icon.png","src":"img/screens/sheet.png","w":660,"h":804}];
 ITEMS.forEach(i=>i.files&&i.files.sort((a,b)=>(!!a.group-!!b.group)||(a.group<b.group?-1:a.group>b.group?1:0)));
-const SECS=["Characters","Enemies & Creatures","Objects","Effects","Pictures","Maps","Title Screen","Fonts & UI","Unused / Extras"];
+const SECS=["Characters","Enemies & Creatures","Objects","Effects","Maps","Miscellaneous"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sid=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const dpr=()=>window.devicePixelRatio||1;
@@ -111,13 +122,13 @@ const fitTiles=()=>{const z=Math.max(1,Math.round(dpr()));for(const im of docume
 fitTiles();addEventListener('resize',fitTiles);
 
 const dlg=document.getElementById('dlg'),db=document.getElementById('db'),zooms=document.getElementById('zooms'),back=document.getElementById('back');
-let cur=null,img=null,iw=0,ih=0,z=1;
+let cur=null,img=null,iw=0,ih=0,z=1,pix=null;
 const setZoom=v=>{z=v;crisp(img,iw,ih,z);for(const b of zooms.children)b.setAttribute('aria-pressed',b.dataset.z==z)};
 const bestZoom=()=>{const W=(db.clientWidth-30)*dpr(),H=(db.clientHeight-30)*dpr();const fw=Math.floor(W/iw),fb=Math.floor(Math.min(W/iw,H/ih));return Math.max(1,Math.min(4,ih>iw*1.2?fw:Math.max(fb,1)))};
 const showImage=(src,title,info)=>{
   document.getElementById('dt').textContent=title;
   db.innerHTML=`<div class="stage"><img class="px" alt="${esc(title)}"></div>`;img=db.querySelector('img');
-  img.onload=()=>{iw=img.naturalWidth;ih=img.naturalHeight;document.getElementById('info').textContent=`${info}${info?' · ':''}${iw} × ${ih} px`;
+  img.onload=()=>{iw=img.naturalWidth;ih=img.naturalHeight;pix=null;img.classList.add('pick');document.getElementById('info').textContent=`${info}${info?' · ':''}${iw} × ${ih} px · click a sprite to zoom in`;
     zooms.innerHTML=[1,2,3,4,6].map(v=>`<button data-z="${v}" aria-pressed="false">${v}×</button>`).join('');setZoom(bestZoom())};
   img.src=src;
 };
@@ -131,7 +142,7 @@ const showGallery=it=>{
   for(const im of db.querySelectorAll('.th img'))im.onload=()=>{if(im.naturalWidth<=160&&im.naturalHeight<=144){im.classList.add('px');crisp(im,im.naturalWidth,im.naturalHeight,Math.max(1,Math.floor(dpr())))}};
 };
 const open=slug=>{
-  cur=ITEMS.find(i=>i.slug===slug);if(!cur)return;
+  closeSub();cur=ITEMS.find(i=>i.slug===slug);if(!cur)return;
   if(cur.files)showGallery(cur);else{back.hidden=true;showImage(cur.src,cur.name,cur.section)}
   if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
 };
@@ -139,13 +150,54 @@ document.getElementById('main').addEventListener('click',e=>{const b=e.target.cl
 db.addEventListener('click',e=>{const g=e.target.closest('.g');if(!g)return;const f=cur.files[+g.dataset.k];back.hidden=false;showImage(f.src,f.name,(f.group?f.group+' · ':'')+cur.name)});
 back.addEventListener('click',()=>showGallery(cur));
 zooms.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&img)setZoom(+b.dataset.z)});
-const shut=()=>{dlg.close()};
+
+const sub=document.getElementById('sub'),sb=document.getElementById('sb'),subz=document.getElementById('subz');
+let sc=null,sw=0,shh=0,sz=1;
+const getPix=()=>{if(pix)return pix;const c=document.createElement('canvas');c.width=iw;c.height=ih;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);pix=x.getImageData(0,0,iw,ih).data;return pix};
+const isBg=(d,i,bg)=>d[i+3]<8||(d[i]===bg[0]&&d[i+1]===bg[1]&&d[i+2]===bg[2]);
+const findSprite=(px,py)=>{
+  const d=getPix(),bg=[d[0],d[1],d[2]],R=2;
+  let sx=-1,sy=-1;
+  if(!isBg(d,(py*iw+px)*4,bg)){sx=px;sy=py}
+  else{outer:for(let r=1;r<=3;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const x=px+dx,y=py+dy;if(x>=0&&y>=0&&x<iw&&y<ih&&!isBg(d,(y*iw+x)*4,bg)){sx=x;sy=y;break outer}}}
+  if(sx<0)return null;
+  const seen=new Uint8Array(iw*ih),st=[sy*iw+sx];seen[st[0]]=1;
+  let x0=sx,x1=sx,y0=sy,y1=sy,n=0;const pts=[];
+  while(st.length){const k=st.pop(),x=k%iw,y=(k-x)/iw;pts.push(k);n++;if(n>600000)break;
+    if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+    for(let dy=-R;dy<=R;dy++){const yy=y+dy;if(yy<0||yy>=ih)continue;for(let dx=-R;dx<=R;dx++){const xx=x+dx;if(xx<0||xx>=iw)continue;const kk=yy*iw+xx;if(seen[kk])continue;seen[kk]=1;if(!isBg(d,kk*4,bg))st.push(kk)}}}
+  const w=x1-x0+1,h=y1-y0+1,c=document.createElement('canvas');c.width=w;c.height=h;
+  const cx=c.getContext('2d'),out=cx.createImageData(w,h);
+  for(const k of pts){const x=k%iw,y=(k-x)/iw,o=((y-y0)*w+(x-x0))*4,i=k*4;out.data[o]=d[i];out.data[o+1]=d[i+1];out.data[o+2]=d[i+2];out.data[o+3]=255}
+  cx.putImageData(out,0,0);return {c,w,h,x0,y0};
+};
+const setSubZoom=v=>{sz=v;sc.style.width=(sw*sz/dpr())+'px';sc.style.height=(shh*sz/dpr())+'px';for(const b of subz.children)b.setAttribute('aria-pressed',b.dataset.z==sz)};
+const openSub=sp=>{
+  sc=sp.c;sw=sp.w;shh=sp.h;sb.innerHTML='';sb.appendChild(sc);
+  document.getElementById('subt').textContent=`${sw} × ${shh} px · at ${sp.x0}, ${sp.y0}`;
+  sub.hidden=false;
+  const W=(sb.clientWidth-32)*dpr(),H=(sb.clientHeight-32)*dpr();
+  const best=Math.max(1,Math.min(16,Math.floor(Math.min(W/sw,H/shh))));
+  const opts=[...new Set([1,2,4,8,16,best])].filter(v=>v<=Math.max(best,2)).sort((a,b)=>a-b);
+  subz.innerHTML=opts.map(v=>`<button data-z="${v}" aria-pressed="false">${v}×</button>`).join('');
+  setSubZoom(best);document.getElementById('subback').focus();
+};
+const closeSub=()=>{sub.hidden=true;sb.innerHTML='';sc=null};
+db.addEventListener('click',e=>{
+  if(!img||e.target!==img||!iw)return;
+  const r=img.getBoundingClientRect(),px=Math.floor((e.clientX-r.left)*iw/r.width),py=Math.floor((e.clientY-r.top)*ih/r.height);
+  try{const sp=findSprite(px,py);if(sp)openSub(sp)}catch(err){}
+});
+subz.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&sc)setSubZoom(+b.dataset.z)});
+document.getElementById('subback').addEventListener('click',closeSub);
+dlg.addEventListener('cancel',e=>{if(!sub.hidden){e.preventDefault();closeSub()}});
+const shut=()=>{closeSub();dlg.close()};
 document.getElementById('close').addEventListener('click',shut);
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
 dlg.addEventListener('close',()=>{if(ITEMS.some(i=>i.slug===location.hash.slice(1))){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}});
 const fromHash=()=>{const h=location.hash.slice(1);if(ITEMS.some(i=>i.slug===h))open(h)};
 addEventListener('hashchange',fromHash);fromHash();
-addEventListener('resize',()=>{if(img&&iw)setZoom(z)});
+addEventListener('resize',()=>{if(img&&iw)setZoom(z);if(sc)setSubZoom(sz)});
 }
 </script>
 </body>
