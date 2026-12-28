@@ -43,7 +43,14 @@ Temmie Chang さんのゲームボーイカラー用ゲーム『Of the World』�
   お楽しみ用のMODです（歩く姿、顔グラフィック、HUDの顔）。Bボタンでボス戦の目玉を呼び出し、
   押し続けるとレーザーを撃ちます。ストーリーと文章はそのままです。これも最初はオフです。
 
-方法2：IPSパッチ
+方法2：Windows版・Linux版のアプリ（エミュレーター不要）
+  パッチャーページで .gbc を読み込み、「Windows版（.exe）」か「Linux版（.AppImage）」を
+  押すと、そのまま遊べるアプリができます。日本語で始まり、Escキーのメニューで日本語と英語を
+  切り替えられます。アプリにはゲーム本体が入っているので、配布しないでください。
+  ・Windows：「WindowsによってPCが保護されました」と出たら「詳細情報」→「実行」
+  ・Linux：ファイルのプロパティで、プログラムとしての実行を許可してください
+
+方法3：IPSパッチ
   「Of the World Japanese.ips」を、IPS対応のパッチツール
   （Rom Patcher JS、Floating IPS など）で英語版の .gbc に当ててください。
   IPSは次のページからもダウンロードできます：
@@ -129,7 +136,15 @@ Option 1: the patcher page (easiest)
   fight and keep holding it to fire a laser. The story and text are unchanged. Also off
   unless ticked.
 
-Option 2: the IPS patch
+Option 2: a Windows or Linux app (no emulator needed)
+  Load your .gbc on the patcher page and click "Windows app (.exe)" or
+  "Linux app (.AppImage)" to get an app that's ready to play. It starts in Japanese,
+  and the Esc menu switches between Japanese and English. The app contains the game,
+  so please don't share it.
+  - Windows: if "Windows protected your PC" appears, click "More info", then "Run anyway".
+  - Linux: allow the file to run as a program in its properties.
+
+Option 3: the IPS patch
   Apply "Of the World Japanese.ips" to your English .gbc with any IPS
   patcher (Rom Patcher JS, Floating IPS, ...). The IPS is also on this page:
   https://yopdude.github.io/of_the_world/patcher/download.html

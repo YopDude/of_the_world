@@ -40,6 +40,13 @@
     .patch-group { font-size: 1.05em; margin: 22px 0 10px; }
     .patch-group:first-child { margin-top: 0; }
     .group-dl { margin: 14px 0 4px; }
+    .apps { margin-top: 26px; padding-top: 6px; border-top: 2px dashed currentColor; }
+    .apps .btns { justify-content: center; }
+    .apps .hint, .app-help { color: var(--cream); }
+    .app-help { margin-top: 10px; text-align: left; }
+    .app-help summary { cursor: pointer; }
+    .app-help a { color: inherit; }
+    .app-help li { margin: 8px 0; }
     .dropzone.dragover { border-color: currentColor; background-color: rgba(255, 255, 255, 0.08); }
   </style>
 </head>
@@ -253,6 +260,27 @@
           <button type="button" class="btn btn-save" id="btnDownload" disabled><span class="l-en">Download patched ROM</span><span class="l-ja">パッチを当ててダウンロード</span></button>
           <button type="button" class="btn" id="btnIps" disabled><span class="l-en">Download as an IPS patch</span><span class="l-ja">IPSパッチでダウンロード</span></button>
           <p class="hint" id="dlHint" style="margin-top: 8px; color: var(--cream);"><span class="l-en">Load a ROM first.</span><span class="l-ja">先にROMを読み込んでください。</span></p>
+        
+          <div class="apps">
+            <h3 class="patch-group"><span class="l-en">Or get it as an app</span><span class="l-ja">アプリとしてダウンロード</span></h3>
+            <p class="hint"><span class="l-en">No emulator needed: just open the file and play. The app is put together in your browser from the .gbc you loaded, with the patches you ticked.</span><span class="l-ja">エミュレーターの用意は不要です。ファイルを開くだけで遊べます。読み込んだ .gbc と選んだパッチを使って、ブラウザの中でアプリを作ります。</span></p>
+            <div class="btns">
+              <button type="button" class="btn btn-save" id="btnWin" disabled><span class="l-en">Windows app (.exe)</span><span class="l-ja">Windows版（.exe）</span></button>
+              <button type="button" class="btn btn-save" id="btnLinux" disabled><span class="l-en">Linux app (.AppImage)</span><span class="l-ja">Linux版（.AppImage）</span></button>
+            </div>
+            <p class="hint" id="appHint" role="status" aria-live="polite"></p>
+            <details class="app-help">
+              <summary><span class="l-en">How to open the app, and controls</span><span class="l-ja">開き方と操作方法</span></summary>
+              <ul>
+                <li><span class="l-en"><strong>Windows:</strong> the file isn't signed, so Windows may show a blue "Windows protected your PC" box. Click "More info", then "Run anyway".</span><span class="l-ja"><strong>Windows：</strong>署名のないファイルなので、青い「WindowsによってPCが保護されました」という画面が出ることがあります。「詳細情報」→「実行」を押してください。</span></li>
+                <li><span class="l-en"><strong>Linux:</strong> right-click the file, open Properties and allow it to run as a program (or use <code>chmod +x</code>), then double-click it. For 64-bit PCs.</span><span class="l-ja"><strong>Linux：</strong>ファイルを右クリックして「プロパティ」を開き、プログラムとしての実行を許可してから（または <code>chmod +x</code>）、ダブルクリックしてください。64ビット用です。</span></li>
+                <li><span class="l-en"><strong>Controls:</strong> arrow keys to move, Z to interact, X to attack, Esc for the menu, F for full screen. Controllers work too, and you can change the controls in the menu.</span><span class="l-ja"><strong>操作：</strong>矢印キーで移動、Zで調べる・決定、Xでこうげき、Escでメニュー、Fで全画面。コントローラーも使えます。操作はメニューから変更できます。</span></li>
+                <li><span class="l-en"><strong>Language:</strong> with the Japanese translation ticked, the game and the menu start in Japanese. You can switch between Japanese and English in the Esc menu.</span><span class="l-ja"><strong>言語：</strong>「日本語化」を選ぶと、ゲームもメニューも日本語で始まります。Escメニューで日本語と英語を切り替えられます。</span></li>
+                <li><span class="l-en"><strong>Please don't share the finished app.</strong> It contains the game. Send people to this page and Temmie's page instead.</span><span class="l-ja"><strong>できあがったアプリは配布しないでください。</strong>ゲーム本体が入っています。このページとTemmieさんのページを紹介してください。</span></li>
+                <li><span class="l-en">Runs on <a href="https://sameboy.github.io/">SameBoy</a> by Lior Halphon and SDL. <a href="apps/LICENSES.txt">Licences</a></span><span class="l-ja">Lior Halphonさんの<a href="https://sameboy.github.io/">SameBoy</a>とSDLを使用しています。<a href="apps/LICENSES.txt">ライセンス</a></span></li>
+              </ul>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -508,6 +536,9 @@
         debugStatus: $('debugStatus'),
         btnDownload: $('btnDownload'),
         btnIps: $('btnIps'),
+        btnWin: $('btnWin'),
+        btnLinux: $('btnLinux'),
+        appHint: $('appHint'),
         dlHint: $('dlHint'),
         msgBox: $('msgBox')
       };
@@ -689,7 +720,9 @@
         return names;
       }
 
-      function updateUI() {
+      function updateUI() { updatePatchUI(); updateApps(); }
+
+      function updatePatchUI() {
         if (!romBytes) {
           dom.romStatus.innerHTML = '<span class="tag">' + bi('NO ROM\u241e未読込') + '</span><span>' + bi('Pick a ROM to start.\u241eROMを選んでください。') + '</span>';
           dom.romDetails.innerHTML = bi('No ROM loaded.\u241eROMが読み込まれていません。');
@@ -860,6 +893,124 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+
+      // ---- Windows / Linux apps ----
+      // apps/otw-windows.bin and apps/otw-linux.bin are the players WITHOUT the game (they only show a message if opened).
+      // The visitor's own .gbc and the byte changes for the patches are added to the end of the file, here in the browser:
+      //   [ROM][patch sets][48-byte trailer]; the layout is described in otw.c ("Payload").
+      // The patches come from buildPatched(), so a new game version needs no new app files.
+      const APP_FILES = {
+        win: { url: 'apps/otw-windows.bin', name: 'Of the World.exe', magic: [0x4D, 0x5A], type: 'application/vnd.microsoft.portable-executable' },
+        linux: { url: 'apps/otw-linux.bin', name: 'Of the World.AppImage', magic: [0x7F, 0x45, 0x4C, 0x46], type: 'application/octet-stream' }
+      };
+      const APP_OPTS = ['ja', 'debug', 'text', 'ff', 'hud', 'lap', 'lever', 'keys', 'mg', 'hp', 'boss', 'fall', 'dragon']; // same order as in otw.c
+
+      function isOurGame(bytes) {
+        return !!bytes && bytes.length >= 0x8000 && bytes.length <= 0x800000 &&
+          String.fromCharCode.apply(null, bytes.subarray(0x134, 0x13E)) === 'OFTHEWORLD';
+      }
+
+      function optionState() {
+        const ok = { ja: jaOk, debug: !!debugPlan, text: textOk, ff: ffOk, hud: hudOk, lap: lapOk, lever: leverOk, keys: keysOk, mg: mgOk, hp: hpOk, boss: bossOk, fall: fallOk, dragon: dragonOk };
+        const box = { ja: dom.chkJa, debug: dom.chkDebug, text: dom.chkText, ff: dom.chkFf, hud: dom.chkHud, lap: dom.chkLap, lever: dom.chkLever, keys: dom.chkKeys, mg: dom.chkMg, hp: dom.chkHp, boss: dom.chkBoss, fall: dom.chkFall, dragon: dom.chkDragon };
+        let avail = 0, on = 0;
+        APP_OPTS.forEach((o, i) => { if (ok[o]) { avail |= 1 << i; if (box[o].checked) on |= 1 << i; } });
+        return { avail, on };
+      }
+
+      function buildOnly(ja, opt) {
+        return buildPatched(ja, opt === 'debug', opt === 'hud', opt === 'ff', opt === 'text', opt ? { [opt]: true } : {});
+      }
+
+      // Runs of changed bytes; the header checksums are left out because the app works them out itself.
+      function diffRuns(a, b) {
+        const runs = [];
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] === b[i] || (i >= 0x14D && i <= 0x14F)) continue;
+          let last = i;
+          for (let j = i + 1; j < a.length && j - last <= 8 && !(j >= 0x14D && j <= 0x14F); j++) if (a[j] !== b[j]) last = j;
+          runs.push([i, b.subarray(i, last + 1)]);
+          i = last;
+        }
+        return runs;
+      }
+
+      function makePayload() {
+        const { avail: all, on } = optionState();
+        const kind = on === 0 ? 0 : on === 1 ? 1 : 2;             // plain / language switch / Mods menu
+        const avail = kind === 0 ? 0 : kind === 1 ? 1 : all;
+        const clean = new Uint8Array(romBuffer);
+        const sets = [];
+        if (avail) {
+          const enBase = buildOnly(false, null), jaBase = avail & 1 ? buildOnly(true, null) : null;
+          if (jaBase) sets.push([0, 2, diffRuns(clean, jaBase)]);
+          for (let i = 1; i < APP_OPTS.length; i++) {
+            if (!(avail >> i & 1)) continue;
+            sets.push([i, 0, diffRuns(enBase, buildOnly(false, APP_OPTS[i]))]);
+            if (jaBase) sets.push([i, 1, diffRuns(jaBase, buildOnly(true, APP_OPTS[i]))]);
+          }
+        }
+        let size = 2;
+        for (const [, , runs] of sets) { size += 6; for (const r of runs) size += 8 + r[1].length; }
+        const out = new Uint8Array(clean.length + size + 48);
+        const dv = new DataView(out.buffer);
+        out.set(clean, 0);
+        let p = clean.length;
+        dv.setUint16(p, sets.length, true); p += 2;
+        for (const [opt, ctx, runs] of sets) {
+          out[p] = opt; out[p + 1] = ctx; dv.setUint32(p + 2, runs.length, true); p += 6;
+          for (const [off, bytes] of runs) { dv.setUint32(p, off, true); dv.setUint32(p + 4, bytes.length, true); out.set(bytes, p + 8); p += 8 + bytes.length; }
+        }
+        const text = (s, at) => { for (let i = 0; i < s.length; i++) out[at + i] = s.charCodeAt(i); };
+        const crc = crc32(out.subarray(0, p));
+        text('OTWAPP01', p);
+        [clean.length, size, avail, on, kind, crc].forEach((v, i) => dv.setUint32(p + 8 + i * 4, v >>> 0, true));
+        text('OTWEND01', p + 40);
+        return out;
+      }
+
+      let appBusy = false;
+      async function downloadApp(which) {
+        if (appBusy || !romBytes || !isOurGame(romBytes)) return;
+        const app = APP_FILES[which];
+        appBusy = true;
+        dom.btnWin.disabled = dom.btnLinux.disabled = true;
+        dom.appHint.innerHTML = bi('Making the app…\u241eアプリを作っています…');
+        try {
+          const res = await fetch(app.url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const base = new Uint8Array(await res.arrayBuffer());
+          if (!app.magic.every((b, i) => base[i] === b)) throw new Error('wrong file');
+          const payload = makePayload();
+          saveFile2(new Blob([base, payload], { type: app.type }), app.name);
+          dom.appHint.innerHTML = bi('Saved ' + app.name + '. Have fun!\u241e' + app.name + ' を保存しました。楽しんでください！');
+        } catch (err) {
+          dom.appHint.innerHTML = bi("Couldn't make the app. Check your connection and try again.\u241eアプリを作れませんでした。接続を確認して、もう一度試してください。");
+        }
+        appBusy = false;
+        updateApps(true);
+      }
+
+      function saveFile2(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+
+      function updateApps(keepText) {
+        const ok = isOurGame(romBytes);
+        dom.btnWin.disabled = dom.btnLinux.disabled = !ok || appBusy;
+        if (keepText || appBusy) return;
+        const { on } = ok ? optionState() : { on: 0 };
+        dom.appHint.innerHTML = !romBytes ? bi('Load your ROM first.\u241e先にROMを読み込んでください。')
+          : !ok ? bi("This ROM isn't Of the World.\u241eこのROMは『Of the World』ではありません。")
+          : on === 0 ? bi('No patches ticked: your .gbc goes in as it is.\u241eパッチなし：読み込んだROMのままのアプリになります。')
+          : on === 1 ? bi('Starts in Japanese, with a 日本語/English switch in the Esc menu.\u241e日本語で始まり、Escメニューで日本語/Englishを切り替えられます。')
+          : bi('Your ticked patches start switched on. All of them can be switched on or off under Mods in the Esc menu.\u241e選んだパッチが有効な状態で始まります。Escメニューの「追加機能」で、すべてのパッチをオン・オフできます。');
       }
 
       // IPS of the differences between two ROMs of the same size (nearby changes merged).
@@ -1077,6 +1228,8 @@
       dom.chkDragon.addEventListener('change', updateUI);
       dom.btnDownload.addEventListener('click', downloadPatched);
       dom.btnIps.addEventListener('click', downloadIps);
+      dom.btnWin.addEventListener('click', () => downloadApp('win'));
+      dom.btnLinux.addEventListener('click', () => downloadApp('linux'));
 
       // Second download button under "Patches": mirrors the main one.
       const btnTop = document.getElementById('btnDownloadTop');
