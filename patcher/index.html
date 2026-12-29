@@ -39,6 +39,10 @@
     .lang-switch .btn { font-size: 14px; padding: 4px 12px; }
     .patch-group { font-size: 1.05em; margin: 22px 0 10px; }
     .patch-group:first-child { margin-top: 0; }
+    .patch-group:has(.group-all) { display: flex; align-items: center; }
+    .patch-group .group-all { display: inline-flex; width: auto; gap: 5px; align-items: center; margin-left: 10px; font: 400 14px var(--body); cursor: pointer; }
+    .group-all input { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; }
+    .app-note { margin: 0 0 18px; }
     .group-dl { margin: 14px 0 4px; }
     .apps { margin-top: 26px; padding-top: 6px; border-top: 2px dashed currentColor; }
     .apps .btns { justify-content: center; }
@@ -105,6 +109,8 @@
         </div>
 
         <div class="xbody">
+          <p class="hint app-note"><strong><span class="l-en">Windows/Linux app:</span><span class="l-ja">Windows版・Linux版：</span></strong>
+            <span class="l-en">tick at least one option. You can turn all of them on or off at any time in the Esc menu.</span><span class="l-ja">どれか1つ以上選んでください。すべての項目を、Escメニューからいつでもオン・オフできます。</span></p>
           <h3 class="patch-group"><span class="l-en">Patches</span><span class="l-ja">パッチ</span></h3>
           <ul class="patch-list">
             <li>
@@ -145,7 +151,16 @@
                 <input type="checkbox" id="chkFf"/>
                 <span class="body">
                   <strong><span class="l-en">Hold B to fast-forward cutscenes</span><span class="l-ja">Bボタン長押しでイベント早送り</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene or text is playing, hold B to speed it up. Text boxes and the pictures that wait for a button advance by themselves. Normal play and room transitions are never sped up. Nothing is skipped (every scene still plays, just faster), and choices still wait for you. </span><span class="l-ja">任意の追加機能です。イベントやメッセージの間にBボタンを押し続けると早送りになり（エンディングのクレジットも）、メッセージやボタン待ちの一枚絵も自動で進みます。通常のプレイや部屋の移動は速くなりません。光の点滅に敏感な方のため、場面の切り替えのフェードは安全な速さ（1秒に3回以下の点滅）に抑えています。内容は飛ばさずに速く再生するだけで、選択肢では止まります。</span></span>
+                  <span class="hint" style="display:block;" id="ffStatus"><span class="l-en">Optional extra. While a cutscene or text is playing, hold B to speed it up. Text boxes and the pictures that wait for a button advance by themselves. </span><span class="l-ja">任意の追加機能です。イベントやメッセージの間にBボタンを押し続けると早送りになります。メッセージやボタン待ちの一枚絵は、自動で進みます。</span></span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="patch-opt" id="optStates">
+                <input type="checkbox" id="chkStates"/>
+                <span class="body">
+                  <strong><span class="l-en">Save states</span><span class="l-ja">ステートセーブ</span></strong><span class="tag"><span class="l-en">Windows/Linux app only</span><span class="l-ja">Windows版・Linux版のみ</span></span>
+                  <span class="hint" style="display:block;"><span class="l-en">Save anywhere and pick up from that exact moment. Adds Save State and Load State to the Esc menu, with 6 slots and a picture of each. F5 saves and F9 loads (you can change both). States only work with the game version they were made in.</span><span class="l-ja">好きな場面でセーブして、その瞬間から再開できます。Escメニューに「ステートセーブ」と「ステートロード」が加わります（画像つきで6つまで）。F5でセーブ、F9でロードします（どちらも変更できます）。ステートセーブは、作ったときと同じバージョンのゲームでしか使えません。</span></span>
                 </span>
               </label>
             </li>
@@ -154,7 +169,7 @@
                 <input type="checkbox" id="chkHud"/>
                 <span class="body">
                   <strong><span class="l-en">HUD flash fix</span><span class="l-ja">HUDちらつき修正</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="hudStatus"><span class="l-en">Unofficial bug fix: stops the HUD flashing for a moment when you walk into a room (for example Yoki's upstairs hallway, Zera's mansion, the village and the castle town). Applied to the whole game. Only until the game fixes it itself.</span><span class="l-ja">非公式のバグ修正です。部屋に入るときにHUDが一瞬ちらつくのを直します（ヨキの家の2階の廊下、ゼラのやしき、村、じょうかまちなど）。ゲーム全体に当てます。ゲーム本体で直るまでの一時的なものです。</span></span>
+                  <span class="hint" style="display:block;" id="hudStatus"><span class="l-en">Unofficial bug fix: stops the HUD flashing for a moment when you walk into a room (for example Yoki's upstairs hallway, Zera's mansion, the village and the castle town). Applied to the whole game.</span><span class="l-ja">非公式のバグ修正です。部屋に入るときにHUDが一瞬ちらつくのを直します（ヨキの家の2階の廊下、ゼラのやしき、村、じょうかまちなど）。ゲーム全体に当てます。</span></span>
                 </span>
               </label>
             </li>
@@ -175,7 +190,7 @@
                 <input type="checkbox" id="chkLever"/>
                 <span class="body">
                   <strong><span class="l-en">Skip the tunnel levers</span><span class="l-ja">トンネルのレバーを飛ばす</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="leverStatus"><span class="l-en">Optional extra. In the underground tunnels, both gates open the first time you use them, whatever position the other levers are in, so there's no lever pulling to do.</span><span class="l-ja">任意の追加機能です。地下トンネルの2つの門が、ほかのレバーの向きに関係なく、1回目で開きます。レバーを動かして回る必要はありません。</span></span>
+                  <span class="hint" style="display:block;" id="leverStatus"><span class="l-en">Optional extra. In the underground tunnels, the gates open the first time you use them, so there's no lever pulling to do.</span><span class="l-ja">任意の追加機能です。地下トンネルの門が1回目で開くので、レバーを動かして回る必要がありません。</span></span>
                 </span>
               </label>
             </li>
@@ -183,8 +198,8 @@
               <label class="patch-opt" id="optKeys">
                 <input type="checkbox" id="chkKeys"/>
                 <span class="body">
-                  <strong><span class="l-en">Skip the keys</span><span class="l-ja">無の世界のカギを飛ばす</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="keysStatus"><span class="l-en">Optional extra. A certain door opens without collecting any keys.</span><span class="l-ja">任意の追加機能です。無の世界にある、ひとりぼっちの少女の家のドアが、5つのカギがなくても開きます。カギ集めを飛ばせます。</span></span>
+                  <strong><span class="l-en">Skip the keys</span><span class="l-ja">カギを飛ばす</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
+                  <span class="hint" style="display:block;" id="keysStatus"><span class="l-en">Optional extra. A certain door opens without collecting any keys.</span><span class="l-ja">任意の追加機能です。カギを集めなくても、あるドアが開きます。</span></span>
                 </span>
               </label>
             </li>
@@ -214,7 +229,7 @@
                 <input type="checkbox" id="chkBoss"/>
                 <span class="body">
                   <strong><span class="l-en">One-hit bosses</span><span class="l-ja">ボスを一撃で倒す</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="bossStatus"><span class="l-en">Cheat. Bosses go down in a single hit.</span><span class="l-ja">チートです。ボスを一撃で倒せます（目玉のボスのように的が複数あるときは、それぞれ一撃です）。セイ戦の暗い場面も、Bボタンを連打せずに1回押すだけで進みます。</span></span>
+                  <span class="hint" style="display:block;" id="bossStatus"><span class="l-en">Cheat. Bosses go down in a single hit.</span><span class="l-ja">チートです。ボスを一撃で倒せます。</span></span>
                 </span>
               </label>
             </li>
@@ -223,7 +238,7 @@
                 <input type="checkbox" id="chkFall"/>
                 <span class="body">
                   <strong><span class="l-en">No falling into holes</span><span class="l-ja">穴に落ちない</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="fallStatus"><span class="l-en">Cheat. Holes in the floor block you like a wall instead of letting you fall in, and the tornadoes on the mountain no longer blow you down into the cave (the tornadoes inside the caves still work). You can still drop off the edge of an island (the game puts you back as usual), but it costs no health.</span><span class="l-ja">チートです。床の穴（無の世界や山の上）が壁のようになり、落ちなくなります。山の竜巻で下のどうくつに飛ばされることもなくなります（どうくつの中の竜巻はそのまま使えます）。島の端からは今まで通り落ちることがあります（元の場所に戻されます）が、体力は減りません。</span></span>
+                  <span class="hint" style="display:block;" id="fallStatus"><span class="l-en">Cheat. Holes in the floor block you like a wall instead of letting you fall in, and the tornadoes on the mountain no longer blow you down into the cave.</span><span class="l-ja">チートです。床の穴が壁のようになり、落ちなくなります。山の竜巻で下のどうくつに飛ばされることもなくなります。</span></span>
                 </span>
               </label>
             </li>
@@ -235,26 +250,12 @@
                 <input type="checkbox" id="chkDragon"/>
                 <span class="body">
                   <strong><span class="l-en">"ROCK THE DRAGON": Play as Dragon</span><span class="l-ja">ドラゴンで遊ぶ</span></strong><span class="tag"><span class="l-en">Latest version</span><span class="l-ja">最新版</span></span>
-                  <span class="hint" style="display:block;" id="dragonStatus"><span class="l-en">You play as Dragon instead of Yoki. Hold B to fire a laser across the screen. Press A (when there is nobody to talk to) and Dragon's hand slams down on the nearest enemy; it is ready again after Dragon's eyes flash on the HUD. The story and text are unchanged, the minigames and a few special scenes still show Yoki.</span><span class="l-ja">おまけです。ヨキのかわりにドラゴンで遊べます（歩く姿、顔グラフィック、このMODのために描いたHUDの顔）。Bボタンを押すと、ボス戦の目玉を呼び出し、押し続けるとレーザーを画面の端まで撃ちます。Aボタン（話しかける相手がいないとき）で、ボス戦の手が一番近い敵に振り下ろされます。4.5秒後、HUDのドラゴンの目が光ったら、また使えます。ストーリーと文章はそのままです。夢の中の戦い、ミニゲーム、いくつかの特別な場面ではヨキのままです。</span></span>
+                  <span class="hint" style="display:block;" id="dragonStatus"><span class="l-en">You play as Dragon instead of Yoki. Hold B to fire a laser across the screen. Press A (when there is nobody to talk to) and Dragon's hand slams down on the nearest enemy. The story and text are unchanged, the minigames and a few special scenes still show Yoki.</span><span class="l-ja">ヨキのかわりにドラゴンで遊べます。Bボタンを押し続けると、レーザーを画面の端まで撃ちます。Aボタン（話しかける相手がいないとき）で、ドラゴンの手が一番近い敵に振り下ろされます。ストーリーと文章はそのままです。ミニゲームといくつかの特別な場面では、ヨキのままです。</span></span>
                 </span>
               </label>
             </li>
           </ul>
         </div>
-
-        <details class="strat strategy">
-          <summary><span class="l-en">Before you download</span><span class="l-ja">ダウンロードの前に</span></summary>
-          <ul class="tips">
-            <li class="step">
-              <span class="sq"></span>
-              <div class="body"><span class="l-en">Keep a clean copy of your ROM somewhere safe.</span><span class="l-ja">元のROMは、別の安全な場所に残しておいてください。</span></div>
-            </li>
-            <li class="step">
-              <span class="sq"></span>
-              <div class="body"><span class="l-en">The patched game saves as a new file. Your original isn't changed.</span><span class="l-ja">パッチを当てたゲームは新しいファイルとして保存されます。元のファイルは変わりません。</span></div>
-            </li>
-          </ul>
-        </details>
 
         <div class="end">
           <button type="button" class="btn btn-save" id="btnDownload" disabled><span class="l-en">Download patched ROM</span><span class="l-ja">パッチを当ててダウンロード</span></button>
@@ -527,6 +528,7 @@
         chkMg: $('chkMg'),
         optMg: $('optMg'),
         chkDragon: $('chkDragon'),
+        chkStates: $('chkStates'),
         optDragon: $('optDragon'),
         dragonStatus: $('dragonStatus'),
         mgStatus: $('mgStatus'),
@@ -720,7 +722,37 @@
         return names;
       }
 
-      function updateUI() { updatePatchUI(); updateApps(); }
+      // A small "All" box next to each category that has more than one option.
+      const groups = [];
+      function makeGroups() {
+        document.querySelectorAll('ul.patch-list').forEach((list, i) => {
+          const head = list.previousElementSibling, boxes = [...list.querySelectorAll('.patch-opt input')];
+          if (!head || !head.classList.contains('patch-group') || boxes.length < 2) return;
+          head.id = 'group-' + i;
+          const label = document.createElement('label');
+          label.className = 'group-all';
+          label.innerHTML = '<input type="checkbox"/>' + bi('All\u241eすべて');
+          head.append(label);
+          const all = label.firstChild;
+          all.setAttribute('aria-labelledby', 'group-' + i);
+          all.addEventListener('change', () => {
+            const on = all.checked;
+            boxes.forEach((b) => { if (!b.disabled && b.checked !== on) { b.checked = on; b.dispatchEvent(new Event('change')); } });
+            updateGroups();
+          });
+          groups.push({ all, boxes });
+        });
+      }
+      function updateGroups() {
+        groups.forEach(({ all, boxes }) => {
+          const usable = boxes.filter((b) => !b.disabled), n = usable.filter((b) => b.checked).length;
+          all.disabled = !usable.length;
+          all.checked = n > 0 && n === usable.length;
+          all.indeterminate = n > 0 && n < usable.length;
+        });
+      }
+
+      function updateUI() { updatePatchUI(); updateApps(); updateGroups(); }
 
       function updatePatchUI() {
         if (!romBytes) {
@@ -905,7 +937,7 @@
         win: { url: 'apps/otw-windows.bin', name: 'Of the World.exe', magic: [0x4D, 0x5A], type: 'application/vnd.microsoft.portable-executable' },
         linux: { url: 'apps/otw-linux.bin', name: 'Of the World.AppImage', magic: [0x7F, 0x45, 0x4C, 0x46], type: 'application/octet-stream' }
       };
-      const APP_OPTS = ['ja', 'debug', 'text', 'ff', 'hud', 'lap', 'lever', 'keys', 'mg', 'hp', 'boss', 'fall', 'dragon']; // same order as in otw.c
+      const APP_OPTS = ['ja', 'debug', 'text', 'ff', 'hud', 'lap', 'lever', 'keys', 'mg', 'hp', 'boss', 'fall', 'dragon', 'states']; // same order as in otw.c; 'states' is a feature of the app and changes no game bytes
 
       function isOurGame(bytes) {
         return !!bytes && bytes.length >= 0x8000 && bytes.length <= 0x800000 &&
@@ -913,8 +945,8 @@
       }
 
       function optionState() {
-        const ok = { ja: jaOk, debug: !!debugPlan, text: textOk, ff: ffOk, hud: hudOk, lap: lapOk, lever: leverOk, keys: keysOk, mg: mgOk, hp: hpOk, boss: bossOk, fall: fallOk, dragon: dragonOk };
-        const box = { ja: dom.chkJa, debug: dom.chkDebug, text: dom.chkText, ff: dom.chkFf, hud: dom.chkHud, lap: dom.chkLap, lever: dom.chkLever, keys: dom.chkKeys, mg: dom.chkMg, hp: dom.chkHp, boss: dom.chkBoss, fall: dom.chkFall, dragon: dom.chkDragon };
+        const ok = { ja: jaOk, debug: !!debugPlan, text: textOk, ff: ffOk, hud: hudOk, lap: lapOk, lever: leverOk, keys: keysOk, mg: mgOk, hp: hpOk, boss: bossOk, fall: fallOk, dragon: dragonOk, states: true };
+        const box = { ja: dom.chkJa, debug: dom.chkDebug, text: dom.chkText, ff: dom.chkFf, hud: dom.chkHud, lap: dom.chkLap, lever: dom.chkLever, keys: dom.chkKeys, mg: dom.chkMg, hp: dom.chkHp, boss: dom.chkBoss, fall: dom.chkFall, dragon: dom.chkDragon, states: dom.chkStates };
         let avail = 0, on = 0;
         APP_OPTS.forEach((o, i) => { if (ok[o]) { avail |= 1 << i; if (box[o].checked) on |= 1 << i; } });
         return { avail, on };
@@ -947,7 +979,7 @@
           const enBase = buildOnly(false, null), jaBase = avail & 1 ? buildOnly(true, null) : null;
           if (jaBase) sets.push([0, 2, diffRuns(clean, jaBase)]);
           for (let i = 1; i < APP_OPTS.length; i++) {
-            if (!(avail >> i & 1)) continue;
+            if (!(avail >> i & 1) || APP_OPTS[i] === 'states') continue;
             sets.push([i, 0, diffRuns(enBase, buildOnly(false, APP_OPTS[i]))]);
             if (jaBase) sets.push([i, 1, diffRuns(jaBase, buildOnly(true, APP_OPTS[i]))]);
           }
@@ -1001,6 +1033,8 @@
         setTimeout(() => URL.revokeObjectURL(url), 60000);
       }
 
+      function bothLangs(a, b) { return b ? a.split('\u241e').map((t, i) => t + (i ? '' : ' ') + b.split('\u241e')[i]).join('\u241e') : a; }
+
       function updateApps(keepText) {
         const ok = isOurGame(romBytes);
         dom.btnWin.disabled = dom.btnLinux.disabled = !ok || appBusy;
@@ -1010,7 +1044,7 @@
           : !ok ? bi("This ROM isn't Of the World.\u241eこのROMは『Of the World』ではありません。")
           : on === 0 ? bi('No patches ticked: your .gbc goes in as it is.\u241eパッチなし：読み込んだROMのままのアプリになります。')
           : on === 1 ? bi('Starts in Japanese, with a 日本語/English switch in the Esc menu.\u241e日本語で始まり、Escメニューで日本語/Englishを切り替えられます。')
-          : bi('Your ticked patches start switched on. All of them can be switched on or off under Mods in the Esc menu.\u241e選んだパッチが有効な状態で始まります。Escメニューの「追加機能」で、すべてのパッチをオン・オフできます。');
+          : bi(bothLangs('Your ticked patches start switched on. All of them can be switched on or off under Mods in the Esc menu.\u241e選んだパッチが有効な状態で始まります。Escメニューの「追加機能」で、すべてのパッチをオン・オフできます。', dom.chkStates.checked ? 'F5 saves a state and F9 loads it.\u241eF5でステートセーブ、F9でロードします。' : ''));
       }
 
       // IPS of the differences between two ROMs of the same size (nearby changes merged).
@@ -1213,6 +1247,7 @@
         showMsg('ROM removed.\u241eROMを外しました。');
       });
 
+      makeGroups();
       dom.chkJa.addEventListener('change', () => { jaTouched = true; updateUI(); });
       dom.chkDebug.addEventListener('change', updateUI);
       dom.chkHud.addEventListener('change', updateUI);
@@ -1226,6 +1261,7 @@
       dom.chkKeys.addEventListener('change', updateUI);
       dom.chkMg.addEventListener('change', updateUI);
       dom.chkDragon.addEventListener('change', updateUI);
+      dom.chkStates.addEventListener('change', updateUI);
       dom.btnDownload.addEventListener('click', downloadPatched);
       dom.btnIps.addEventListener('click', downloadIps);
       dom.btnWin.addEventListener('click', () => downloadApp('win'));
